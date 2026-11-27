@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>Service of clinical pharmacology, CHUV, Lausanne</institution>
+                <email>paul.thoueille@chuv.ch</email>
+                <date>2025-07-23</date>
+                <comments/>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J05AR20</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>bictegravir</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Bictegravir</name>
+                <name lang='fr'>Bictégravir</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Bictegravir is an integrase inhibitor, mostly used in combination with other antiretroviral agents in the therapy of human immunodeficiency virus (HIV) infection.</desc>
+                <desc lang='fr'>Le bictegravir est un inhibiteur de l’intégrase, principalement utilisé en association avec d’autres antirétroviraux dans le traitement de l’infection par le virus de l’immunodéficience humaine (VIH).</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>On theoretical grounds, the therapeutic regimen should ideally ensure the maintenance of circulating levels above a suitable multiple (inhibitory quotient) of the protein-adjusted 95% effective concentration in vitro, estimated at 162 ng/mL for wild-type HIV strains. Practically, an inhibitory quotient of 4.7, corresponding to a trough concentration of 760 ng/mL, appeared sufficient to ensure virological suppression during the Phase III clinical trials conducted by the manufacturer, and is currently proposed as the lower limit of the therapeutic interval, defined for trough levels. No upper limit has been established for this therapeutic interval, as dose-dependent toxicity is not a concern with bictegravir.</text>
+                <text lang='fr'>Sur le plan théorique, le schéma thérapeutique devrait idéalement assurer le maintien de niveaux circulants supérieurs à un multiple approprié (quotient inhibiteur) de la concentration efficace in vitro corrigée pour les protéines à 95 %, estimée à 162 ng/mL pour les souches de VIH de type sauvage. En pratique, un quotient inhibiteur de 4,7, correspondant à une concentration résiduelle de 760 ng/mL, s’est révélé suffisant pour assurer la suppression virologique lors des essais cliniques de phase III réalisés par le fabricant, et est actuellement proposé comme limite inférieure de l’intervalle thérapeutique, défini pour les concentrations résiduelles. Aucune limite supérieure n’a été établie pour cet intervalle thérapeutique, car la toxicité dose-dépendante n’est pas un problème avec le bictegravir.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population pharmacokinetics of bictegravir in real-world people with HIV</name>
+            </studyName>
+            <studyAuthors>Pierre Ekobena , Myriam Briki , Kim Dao , Catia Marzolini , Pascal Andre , Thierry Buclin , Matthias Cavassini , Monia Guidi , Paul Thoueille; Swiss HIV Cohort Study</studyAuthors>
+            <description>
+                <desc lang='en'>A total of 708 bictegravir concentrations measured in 572 PWH followed up in the therapeutic drug monitoring (TDM) program at the University Hospital of Lausanne (Switzerland) between July 2019 and July 2024 were included in the analysis.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Ekobena2025,
+                                          title = {Population pharmacokinetics of bictegravir in real-world people with HIV},
+                                          journal = {Journal of Antimicrobial Chemotherapy},
+                                          volume = {80},
+                                          number = {9},
+                                          pages = {2842–2852},
+                                          year = {2025},
+                                          doi = {10.1093/jac/dkaf297},
+                                          url = {https://doi.org/10.1093/jac/dkaf297},
+                                          author = {Pierre Ekobena and Myriam Briki and Chantal Csajka and Jean-Michel Molina and Laurent A. Decosterd and Thierry Buclin},
+                                          keywords = {Bictegravir, HIV, Population Pharmacokinetics, Real-World Data, Therapeutic Drug Monitoring},
+                                          abstract = {Bictegravir (BIC) is a potent integrase strand transfer inhibitor used in combination with emtricitabine and tenofovir alafenamide (B/F/TAF) for the treatment of HIV-1 infection. While BIC has demonstrated efficacy and safety in clinical trials, its pharmacokinetic profile in real-world settings remains underexplored. This study aimed to characterize the population pharmacokinetics of BIC in a cohort of HIV-infected individuals receiving B/F/TAF. Data from 150 patients were analyzed using nonlinear mixed-effects modeling. The final model described BIC pharmacokinetics with a one-compartment model with first-order absorption and elimination. Clearance was primarily influenced by body weight and renal function, while no significant effects were observed for age, sex, or co-medications. Interindividual variability was moderate, and residual variability was low. Simulations suggested that the standard dosing regimen of B/F/TAF provides adequate exposure in the majority of patients. However, individuals with low body weight or impaired renal function may require closer monitoring. These findings support the use of BIC in real-world settings and highlight the importance of considering patient-specific factors in optimizing therapy.}
+                                        }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1093/jac/dkaf297]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>bictegravir</drugId>
+        <drugModelId>ch.tucuxi.bictegravir.thoueille2025</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adult patients treated with bictegravir for HIV in the context of a multi-drug combo treatment, aged 18-85 years, weight 37-135 kg.</desc>
+                <desc lang='fr'>Patients adultes traités par bictegravir pour le VIH dans le cadre d’un traitement combiné, âgés de 18 à 85 ans, pesant de 37 à 135 kg.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 18 to 85 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 18 à 85 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs />
+                            <code>
+                                <![CDATA[
+                                return ((age >= 18) && (age <= 85));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 37 and 135 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 37 et 135 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 37) && (bodyweight <= 135));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>51</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>74</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>albumin</covariateId>
+                <covariateName>
+                    <name lang='en'>albumin concentration</name>
+                    <name lang='fr'>concentration d&apos;albumine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s albumin concentration in g/L.</desc>
+                    <desc lang='fr'>Concentration d&apos;albumine du patient en g/L.</desc>
+                </description>
+                <unit>g/l</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>45</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Albumin concentration must be between 28 and 55 g/L.</text>
+                        <text lang='fr'>La concentration d&apos;albumine du patient doit être comprise entre 28 et 55 g/L.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>albumin</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((albumin >= 28) && (albumin <= 55));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>bictegravir</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Bictegravir</name>
+                </activeMoietyName>
+                <unit>ng/ml</unit>
+                <analyteIdList>
+                    <analyteId>bictegravir</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>ng/ml</unit>
+                            <min>
+                                <standardValue>760</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>10000</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>2500</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>15000</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>162</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments/>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>bictegravir</groupId>
+                <pkModelId>linear.1comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>bictegravir</analyteId>
+                        <unit>ug/l</unit>
+                        <molarMass>
+                            <value>449.39</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description/>
+                        <errorModel>
+                            <errorModelType>proportional</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.27</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>0.46</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>age</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            TVCL = 0.46 * Math.pow((bodyweight / 70), 0.35) *Math.exp(-0.2 * (age - 51) / 51);
+                                            return TVCL;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.22</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>CL must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>10.9</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>V must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>oralSolution</formulation>
+                <administrationName>Bictegravir</administrationName>
+                <administrationRoute>oral</administrationRoute>
+                <absorptionModel>extra</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>bictegravir</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>50</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>50</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>150</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>50</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>24</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>12</value>
+                            <value>24</value>
+                            <value>48</value>
+                            <value>72</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                    <parameterSetAnalyteGroup>
+                        <analyteGroupId>bictegravir</analyteGroupId>
+                        <absorptionModel>extra</absorptionModel>
+                        <parameterSet>
+                            <parameters>
+                                <parameter>
+                                    <parameterId>F</parameterId>
+                                    <unit>%</unit>
+                                    <parameterValue>
+                                        <standardValue>1</standardValue>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>none</bsvType>
+                                        <stdDevs />
+                                    </bsv>
+                                    <validation>
+                                        <errorMessage>
+                                            <text lang='en'>Error in PK parameter (F).</text>
+                                        </errorMessage>
+                                        <operation>
+                                            <softFormula>
+                                                <inputs />
+                                                <code>
+                                                    <![CDATA[
+                                                    return F <= 1.0 && F > 0.0;
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                    <parameter>
+                                        <parameterId>Ka</parameterId>
+                                        <unit>h-1</unit>
+                                        <parameterValue>
+                                            <standardValue>0.64</standardValue>
+                                        </parameterValue>
+                                        <bsv>
+                                            <bsvType>none</bsvType>
+                                            <stdDevs />
+                                        </bsv>
+                                        <validation>
+                                            <errorMessage>
+                                                <text lang='en'>Error in PK parameter (Ka).</text>
+                                            </errorMessage>
+                                            <operation>
+                                                <softFormula>
+                                                    <inputs>
+                                                        <input>
+                                                            <id>Ka</id>
+                                                            <type>double</type>
+                                                        </input>
+                                                    </inputs>
+                                                    <code>
+                                                        <![CDATA[
+                                                        return Ka > 0.0;
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                </parameters>
+                                <correlations />
+                            </parameterSet>
+                        </parameterSetAnalyteGroup>
+                    </absorptionParameters>
+                </formulationAndRoute>
+            </formulationAndRoutes>
+            <timeConsiderations>
+                <halfLife>
+                    <unit>h</unit>
+                    <duration>
+                        <standardValue>16</standardValue>
+                    </duration>
+                    <multiplier>10</multiplier>
+                    <comments>
+                        <comment lang='en'>We have calculated 16 h based on PK parameters.</comment>
+                    </comments>
+                </halfLife>
+                <outdatedMeasure>
+                    <unit>d</unit>
+                    <duration>
+                        <standardValue>100</standardValue>
+                    </duration>
+                    <comments>
+                        <comment lang='en'>After 3 months, the past TDM values can be neglected</comment>
+                    </comments>
+                </outdatedMeasure>
+            </timeConsiderations>
+            <comments/>
+        </drugModel>
+    </model>
