@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD // REDS</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2019-02-21</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2021-01-04</date>
+                <comments>
+                    <comment lang='en'>Added the age covariate, for domain checking, and modified the half life multiplier</comment>
+                </comments>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-22</date>
+                <comments>
+                    <comment lang='en'>Added DOI reference. Harmonized covariate settings.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J01GB03</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>gentamicin</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Gentamicin</name>
+                <name lang='fr'>Gentamicine</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Gentamicin is an aminoglycoside antibiotic used to treat serious bacterial infections, particularly those caused by gram-negative bacteria.</desc>
+                <desc lang='fr'>La gentamicine est un antibiotique aminoglycoside utilisé pour traiter les infections bactériennes graves, en particulier celles causées par des bactéries Gram négatif.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>To be determined.</text>
+                <text lang='fr'>À déterminer.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population pharmacokinetic study of gentamicin in a large cohort of premature and term neonates.</name>
+            </studyName>
+            <studyAuthors>Aline Fuchs, Monia Guidi, Eric Giannoni, Dominique Werner, Thierry Buclin, Nicolas Widmer, Chantal Csajka</studyAuthors>
+            <description>
+                <desc lang='en'>This study aims to investigate the clinical and demographic factors influencing gentamicin pharmacokinetics in a large cohort of unselected premature and term newborns and to evaluate optimal regimens in this population.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Fuchs2014PopulationPS,
+                                                                                                                          title={Population pharmacokinetic study of gentamicin in a large cohort of premature and term neonates.},
+                                                                                                                          author={Aline Fuchs and Monia Guidi and Eric Giannoni and Dominique Werner and Thierry Buclin and Nicolas Widmer and Chantal Csajka},
+                                                                                                                          journal={British journal of clinical pharmacology},
+                                                                                                                          year={2014},
+                                                                                                                          volume={78 5},
+                                                                                                                          pages={
+                                                                                                                                  1090-101
+                                                                                                                                }
+                                                                                                                        }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1111/bcp.12444]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>gentamicin</drugId>
+        <drugModelId>ch.tucuxi.gentamicin.fuchs2014</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Premature and term newborns treated with  gentamicin for infections, aged 0-1 year, weight 0.4-5.5 kg.</desc>
+                <desc lang='fr'>Patients adultes traités par gentamicine pour des infections, âgés de 0 à 1 an, pesant de 0.4 à 5.5 kg.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 0 to 1 year.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 0 à 1 an.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age > 0) && (age < 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 0.4 and 5.5 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 0.4 et 5.5 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight < 6) && (bodyweight > 0));
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </checkOperation>
+                        <comments/>
+                    </constraint>
+                </constraints>
+            </domain>
+            <covariates>
+                <covariate>
+                    <covariateId>age</covariateId>
+                    <covariateName>
+                        <name lang='en'>age</name>
+                        <name lang='fr'>âge</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>Patient&apos;s age in years.</desc>
+                        <desc lang='fr'>Âge du patient en années.</desc>
+                    </description>
+                    <unit>y</unit>
+                    <covariateType>ageInYears</covariateType>
+                    <dataType>double</dataType>
+                    <interpolationType>direct</interpolationType>
+                    <covariateValue>
+                        <standardValue>0.5</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Age must be positive.</text>
+                            <text lang='fr'>L&apos;âge doit être positif.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>age</id>
+                                        <type>double</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return (age > 0);
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+                <covariate>
+                    <covariateId>bodyweight</covariateId>
+                    <covariateName>
+                        <name lang='en'>body weight</name>
+                        <name lang='fr'>poids</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>Patient&apos;s bodyweight in kg.</desc>
+                        <desc lang='fr'>Poids du patient en kg.</desc>
+                    </description>
+                    <unit>kg</unit>
+                    <covariateType>standard</covariateType>
+                    <dataType>double</dataType>
+                    <interpolationType>linear</interpolationType>
+                    <refreshPeriod>
+                        <unit>d</unit>
+                        <value>1</value>
+                    </refreshPeriod>
+                    <covariateValue>
+                        <standardValue>2.17</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Bodyweight must be positive.</text>
+                            <text lang='fr'>Le poids doit être positif.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>bodyweight</id>
+                                        <type>double</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return (bodyweight > 0);
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+                <covariate>
+                    <covariateId>gestationalage</covariateId>
+                    <covariateName>
+                        <name lang='en'>gestational age</name>
+                        <name lang='fr'>âge gestationnel</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>Patient&apos;s gestational age in weeks.</desc>
+                        <desc lang='fr'>Âge gestationnel du patient en semaines.</desc>
+                    </description>
+                    <unit>w</unit>
+                    <covariateType>standard</covariateType>
+                    <dataType>double</dataType>
+                    <interpolationType>linear</interpolationType>
+                    <refreshPeriod>
+                        <unit>w</unit>
+                        <value>1</value>
+                    </refreshPeriod>
+                    <covariateValue>
+                        <standardValue>34</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Gestational age must be positive.</text>
+                            <text lang='fr'>L&apos;âge gestationnel doit être positif.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>gestationalage</id>
+                                        <type>double</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return (gestationalage  > 0);
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+                <covariate>
+                    <covariateId>postnatalage</covariateId>
+                    <covariateName>
+                        <name lang='en'>postnatal age</name>
+                        <name lang='fr'>âge post-natal</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>Patient&apos;s postnatal age in days.</desc>
+                        <desc lang='fr'>Âge post-natal du patient en jours.</desc>
+                    </description>
+                    <unit>day</unit>
+                    <covariateType>ageInDays</covariateType>
+                    <dataType>double</dataType>
+                    <interpolationType>linear</interpolationType>
+                    <refreshPeriod>
+                        <unit>d</unit>
+                        <value>1</value>
+                    </refreshPeriod>
+                    <covariateValue>
+                        <standardValue>1</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Postnatal age must be positive.</text>
+                            <text lang='fr'>L&apos;âge post-natal doit être positif.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>postnatalage</id>
+                                        <type>double</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return (postnatalage > 0);
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+            </covariates>
+            <activeMoieties>
+                <activeMoiety>
+                    <activeMoietyId>gentamicin</activeMoietyId>
+                    <activeMoietyName>
+                        <name lang='en'>Gentamicin</name>
+                    </activeMoietyName>
+                    <unit>mg/l</unit>
+                    <analyteIdList>
+                        <analyteId>gentamicin</analyteId>
+                    </analyteIdList>
+                    <analytesToMoietyFormula>
+                        <hardFormula>direct</hardFormula>
+                        <comments/>
+                    </analytesToMoietyFormula>
+                    <targets>
+                        <target>
+                            <targetType>peak</targetType>
+                            <targetValues>
+                                <unit>mg/l</unit>
+                                <min>
+                                    <standardValue>6</standardValue>
+                                </min>
+                                <max>
+                                    <standardValue>10</standardValue>
+                                </max>
+                                <best>
+                                    <standardValue>8</standardValue>
+                                </best>
+                                <toxicityAlarm>
+                                    <standardValue>1000</standardValue>
+                                </toxicityAlarm>
+                                <inefficacyAlarm>
+                                    <standardValue>0</standardValue>
+                                </inefficacyAlarm>
+                            </targetValues>
+                            <times>
+                                <unit>h</unit>
+                                <min>
+                                    <standardValue>0.5</standardValue>
+                                </min>
+                                <max>
+                                    <standardValue>3</standardValue>
+                                </max>
+                                <best>
+                                    <standardValue>2.5</standardValue>
+                                </best>
+                            </times>
+                            <comments>
+                                <comment lang='en'>TODO : Check the alarm values</comment>
+                            </comments>
+                        </target>
+                        <target>
+                            <targetType>residual</targetType>
+                            <targetValues>
+                                <unit>mg/l</unit>
+                                <min>
+                                    <standardValue>0.5</standardValue>
+                                </min>
+                                <max>
+                                    <standardValue>1.5</standardValue>
+                                </max>
+                                <best>
+                                    <standardValue>1</standardValue>
+                                </best>
+                                <toxicityAlarm>
+                                    <standardValue>1000</standardValue>
+                                </toxicityAlarm>
+                                <inefficacyAlarm>
+                                    <standardValue>0</standardValue>
+                                </inefficacyAlarm>
+                            </targetValues>
+                            <comments>
+                                <comment lang='en'>TODO : Check the alarm values</comment>
+                            </comments>
+                        </target>
+                    </targets>
+                </activeMoiety>
+            </activeMoieties>
+            <analyteGroups>
+                <analyteGroup>
+                    <groupId>gentamicin</groupId>
+                    <pkModelId>linear.2comp.macro</pkModelId>
+                    <analytes>
+                        <analyte>
+                            <analyteId>gentamicin</analyteId>
+                            <unit>mg/l</unit>
+                            <molarMass>
+                                <value>477.596</value>
+                                <unit>g/mol</unit>
+                            </molarMass>
+                            <description/>
+                            <errorModel>
+                                <errorModelType>mixed</errorModelType>
+                                <sigmas>
+                                    <sigma>
+                                        <standardValue>0.0999</standardValue>
+                                    </sigma>
+                                    <sigma>
+                                        <standardValue>0.178</standardValue>
+                                    </sigma>
+                                </sigmas>
+                                <comments>
+                                    <comment lang='fr'>add: en mg/L; prop, en % ie 0.178 = 17.8%</comment>
+                                    <comment lang='en'>add: in mg/L; prop, in % ie 0.178 = 17.8%</comment>
+                                </comments>
+                            </errorModel>
+                            <comments/>
+                        </analyte>
+                    </analytes>
+                    <dispositionParameters>
+                        <parameters>
+                            <parameter>
+                                <parameterId>CL</parameterId>
+                                <unit>l/h</unit>
+                                <parameterValue>
+                                    <standardValue>0.0886</standardValue>
+                                    <aprioriComputation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>bodyweight</id>
+                                                    <type>double</type>
+                                                </input>
+                                                <input>
+                                                    <id>gestationalage</id>
+                                                    <type>double</type>
+                                                </input>
+                                                <input>
+                                                    <id>postnatalage</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                mean_BW=2.170;
+                                                theta_bwcl = 0.75;
+                                                theta_gacl = 1.87561;
+                                                mean_ga = 34;
+                                                theta_pnacl = 0.0553356;
+                                                mean_pna = 1;
+                                                theta_CL = 0.0886;
+                                                
+                                                cl1 = theta_CL * Math.pow((bodyweight/ mean_BW),theta_bwcl);
+                                                cl2 = cl1*(1+theta_gacl*(gestationalage-mean_ga)/mean_ga);
+                                                cl3 = cl2*(1+theta_pnacl*(postnatalage-mean_pna)/mean_pna);
+                                                if (cl3 < 0) {
+                                                  cl3 = 0.001;
+                                                }
+                                                return cl3;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </aprioriComputation>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>exponential</bsvType>
+                                    <stdDevs>
+                                        <stdDev>0.893</stdDev>
+                                    </stdDevs>
+                                </bsv>
+                                <comments>
+                                    <comment lang='en'>Typical clearance calculated for a patients with CCR = 80 ml/min.</comment>
+                                </comments>
+                            </parameter>
+                            <parameter>
+                                <parameterId>V1</parameterId>
+                                <unit>l</unit>
+                                <parameterValue>
+                                    <standardValue>0.905</standardValue>
+                                    <aprioriComputation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>bodyweight</id>
+                                                    <type>double</type>
+                                                </input>
+                                                <input>
+                                                    <id>gestationalage</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                mean_BW=2.170;
+                                                theta_bwv1=1;
+                                                theta_gav1 = -0.920913;
+                                                mean_ga = 34;
+                                                theta_V1 = 0.905;
+                                                
+                                                vv1 = theta_V1 *Math.pow((bodyweight/mean_BW),theta_bwv1);
+                                                v2 = vv1*(1+theta_gav1*(gestationalage-mean_ga)/mean_ga);
+                                                if (v2 < 0) {
+                                                  v2 = 0.001;
+                                                }
+                                                return v2;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </aprioriComputation>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>exponential</bsvType>
+                                    <stdDevs>
+                                        <stdDev>0.184</stdDev>
+                                    </stdDevs>
+                                </bsv>
+                                <comments/>
+                            </parameter>
+                            <parameter>
+                                <parameterId>Q</parameterId>
+                                <unit>l/h</unit>
+                                <parameterValue>
+                                    <standardValue>0.161</standardValue>
+                                    <aprioriComputation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>bodyweight</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                mean_BW=2.170;
+                                                                                                    theta_bwq=0.75;
+                                                                                                    theta_Q = 0.161;
+                                                
+                                                                                                    q1 = theta_Q*Math.pow((bodyweight/mean_BW),theta_bwq);
+                                                                                                    if (q1 < 0) {
+                                                                                                      q1 = 0.001;
+                                                                                                    }
+                                                                                                    return q1;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </aprioriComputation>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>none</bsvType>
+                                    <stdDevs />
+                                </bsv>
+                                <comments/>
+                            </parameter>
+                            <parameter>
+                                <parameterId>V2</parameterId>
+                                <unit>l</unit>
+                                <parameterValue>
+                                    <standardValue>0.558</standardValue>
+                                    <aprioriComputation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>bodyweight</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                mean_BW=2.170;
+                                                                                                    theta_bwv3=1;
+                                                                                                    theta_V2 = 0.558;
+                                                
+                                                                                                    v3 = theta_V2*Math.pow((bodyweight/mean_BW),theta_bwv3);
+                                                                                                    if (v3 < 0) {
+                                                                                                      v3 = 0.001;
+                                                                                                    }
+                                                                                                    return v3;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </aprioriComputation>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>none</bsvType>
+                                    <stdDevs />
+                                </bsv>
+                                <comments/>
+                            </parameter>
+                        </parameters>
+                        <correlations>
+                            <correlation>
+                                <param1>CL</param1>
+                                <param2>V1</param2>
+                                <value>0.275</value>
+                                <comments/>
+                            </correlation>
+                        </correlations>
+                    </dispositionParameters>
+                </analyteGroup>
+            </analyteGroups>
+            <formulationAndRoutes>
+                <formulationAndRoute>
+                    <formulationAndRouteId>id0</formulationAndRouteId>
+                    <formulation>parenteralSolution</formulation>
+                    <administrationName>champ libre</administrationName>
+                    <administrationRoute>intravenousDrip</administrationRoute>
+                    <absorptionModel>infusion</absorptionModel>
+                    <dosages>
+                        <analyteConversions>
+                            <analyteConversion>
+                                <analyteId>gentamicin</analyteId>
+                                <factor>1</factor>
+                            </analyteConversion>
+                        </analyteConversions>
+                        <availableDoses>
+                            <unit>mg</unit>
+                            <default>
+                                <standardValue>5</standardValue>
+                            </default>
+                            <rangeValues>
+                                <from>
+                                    <standardValue>1</standardValue>
+                                </from>
+                                <to>
+                                    <standardValue>25</standardValue>
+                                </to>
+                                <step>
+                                    <standardValue>0.5</standardValue>
+                                </step>
+                            </rangeValues>
+                            <fixedValues />
+                        </availableDoses>
+                        <availableIntervals>
+                            <unit>h</unit>
+                            <default>
+                                <standardValue>24</standardValue>
+                            </default>
+                            <fixedValues>
+                                <value>8</value>
+                                <value>12</value>
+                                <value>18</value>
+                                <value>24</value>
+                                <value>30</value>
+                                <value>36</value>
+                                <value>42</value>
+                                <value>48</value>
+                                <value>60</value>
+                                <value>72</value>
+                            </fixedValues>
+                        </availableIntervals>
+                        <availableInfusions>
+                            <unit>min</unit>
+                            <default>
+                                <standardValue>30</standardValue>
+                            </default>
+                            <fixedValues>
+                                <value>5</value>
+                                <value>10</value>
+                                <value>15</value>
+                                <value>30</value>
+                                <value>45</value>
+                            </fixedValues>
+                        </availableInfusions>
+                        <comments/>
+                    </dosages>
+                    <absorptionParameters>
+                    </absorptionParameters>
+                </formulationAndRoute>
+            </formulationAndRoutes>
+            <timeConsiderations>
+                <halfLife>
+                    <unit>h</unit>
+                    <duration>
+                        <standardValue>2</standardValue>
+                    </duration>
+                    <multiplier>200</multiplier>
+                    <comments>
+                        <comment lang='en'>TODO : Check halflife</comment>
+                    </comments>
+                </halfLife>
+                <outdatedMeasure>
+                    <unit>d</unit>
+                    <duration>
+                        <standardValue>100</standardValue>
+                    </duration>
+                    <comments>
+                        <comment lang='en'>TODO : This value is not set now</comment>
+                    </comments>
+                </outdatedMeasure>
+            </timeConsiderations>
+            <comments/>
+        </drugModel>
+    </model>
