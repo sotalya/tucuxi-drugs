@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>Service of clinical pharmacology, CHUV, Lausanne</institution>
+                <email>paul.thoueille@chuv.ch</email>
+                <date>2025-07-14</date>
+                <comments/>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>‎J05AG06‎</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>doravirine</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Doravirine</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Doravirine is a non-nucleosidic reverse transcriptase inhibitor, mostly used in combination with other antiretroviral agents in the therapy of human immunodeficiency virus (HIV) infection. Its clinical antiviral efficacy is considered driven by the maintenance of circulating concentrations above a multiple of the in vitro IC50 (12nM = 5.1 µg/L in T lymphoid cells when extrapolated to 100% normal human serum). It has a good toleability, with neuropsychiatric events expected in case of marked overexposure. As it as substrate of CYP3A4, CYP3A4-inducers are susceptible to compromise its efficacy, and CYP3A4-inhibitors to increase circulating exposure.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>In biochemical assays, doravirine was found to display a 95%
+                                                                                inhibitory concentration of 8 ng/mL.. However, a clinical minimum trough concentration  (ie, 230 ng/mL) has been suggested based on efficacy and safety trials. This value corresponded to the 10th percentile of doravirine trough concentrations reported in phase III trials and was set as a conservative lower bound for efficacy for a daily dose of doravirine of 100 mg.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population pharmacokinetic analysis of doravirine in real-world people with HIV</name>
+            </studyName>
+            <studyAuthors>Thoueille P, Delarive L, Cavassini M, Buclin T, Decosterd LA, Marzolini C, Girardin FR, Guidi M; Swiss HIV Cohort Study</studyAuthors>
+            <description>
+                <desc lang='en'>A total of 174 doravirine concentrations measured in 146 PWH followed up in the therapeutic drug monitoring (TDM) program at the University Hospital of Lausanne (Switzerland) between 2019 and 2023 were included in the analysis.</desc>
+            </description>
+			<references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Thoueille2024,
+                        author = {Thoueille, P and Delarive, L and Cavassini, M and Buclin, T and Decosterd, LA and Marzolini, C and Girardin, FR and Guidi, M and {Swiss HIV Cohort Study}},
+                        title = {Population pharmacokinetic analysis of doravirine in real-world people with HIV},
+                        journal = {British Journal of Clinical Pharmacology}, year = {2024}, volume = {90}, pages = {1058--1065},
+                        doi = {10.1111/bcp.15975}
+                    }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1111/bcp.15975]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>doravirine</drugId>
+        <drugModelId>ch.tucuxi.doravirine.thoueille2023</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Patients adultes vivant avec le VIH traités par doravirine, âgés de 18 à 80 ans.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The age shall be between 18 and 80 years</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs />
+                            <code>
+                                <![CDATA[
+                                return ((age >= 18) && (age <= 80));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>Age</name>
+                    <name lang='fr'>Age</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Age of the patient, in years</desc>
+                    <desc lang='fr'>Âge du patient, en années</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>55</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>The age shall be in the interval [18,80].</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 18) && (age <= 80));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>Inhibitor</covariateId>
+                <covariateName>
+                    <name lang='en'>Inhibitor</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>CYP3A inhibitor</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>int</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Inhibitor should be 0 or 1</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>Inhibitor</id>
+                                    <type>int</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((Inhibitor>= 0.0) && (Inhibitor<= 1.0));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>
+                    </comment>
+                </comments>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>doravirine</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Doravirine</name>
+                </activeMoietyName>
+                <unit>ng/ml</unit>
+                <analyteIdList>
+                    <analyteId>doravirine</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>ng/ml</unit>
+                            <min>
+                                <standardValue>230</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>4000</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>1000</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>4000</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>8</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments/>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>doravirine</groupId>
+                <pkModelId>linear.1comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>doravirine</analyteId>
+                        <unit>ug/l</unit>
+                        <molarMass>
+                            <value>425.7</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>Doravirine is a directly active agent and does not form clinically active metabolites. While the M9 metabolite might be of concern for safety, as it is overproduced in the presence of CYP3A4 induces, its pop PK description is not available.</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>proportional</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.26</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>3.98</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>age</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>Inhibitor</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            TVCL = 3.98 * (1-0.502*Inhibitor)*(1 - 0.67*(age - 55)/55);                                               return TVCL;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.27</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>CL must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>82.2</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>V must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>oralSolution</formulation>
+                <administrationName>Doravirine</administrationName>
+                <administrationRoute>oral</administrationRoute>
+                <absorptionModel>extra</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>doravirine</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>100</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>100</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>300</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>100</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>24</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>12</value>
+                            <value>24</value>
+                            <value>48</value>
+                            <value>72</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                    <parameterSetAnalyteGroup>
+                        <analyteGroupId>doravirine</analyteGroupId>
+                        <absorptionModel>extra</absorptionModel>
+                        <parameterSet>
+                            <parameters>
+                                <parameter>
+                                    <parameterId>F</parameterId>
+                                    <unit>%</unit>
+                                    <parameterValue>
+                                        <standardValue>1</standardValue>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>none</bsvType>
+                                        <stdDevs />
+                                    </bsv>
+                                    <validation>
+                                        <errorMessage>
+                                            <text lang='fr'>
+                                            </text>
+                                        </errorMessage>
+                                        <operation>
+                                            <softFormula>
+                                                <inputs />
+                                                <code>
+                                                    <![CDATA[
+                                                    return F <= 1.0 && F > 0.0;
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                    <parameter>
+                                        <parameterId>Ka</parameterId>
+                                        <unit>h-1</unit>
+                                        <parameterValue>
+                                            <standardValue>1.9</standardValue>
+                                        </parameterValue>
+                                        <bsv>
+                                            <bsvType>none</bsvType>
+                                            <stdDevs />
+                                        </bsv>
+                                        <validation>
+                                            <errorMessage>
+                                                <text lang='fr'>
+                                                </text>
+                                            </errorMessage>
+                                            <operation>
+                                                <softFormula>
+                                                    <inputs>
+                                                        <input>
+                                                            <id>Ka</id>
+                                                            <type>double</type>
+                                                        </input>
+                                                    </inputs>
+                                                    <code>
+                                                        <![CDATA[
+                                                        return Ka > 0.0;
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                </parameters>
+                                <correlations />
+                            </parameterSet>
+                        </parameterSetAnalyteGroup>
+                    </absorptionParameters>
+                </formulationAndRoute>
+            </formulationAndRoutes>
+            <timeConsiderations>
+                <halfLife>
+                    <unit>h</unit>
+                    <duration>
+                        <standardValue>15</standardValue>
+                    </duration>
+                    <multiplier>10</multiplier>
+                    <comments>
+                        <comment lang='en'>The half-life mentioned by the manufacturer is 12 to 21 h. We have calculated 15 h based on PK parameters.</comment>
+                    </comments>
+                </halfLife>
+                <outdatedMeasure>
+                    <unit>d</unit>
+                    <duration>
+                        <standardValue>100</standardValue>
+                    </duration>
+                    <comments>
+                        <comment lang='en'>After 3 months, the past TDM values can be neglected</comment>
+                    </comments>
+                </outdatedMeasure>
+            </timeConsiderations>
+            <comments/>
+        </drugModel>
+    </model>
