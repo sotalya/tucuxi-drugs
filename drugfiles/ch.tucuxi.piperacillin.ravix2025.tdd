@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Anne Ravix</revisionAuthorName>
+                <institution>CRISP CHUV</institution>
+                <email>anne.ravix@chuv.ch</email>
+                <date>2025-10-13</date>
+                <comments/>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J01CA12</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>piperacillin</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Piperacillin</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Tazobac is a combination of a beta-lactam antibiotic (piperacillin) and a beta-lactamase inhibitor (tazobactam).</desc>
+                <desc lang='en'>Tazobac est une combinaison d’un antibiotique bêta-lactame (pipéracilline) et d’un inhibiteur de bêta-lactamase (tazobactam).</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>100%ft&gt;MIC</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Piperacillin Dosing in Pediatric Patients and Augmented Renal Clearance: Are Current Guidelines Sufficient to Achieve Therapeutic Concentration Coverage?</name>
+            </studyName>
+            <studyAuthors>Anne Ravix, Ermindo Roberto Di Paolo, Kim Dao, Maria-Helena Perez, Pierre Alex Crisinel, Thierry Buclin, Pascal André, Catia Marzolini, Chantal Csajka, Monia Guidi</studyAuthors>
+            <description>
+                <desc lang='en'>This study aimed to evaluate the adequacy of piperacillin dosing regimens to attain PK/PD targets recommended by various pediatric guidelines using a population pharmacokinetic (popPK) analysis of real-world pediatric patients, focusing on ARC.</desc>
+            </description>
+			<references>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1093/jac/dkaf387]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>piperacillin</drugId>
+        <drugModelId>ch.tucuxi.piperacillin.ravix2025</drugModelId>
+		<domain>
+            <description>
+                <desc lang='en'>Hospitalised children aged 3 months to 18 years (oncology, intensive and intermediate care, surgery, general paediatrics), weighing 5-73 kg, creatinine clearance (bedside Schwartz) 23-540 mL/min/1.73 m2, without ECMO or renal replacement therapy.</desc>
+                <desc lang='fr'>Enfants hospitalisés âgés de 3 mois à 18 ans (oncologie, soins intensifs et intermédiaires, chirurgie, pédiatrie générale), pesant de 5 à 73 kg, avec une clairance de la créatinine (Schwartz bedside) de 23 à 540 mL/min/1,73 m2, sans ECMO ni épuration extrarénale.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The age should be between 0 and 19 years.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age>=0) && (age<=19)) ;
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>Body weight should be between 5 and 73 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 5) && (bodyweight <= 73)) ;
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>9.2</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>The age should be positif</text>
+                        <text lang='fr'>L&apos;âge doit être positive</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age>=0) ;
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weigt</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>27.6</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight should be positif</text>
+                        <text lang='fr'>Le poids doit être positif</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight >0) ;
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>clcr</covariateId>
+                <covariateName>
+                    <name lang='en'>creatinine clearance</name>
+                    <name lang='fr'>clairance de la créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s creatinine clearance (Schwartz bedside) in mL/min/1.73m2.</desc>
+                    <desc lang='fr'>Clairance de la créatinine (formule de Schwartz révisée) du patient en mL/min/1.73m2.</desc>
+                </description>
+                <unit>ml/min</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>100</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Creatinine clearance should be positif</text>
+                        <text lang='fr'>La clairance de la créatinine doit être positive</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>clcr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (clcr >0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>piperacillin</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>piperacillin</name>
+                </activeMoietyName>
+                <unit>mg/l</unit>
+                <analyteIdList>
+                    <analyteId>piperacillin</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>mg/l</unit>
+                            <min>
+                                <standardValue>8</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>30</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>20</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>360</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>4</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments/>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>piperacillin</groupId>
+                <pkModelId>linear.2comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>piperacillin</analyteId>
+                        <unit>mg/l</unit>
+                        <molarMass>
+                            <value>517.56</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>-</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>proportional</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.63</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>9.3</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>clcr</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            Hill = 3.50 ;
+                                            EC_50 = 62 ;
+                                            
+                                            TVCL = 9.30 * Math.pow((bodyweight/27.6), 0.75) * (Math.pow(clcr, Hill) / (Math.pow(clcr, Hill) + Math.pow(EC_50, Hill))) ;
+                                            
+                                            return TVCL ;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.31</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>CL must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V1</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>8.4</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            TVV1 = 8.40 * (bodyweight/27.6) ;
+                                            
+                                            return TVV1 ;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>V1 must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V1</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V1 > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V2</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>2</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            TVV2 = 2 * (bodyweight / 27.6) ;
+                                            
+                                            return TVV2 ;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>V2 must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V2</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V2 > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>Q</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>0.63</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            TVQ = 0.63 * Math.pow((bodyweight/27.6), 0.75) ;
+                                            
+                                            return TVQ ;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>Q must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>Q</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return Q > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>parenteralSolution</formulation>
+                <administrationName>infusion</administrationName>
+                <administrationRoute>intravenousDrip</administrationRoute>
+                <absorptionModel>infusion</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>piperacillin</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>400</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>100</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>4000</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>100</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>8</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>4</value>
+                            <value>6</value>
+                            <value>8</value>
+                            <value>12</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <availableInfusions>
+                        <unit>min</unit>
+                        <default>
+                            <standardValue>120</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>60</value>
+                            <value>120</value>
+                            <value>180</value>
+                            <value>240</value>
+                        </fixedValues>
+                    </availableInfusions>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                </absorptionParameters>
+            </formulationAndRoute>
+        </formulationAndRoutes>
+        <timeConsiderations>
+            <halfLife>
+                <unit>h</unit>
+                <duration>
+                    <standardValue>3</standardValue>
+                </duration>
+                <multiplier>10</multiplier>
+                <comments/>
+            </halfLife>
+            <outdatedMeasure>
+                <unit>d</unit>
+                <duration>
+                    <standardValue>10</standardValue>
+                </duration>
+                <comments/>
+            </outdatedMeasure>
+        </timeConsiderations>
+        <comments/>
+    </drugModel>
+</model>
