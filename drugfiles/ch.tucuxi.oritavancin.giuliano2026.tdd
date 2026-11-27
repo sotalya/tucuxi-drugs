@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>Service de Pharmacologie clinique, Centre Hospitalier Universitaire Vaudois, Lausanne (Switzerland)</institution>
+                <email>paul.thoueille@chuv.ch</email>
+                <date>2026-08-28</date>
+                <comments>
+                    <comment lang='en'>Model encoded from the final population PK model of Giuliano et al., Int J Antimicrob Agents 2026;67:107943. Three-compartment linear model, no covariate retained. Population estimates and IIV taken from the &quot;Final model estimate&quot; column of Table 2.</comment>
+                    <comment lang='fr'>Modele encode a partir du modele de PK de population final de Giuliano et al., Int J Antimicrob Agents 2026;67:107943. Modele lineaire a trois compartiments, aucune covariable retenue. Estimations de population et variabilite interindividuelle issues de la colonne &quot;Final model estimate&quot; du Tableau 2.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J01XA05</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>oritavancin</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Oritavancin</name>
+                <name lang='fr'>Oritavancine</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Oritavancin is a long-acting lipoglycopeptide active against gram-positive organisms, including methicillin-resistant Staphylococcus aureus and enterococci. It is approved as a single 1200 mg intravenous dose for acute bacterial skin and skin structure infections, but is increasingly used off-label as repeated doses for deep-seated infections (osteomyelitis, prosthetic joint infection, endocarditis, vascular graft and device infections) where prolonged exposure is required. Disposition is tri-exponential with median alpha, beta and gamma half-lives of about 2, 13 and 242 hours. The drug is not metabolised and has almost no renal or hepatic clearance; the rapid early decline reflects uptake by the reticuloendothelial system. About 60 to 80 percent of the exposure over a 7-day interval occurs within the first 72 hours.</desc>
+                <desc lang='fr'>L&apos;oritavancine est un lipoglycopeptide a longue duree d&apos;action actif sur les germes Gram positifs, y compris Staphylococcus aureus resistant a la methicilline et les enterocoques. Elle est approuvee en dose unique de 1200 mg par voie intraveineuse pour les infections aigues de la peau et des tissus mous, mais elle est de plus en plus utilisee hors indication en doses repetees pour les infections profondes (osteomyelite, infection de prothese articulaire, endocardite, infections de greffon vasculaire et de materiel implante) qui necessitent une exposition prolongee. La disposition est tri-exponentielle, avec des demi-vies alpha, beta et gamma medianes d&apos;environ 2, 13 et 242 heures. Le medicament n&apos;est pas metabolise et sa clairance renale et hepatique est quasi nulle; la decroissance rapide initiale traduit la captation par le systeme reticulo-endothelial. Environ 60 a 80 pour cent de l&apos;exposition sur un intervalle de 7 jours survient dans les 72 premieres heures.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>Two sampling times carry most of the information for repeated-dose therapy. A concentration measured 24 hours after the start of the first infusion is a near-linear surrogate of the exposure over the first 72 hours (AUC0-72 = 58.8 x C24 + 657, R2 = 0.93 over the range of simulated concentrations); the same precision is obtained anywhere between 22 and 28 hours. A concentration measured at the end of week 1 (168 hours, C168) is used to select the redosing interval: with C168 at or above 2.5 mg/L (about two thirds of patients) a 2-week interval maintains a trough at or above 2.5 mg/L in more than 90 percent of cases; with C168 at or above 5.5 mg/L (about 15 percent of patients) a 3-week interval reaches 92 percent; C168 at or above 7.5 mg/L is uncommon, so 4-week dosing is rarely justified. Without TDM, weekly dosing gives the highest probability of maintaining the target and should be the default. Note that the AUC0-72 target of 1498 mg.h/L cannot be expressed as a Tucuxi target because the dosing interval (168 hours and above) does not coincide with the 72-hour window; it must be checked separately from the 24-hour concentration.</text>
+                <text lang='fr'>Deux temps de prelevement portent l&apos;essentiel de l&apos;information en traitement repete. Une concentration mesuree 24 heures apres le debut de la premiere perfusion est un substitut quasi lineaire de l&apos;exposition sur les 72 premieres heures (AUC0-72 = 58.8 x C24 + 657, R2 = 0.93 sur l&apos;etendue des concentrations simulees); la meme precision est obtenue entre 22 et 28 heures. Une concentration mesuree a la fin de la premiere semaine (168 heures, C168) sert a choisir l&apos;intervalle de readministration: avec un C168 superieur ou egal a 2.5 mg/L (environ deux tiers des patients), un intervalle de 2 semaines maintient une residuelle superieure ou egale a 2.5 mg/L dans plus de 90 pour cent des cas; avec un C168 superieur ou egal a 5.5 mg/L (environ 15 pour cent des patients), un intervalle de 3 semaines atteint 92 pour cent; un C168 superieur ou egal a 7.5 mg/L est rare, donc un intervalle de 4 semaines est rarement justifie. Sans suivi therapeutique, l&apos;administration hebdomadaire offre la plus forte probabilite d&apos;atteindre la cible et doit rester le choix par defaut. A noter que la cible d&apos;AUC0-72 de 1498 mg.h/L ne peut pas etre exprimee comme cible Tucuxi car l&apos;intervalle de dosage (168 heures et plus) ne coincide pas avec la fenetre de 72 heures; elle doit etre verifiee separement a partir de la concentration a 24 heures.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Precision redosing of oritavancin: a population pharmacokinetic framework to optimize long-term therapy for complex gram-positive infections</name>
+            </studyName>
+            <studyAuthors>S. Giuliano, A. D&apos;Avolio, J. Angelini, A. de Nicolo, S. Ferin, C. Martino, L. Martini, M. Merelli, F. Russiani, C. Tascini, M.P. Pai</studyAuthors>
+            <description>
+                <desc lang='en'>Retrospective population PK analysis of 23 adults treated with 1200 mg oritavancin intravenously over 3 hours at a single centre in Udine, Italy, contributing 249 total plasma concentrations. Patients on renal replacement therapy were excluded. Approximately 70 percent received multiple doses, most commonly 8 to 14 days apart, with the longest course lasting 14 months. A three-compartment model with additive and proportional residual error gave the best fit (BICc 2176.2 versus 2187.4 for two compartments). Age was the only covariate reaching statistical significance on clearance but was discarded because of poor correlation and a non-physiological positive slope, so the final model contains no covariate. Parameter estimates were consistent with the US FDA reviewer model, with clearance about 31 percent lower and higher interindividual variability on clearance.</desc>
+            </description>
+            <references>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1016/j.ijantimicag.2026.107943]]>
+                </reference>
+            </references>
+        </study>
+        <comments>
+            <comment lang='en'>Intended for a posteriori (Bayesian) forecasting and redosing interval selection in adults receiving repeated 1200 mg oritavancin doses. The model is built on a small, comorbidity-rich retrospective cohort (23 patients) and describes total, not free, plasma concentrations; no protein-binding measurements were available. It does not apply to patients receiving renal replacement therapy, nor to paediatric patients.</comment>
+            <comment lang='fr'>Destine a la prevision bayesienne a posteriori et au choix de l&apos;intervalle de readministration chez l&apos;adulte recevant des doses repetees de 1200 mg d&apos;oritavancine. Le modele repose sur une cohorte retrospective restreinte et fortement comorbide (23 patients) et decrit les concentrations plasmatiques totales, non libres; aucune mesure de liaison proteique n&apos;etait disponible. Il ne s&apos;applique pas aux patients sous epuration extrarenale ni aux patients pediatriques.</comment>
+        </comments>
+    </head>
+    <drugModel>
+        <drugId>oritavancin</drugId>
+        <drugModelId>ch.tucuxi.oritavancin.giuliano2026</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adult patients not receiving renal replacement therapy, aged 18-90 years, weight 40-160 kg.</desc>
+                <desc lang='fr'>Patients adultes ne recevant pas de traitement d&apos;epuration extrarenale, ages de 18 a 90 ans, pesant de 40 a 160 kg.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>soft</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes an adult population aged from 18 to 90 years (median 60, IQR 51-74).</text>
+                        <text lang='fr'>L&apos;etude porte sur une population adulte agee de 18 a 90 ans (mediane 60, EIQ 51-74).</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 18) && (age <= 90));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>soft</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 40 and 160 kg (median 73, IQR 69-94).</text>
+                        <text lang='fr'>L&apos;etude porte sur une population pesant entre 40 et 160 kg (mediane 73, EIQ 69-94).</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 40) && (bodyweight <= 160));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg. Not used by the PK model: no covariate was retained in the final model. Declared for domain checking only.</desc>
+                    <desc lang='fr'>Poids du patient en kg. Non utilise par le modele PK: aucune covariable n&apos;a ete retenue dans le modele final. Declare uniquement pour la verification du domaine.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>73</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit etre positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>age</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years. Not used by the PK model: age was tested on clearance but discarded because of poor correlation (R2 = 0.14) and a non-physiological positive slope. Declared for domain checking only.</desc>
+                    <desc lang='fr'>Age du patient en annees. Non utilise par le modele PK: l&apos;age a ete teste sur la clairance mais ecarte en raison d&apos;une correlation faible (R2 = 0.14) et d&apos;une pente positive non physiologique. Declare uniquement pour la verification du domaine.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>60</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;age doit etre positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>oritavancin</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Oritavancin</name>
+                </activeMoietyName>
+                <unit>mg/l</unit>
+                <analyteIdList>
+                    <analyteId>oritavancin</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>mg/l</unit>
+                            <min>
+                                <standardValue>2.5</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>10</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>3</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>15</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>1</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments>
+                            <comment lang='en'>Only the lower bound is supported by evidence. Published TDM-guided case reports show effective troughs in the 2-4 mg/L range with 3 mg/L proposed as a practical cut-point; 2.5 mg/L (roughly 2 times the MIC90, with 85-90 percent protein binding) was used as the lower-bound threshold in the source publication. The best value of 5 mg/L is the week-1 concentration above which a 2-week interval maintains the trough in 100 percent and a 3-week interval in 89 percent of simulated subjects. No exposure-response relationship for toxicity has been established for oritavancin, so the max and toxicityAlarm values are deliberately permissive plausibility guards rather than evidence-based limits: they are set high so that adjustment scoring is driven by the lower bound. Tighten them only if local practice defines an upper limit. The separate AUC0-72 target of 1498 mg.h/L (AUC0-72/MIC at least 11982 for an MIC of 0.125 mg/L) is not representable here because it does not coincide with the dosing interval.</comment>
+                            <comment lang='fr'>Seule la borne inferieure repose sur des donnees. Les cas publies avec suivi therapeutique montrent des residuelles efficaces entre 2 et 4 mg/L, avec 3 mg/L propose comme seuil pratique; 2.5 mg/L (environ 2 fois la CMI90, avec une liaison proteique de 85-90 pour cent) a ete retenu comme seuil inferieur dans la publication source. La valeur optimale de 5 mg/L correspond a la concentration a une semaine au-dessus de laquelle un intervalle de 2 semaines maintient la residuelle chez 100 pour cent et un intervalle de 3 semaines chez 89 pour cent des sujets simules. Aucune relation exposition-toxicite n&apos;est etablie pour l&apos;oritavancine: les valeurs max et toxicityAlarm sont donc des garde-fous de plausibilite volontairement larges, afin que le score d&apos;adaptation soit gouverne par la borne inferieure. Ne les resserrer que si une limite superieure est definie localement. La cible distincte d&apos;AUC0-72 de 1498 mg.h/L (AUC0-72/CMI d&apos;au moins 11982 pour une CMI de 0.125 mg/L) n&apos;est pas representable ici car elle ne coincide pas avec l&apos;intervalle de dosage.</comment>
+                        </comments>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>oritavancin</groupId>
+                <pkModelId>linear.3comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>oritavancin</analyteId>
+                        <unit>mg/l</unit>
+                        <molarMass>
+                            <value>1793.1</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>Total plasma oritavancin. The drug is not metabolised and has no active derivative. Concentrations were quantified by UHPLC-MS/MS with a lower limit of quantification of 0.6 mg/L.</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>mixed</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>1.13</standardValue>
+                                </sigma>
+                                <sigma>
+                                    <standardValue>0.32</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments>
+                                <comment lang='en'>Additive sigma 1.13 mg/L then proportional sigma 0.32, following the sigma order used in the other CHUV models. Verify the order against a Tucuxi run before clinical use: an inverted order would badly distort the Bayesian weighting of low concentrations.</comment>
+                            </comments>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>0.31</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.415</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Calculated CL must be positive.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V1</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>5.39</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.36</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Calculated V1 must be positive.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V1</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V1 > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>Q2</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>0.38</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.663</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Calculated Q2 must be positive.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>Q2</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return Q2 > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V2</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>80.5</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.236</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Calculated V2 must be positive.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V2</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V2 > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>Q3</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>0.52</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Calculated Q3 must be positive.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>Q3</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return Q3 > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments>
+                                <comment lang='en'>IIV was not estimable for Q3 in the source model.</comment>
+                            </comments>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V3</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>4.6</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Calculated V3 must be positive.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V3</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V3 > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments>
+                                <comment lang='en'>IIV was intentionally omitted for V3 in the source model because of poor parameter precision (RSE 61.5 percent on the fixed effect; the FDA reviewer model retained an IIV with an RSE of 260 percent). V3 is the shallow compartment paired with Q3.</comment>
+                            </comments>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>parenteralSolution</formulation>
+                <administrationName>intravenous infusion</administrationName>
+                <administrationRoute>intravenousDrip</administrationRoute>
+                <absorptionModel>infusion</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>oritavancin</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>1200</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>800</value>
+                            <value>1200</value>
+                        </fixedValues>
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>168</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>168</value>
+                            <value>336</value>
+                            <value>504</value>
+                            <value>672</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <availableInfusions>
+                        <unit>min</unit>
+                        <default>
+                            <standardValue>180</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>60</value>
+                            <value>180</value>
+                        </fixedValues>
+                    </availableInfusions>
+                    <comments>
+                        <comment lang='en'>1200 mg over 3 hours is the only regimen studied and the only approved dose, so the dose range is degenerate and the adjustment engine varies the interval alone. Intervals of 168, 336, 504 and 672 hours correspond to the 1-, 2-, 3- and 4-week regimens simulated in the source publication.</comment>
+                    </comments>
+                </dosages>
+                <absorptionParameters>
+                </absorptionParameters>
+            </formulationAndRoute>
+        </formulationAndRoutes>
+        <timeConsiderations>
+            <halfLife>
+                <unit>h</unit>
+                <duration>
+                    <standardValue>240</standardValue>
+                </duration>
+                <multiplier>8</multiplier>
+                <comments>
+                    <comment lang='en'>Terminal (gamma) half-life, median 10 days. With a multiplier of 8 the steady-state horizon is about 1920 hours, consistent with the source simulations, which reached near-steady state around the 11th weekly dose.</comment>
+                </comments>
+            </halfLife>
+            <outdatedMeasure>
+                <unit>d</unit>
+                <duration>
+                    <standardValue>60</standardValue>
+                </duration>
+                <comments>
+                    <comment lang='en'>Given the 10-day terminal half-life, a concentration remains informative far longer than for conventional antibiotics.</comment>
+                </comments>
+            </outdatedMeasure>
+        </timeConsiderations>
+        <comments/>
+    </drugModel>
+</model>
