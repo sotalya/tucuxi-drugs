@@ -1,0 +1,629 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Thierry Buclin</revisionAuthorName>
+                <institution>Centre Hospitalier Universitaire Vaudois - Service de Pharmacologie clinique</institution>
+                <email>thierry.buclin@chuv.ch</email>
+                <date>2020-03-25</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2021-01-04</date>
+                <comments>
+                    <comment lang='en'>Modified the half life multiplier</comment>
+                </comments>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-20</date>
+                <comments>
+                    <comment lang='en'>Added DOI reference.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>P01BA02</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>hydroxychloroquine</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Hydroxychloroquine</name>
+                <name lang='fr'>Hydroxychloroquine</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Hydroxychloroquine (HCQ) is an antimalarial drug used as chemoprophylaxis against malaria caused by Plasmodium vivax in the Republic of Korea Army (ROKA).</desc>
+                <desc lang='fr'>L’hydroxychloroquine (HCQ) est un médicament antipaludique utilisé en chimioprophylaxie contre le paludisme causé par Plasmodium vivax dans l’armée de la République de Corée (ROKA).</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>The PK characteristics of HCQ and a prophylactic dose of HCQ sulfate of 400 mg once a week, which has been proposed to be adequate for the prevention of vivax malaria among individuals in the Republic of Korea, since the plasma concentrations of HCQ were high enough to exert antimalarial activity.</text>
+                <text lang='fr'>Les caractéristiques pharmacocinétiques de l’HCQ et une dose prophylactique de sulfate d’HCQ de 400 mg une fois par semaine ont été proposées comme adéquates pour la prévention du paludisme à Plasmodium vivax chez les individus en République de Corée, les concentrations plasmatiques d’HCQ étant suffisamment élevées pour exercer une activité antipaludique.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Pharmacokinetics of hydroxychloroquine and its clinical implications in chemoprophylaxis against malaria caused by Plasmodium vivax</name>
+            </studyName>
+            <studyAuthors>Hyeong-Seok Lim, Jeong-Soo Im, Joo-Youn Cho, Kyun-Seop Bae, Terry A Klein, Joon-Sup Yeom, Tae-Seon Kim, Jae-Seon Choi, In-Jin Jang, Jae-Won Park</studyAuthors>
+            <description>
+                <desc lang='en'>Hydroxychloroquine (HCQ) is an antimalarial drug used as chemoprophylaxis against malaria caused by Plasmodium vivax in the Republic of Korea Army (ROKA). In this study, we evaluated the pharmacokinetics (PK) of HCQ and its metabolites and the relationship between the PK of HCQ and the effect of treatment of HCQ on vivax malaria in South Koreans.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Lim2009,
+                                          title = {Pharmacokinetics of Hydroxychloroquine and Its Clinical Implications in Chemoprophylaxis Against Malaria Caused by Plasmodium vivax},
+                                          journal = {Antimicrobial Agents and Chemotherapy},
+                                          volume = {53},
+                                          number = {4},
+                                          pages = {1468--1475},
+                                          year = {2009},
+                                          doi = {10.1128/AAC.00339-08},
+                                          url = {https://doi.org/10.1128/aac.00339-08},
+                                          author = {Hyeong-Seok Lim and Jeong-Soo Im and Joo-Youn Cho and Kyun-Seop Bae and Terry A. Klein and Joon-Sup Yeom and Tae-Seon Kim and Jae-Seon Choi and In-Jin Jang and Jae-Won Park},
+                                          keywords = {Hydroxychloroquine, Pharmacokinetics, Malaria, Plasmodium vivax, Chemoprophylaxis},
+                                          abstract = {Hydroxychloroquine (HCQ) is an antimalarial drug used as chemoprophylaxis against malaria caused by Plasmodium vivax in the Republic of Korea Army (ROKA). In this study, we evaluated the pharmacokinetics (PK) of HCQ and its metabolites and the relationship between the PK of HCQ and the effect of treatment of HCQ on vivax malaria in South Koreans. Three PK studies of HCQ were conducted with 91 healthy subjects and patients with vivax malaria. Plasma concentrations were analyzed by noncompartmental and mixed-effect modeling approaches. A two-compartment model with first-order absorption best described the data. The clearance and the central and peripheral volumes of distribution were 15.5 liters/h, 733 liters, and 1,630 liters, respectively. We measured the plasma concentrations of HCQ in patients with prophylactic failure of HCQ and compared them with the prediction intervals of the simulated concentrations for HCQ from the final PK model built in this study. In 71% of the patients with prophylactic failure, the plasma concentrations of HCQ were below the lower bounds of the 95% prediction interval, while only 8% of them showed higher levels than the upper bounds of the 95% prediction interval. We report that a significant cause of prophylactic failure among the individuals in ROKA was ascribed to plasma concentrations of HCQ lower than those predicted by the PK model. However, prophylactic failure despite sufficient plasma concentrations of HCQ was confirmed in several individuals, warranting continued surveillance to monitor changes in the HCQ susceptibility of Plasmodium vivax in the Republic of Korea.}
+                                        }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1128/aac.00339-08]]>
+                </reference>
+            </references>
+        </study>
+        <comments>
+            <comment lang='en'>Comment to complete</comment>
+        </comments>
+    </head>
+    <drugModel>
+        <drugId>hydroxychloroquine</drugId>
+        <drugModelId>ch.tucuxi.hydroxychloroquine.lim2009</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adults, both healthy volunteers and Malaria patients, treated with hydroxychloroquine, aged 19-70 years, weight 48-90 kg.</desc>
+                <desc lang='en'>Adultes, à la fois volontaires sains et patients atteints de paludisme, traités par hydroxychloroquine, âgés de 19 à 70 ans, pesant de 48 à 90 kg.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 19 to 70 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 19 à 70 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 19) && (age <= 70));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 48 and 90 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 48 et 90 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 48) && (bodyweight <= 90));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>28</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>68</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>hydroxychloroquine</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Hydroxychloroquine</name>
+                </activeMoietyName>
+                <unit>ug/l</unit>
+                <analyteIdList>
+                    <analyteId>hydroxychloroquine</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>ug/l</unit>
+                            <min>
+                                <standardValue>1000</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>1500</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>1200</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>2000</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>500</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments>
+                            <comment lang='en'>comment to add</comment>
+                        </comments>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>hydroxychloroquine</groupId>
+                <pkModelId>linear.2comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>hydroxychloroquine</analyteId>
+                        <unit>ug/l</unit>
+                        <molarMass>
+                            <value>336</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>Plasma concentration - description to add</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>mixed</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>2.77</standardValue>
+                                </sigma>
+                                <sigma>
+                                    <standardValue>0.27</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments>
+                                <comment lang='en'>Mixed error model additive + proportional (attention : reference article gives additive without unit -&gt; assumed in ug/L !)</comment>
+                            </comments>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>10.9</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>proportional</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.161</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>CL must be strictly positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V1</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>437</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>proportional</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.232</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>V1 must be strictly positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V1</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V1 > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V2</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>1390</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>proportional</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.715</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>V2 must be strictly positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V2</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V2 > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>Q</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>45.1</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>Q must be strictly positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>Q</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return Q > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>oralSolution</formulation>
+                <administrationName>Hydroxychloroquine sulfate tablets</administrationName>
+                <administrationRoute>oral</administrationRoute>
+                <absorptionModel>extra</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>hydroxychloroquine</analyteId>
+                            <factor>0.775</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>200</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>200</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>2000</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>200</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>12</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>6</value>
+                            <value>8</value>
+                            <value>12</value>
+                            <value>18</value>
+                            <value>24</value>
+                            <value>36</value>
+                            <value>48</value>
+                            <value>72</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                    <parameterSetAnalyteGroup>
+                        <analyteGroupId>hydroxychloroquine</analyteGroupId>
+                        <absorptionModel>extra</absorptionModel>
+                        <parameterSet>
+                            <parameters>
+                                <parameter>
+                                    <parameterId>F</parameterId>
+                                    <unit>-</unit>
+                                    <parameterValue>
+                                        <standardValue>1</standardValue>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>none</bsvType>
+                                        <stdDevs />
+                                    </bsv>
+                                    <validation>
+                                        <errorMessage>
+                                            <text lang='fr'>F must be strictly positive</text>
+                                        </errorMessage>
+                                        <operation>
+                                            <softFormula>
+                                                <inputs>
+                                                    <input>
+                                                        <id>F</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
+                                                <code>
+                                                    <![CDATA[
+                                                    return F <= 1.0 and F > 0.0;
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                    <parameter>
+                                        <parameterId>Ka</parameterId>
+                                        <unit>h-1</unit>
+                                        <parameterValue>
+                                            <standardValue>0.795</standardValue>
+                                        </parameterValue>
+                                        <bsv>
+                                            <bsvType>none</bsvType>
+                                            <stdDevs />
+                                        </bsv>
+                                        <validation>
+                                            <errorMessage>
+                                                <text lang='fr'>ka must be strictly positive</text>
+                                            </errorMessage>
+                                            <operation>
+                                                <softFormula>
+                                                    <inputs>
+                                                        <input>
+                                                            <id>Ka</id>
+                                                            <type>double</type>
+                                                        </input>
+                                                    </inputs>
+                                                    <code>
+                                                        <![CDATA[
+                                                        return Ka > 0.0;
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments>
+                                            <comment lang='en'>For absorption, ALAG (0.389 h) has been lumped with ka (1.15 h-1)</comment>
+                                        </comments>
+                                    </parameter>
+                                </parameters>
+                                <correlations />
+                            </parameterSet>
+                        </parameterSetAnalyteGroup>
+                    </absorptionParameters>
+                </formulationAndRoute>
+            </formulationAndRoutes>
+            <timeConsiderations>
+                <halfLife>
+                    <unit>h</unit>
+                    <duration>
+                        <standardValue>172</standardValue>
+                    </duration>
+                    <multiplier>4</multiplier>
+                    <comments>
+                        <comment lang='en'>Comment to add</comment>
+                    </comments>
+                </halfLife>
+                <outdatedMeasure>
+                    <unit>d</unit>
+                    <duration>
+                        <standardValue>336</standardValue>
+                    </duration>
+                    <comments>
+                        <comment lang='en'>Outdated measure</comment>
+                    </comments>
+                </outdatedMeasure>
+            </timeConsiderations>
+            <comments>
+                <comment lang='en'>comment for drug model - to be added</comment>
+            </comments>
+        </drugModel>
+    </model>
