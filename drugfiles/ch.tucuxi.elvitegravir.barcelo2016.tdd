@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>Service of clinical pharmacology, CHUV, Lausanne</institution>
+                <email>paul.thoueille@chuv.ch</email>
+                <date>2025-07-29</date>
+                <comments/>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J05AR18</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>elvitegravir</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Elvitegravir</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Elvitegravir is a strand transfer integrase inhibitor.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>Elvitegravir antiviral effect was supported by a Phase 2 study in which ritonavir-boosted elvitegravir Cmin values exceeded the protein-binding-adjusted 95% inhibitory concentration (IC95) of 45 ng/mL and were associated with viral suppression over 10 days (2 log reduction from baseline in HIV-1 RNA copies).</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population pharmacokinetic analysis of elvitegravir and cobicistat in HIV-1-infected individuals</name>
+            </studyName>
+            <studyAuthors>Barceló C, Gaspar F, Aouri M, Panchaud A, Rotger M, Guidi M, Cavassini M, Buclin T, Decosterd LA, Csajka C; Swiss HIV Cohort Study. </studyAuthors>
+            <description>
+                <desc lang='en'>The study population included 144 HIV-infected individuals who provided 186 and 167 elvitegravir and cobicistat plasma concentrations, respectively. </desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Barcelo2016,
+                        author = {Barcelo, C and Gaspar, F and Aouri, M and Panchaud, A and Rotger, M and Guidi, M and Cavassini, M and Buclin, T and Decosterd, LA and Csajka, C and {Swiss HIV Cohort Study}},
+                        title = {Population pharmacokinetic analysis of elvitegravir and cobicistat in HIV-1-infected individuals},
+                        journal = {Journal of Antimicrobial Chemotherapy}, year = {2016}, volume = {71}, pages = {1933--1942},
+                        doi = {10.1093/jac/dkw050}
+                    }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1093/jac/dkw050]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>elvitegravir</drugId>
+        <drugModelId>ch.tucuxi.elvitegravir.barcelo2016</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adult HIV patients receiving elvitegravir/cobicistat.</desc>
+            </description>
+            <constraints />
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>Atazanavir</covariateId>
+                <covariateName>
+                    <name lang='en'>Atazanavir</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Atazanavir </desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>int</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Atazanavir should be 0 or 1</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>Atazanavir</id>
+                                    <type>int</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((Atazanavir>= 0.0) && (Atazanavir<= 1.0));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>
+                    </comment>
+                </comments>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>elvitegravir</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Elvitegravir</name>
+                </activeMoietyName>
+                <unit>ng/ml</unit>
+                <analyteIdList>
+                    <analyteId>elvitegravir</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>ng/ml</unit>
+                            <min>
+                                <standardValue>45</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>2000</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>400</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>2000</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>45</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments/>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>elvitegravir</groupId>
+                <pkModelId>linear.1comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>elvitegravir</analyteId>
+                        <unit>ug/l</unit>
+                        <molarMass>
+                            <value>447.48</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description/>
+                        <errorModel>
+                            <errorModelType>mixed</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>148</standardValue>
+                                </sigma>
+                                <sigma>
+                                    <standardValue>0.398</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>7.6</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>Atazanavir</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            TVCL = 7.6 * (1-0.35*Atazanavir);                                              
+                                            return TVCL;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.166</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>CL must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>61</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>V must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>oralSolution</formulation>
+                <administrationName>Elvitegravir</administrationName>
+                <administrationRoute>oral</administrationRoute>
+                <absorptionModel>extra</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>elvitegravir</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>150</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>150</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>450</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>150</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>24</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>12</value>
+                            <value>24</value>
+                            <value>48</value>
+                            <value>72</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                    <parameterSetAnalyteGroup>
+                        <analyteGroupId>elvitegravir</analyteGroupId>
+                        <absorptionModel>extra</absorptionModel>
+                        <parameterSet>
+                            <parameters>
+                                <parameter>
+                                    <parameterId>F</parameterId>
+                                    <unit>%</unit>
+                                    <parameterValue>
+                                        <standardValue>1</standardValue>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>none</bsvType>
+                                        <stdDevs />
+                                    </bsv>
+                                    <validation>
+                                        <errorMessage>
+                                            <text lang='fr'>
+                                            </text>
+                                        </errorMessage>
+                                        <operation>
+                                            <softFormula>
+                                                <inputs />
+                                                <code>
+                                                    <![CDATA[
+                                                    return F <= 1.0 && F > 0.0;
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                    <parameter>
+                                        <parameterId>Ka</parameterId>
+                                        <unit>h-1</unit>
+                                        <parameterValue>
+                                            <standardValue>0.17</standardValue>
+                                        </parameterValue>
+                                        <bsv>
+                                            <bsvType>none</bsvType>
+                                            <stdDevs />
+                                        </bsv>
+                                        <validation>
+                                            <errorMessage>
+                                                <text lang='fr'>
+                                                </text>
+                                            </errorMessage>
+                                            <operation>
+                                                <softFormula>
+                                                    <inputs>
+                                                        <input>
+                                                            <id>Ka</id>
+                                                            <type>double</type>
+                                                        </input>
+                                                    </inputs>
+                                                    <code>
+                                                        <![CDATA[
+                                                        return Ka > 0.0;
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                </parameters>
+                                <correlations />
+                            </parameterSet>
+                        </parameterSetAnalyteGroup>
+                    </absorptionParameters>
+                </formulationAndRoute>
+            </formulationAndRoutes>
+            <timeConsiderations>
+                <halfLife>
+                    <unit>h</unit>
+                    <duration>
+                        <standardValue>5.6</standardValue>
+                    </duration>
+                    <multiplier>10</multiplier>
+                    <comments>
+                        <comment lang='en'>The half-life mentioned by the manufacturer is 13 h. We have calculated 5.6 h based on PK parameters.</comment>
+                    </comments>
+                </halfLife>
+                <outdatedMeasure>
+                    <unit>d</unit>
+                    <duration>
+                        <standardValue>100</standardValue>
+                    </duration>
+                    <comments>
+                        <comment lang='en'>After 3 months, the past TDM values can be neglected</comment>
+                    </comments>
+                </outdatedMeasure>
+            </timeConsiderations>
+            <comments/>
+        </drugModel>
+    </model>
