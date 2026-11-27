@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Kim Dao</revisionAuthorName>
+                <institution>Service of clinical pharmacology, CHUV, Lausanne</institution>
+                <email>kim.dao@chuv.ch</email>
+                <date>2026-06-30</date>
+                <comments/>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>L01EJ01</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>ruxolitinib</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Ruxolitinib (paediatric)</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Ruxolitinib is a Janus kinase (JAK) inhibitor (JAK1 and JAK2) used in the treatment of steroid-refractory graft-versus-host disease and other myeloproliferative conditions in children. It is a substrate of CYP3A4; co-administration of triazole antifungals or azithromycin reduces its apparent clearance and increases drug exposure.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>Therapeutic drug monitoring of ruxolitinib may be relevant in paediatric patients given the substantial body-weight-driven variability in clearance and volume of distribution, as well as potential drug-drug interactions with triazole antifungals or azithromycin, both commonly co-prescribed in this population (e.g. for GvHD prophylaxis/treatment or infection control). The population pharmacokinetic model developed in this paediatric cohort identifies body weight as the main covariate on CL/F and V/F, with additional effects of triazole antifungals and azithromycin on CL/F.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population pharmacokinetics of ruxolitinib in children (2023)</name>
+            </studyName>
+            <studyAuthors>Zhuo Li, Qing Zhang, Huan He, Ning Sun, Rui Zhang, Chang-Qing Yang, Li-Bo Zhao</studyAuthors>
+            <description>
+                <desc lang='en'>Population pharmacokinetic analysis of ruxolitinib in a paediatric cohort. A one-compartment model with first-order absorption and linear elimination, both apparent clearance (CL/F) and apparent volume of distribution (V/F) scaled allometrically with body weight (reference body weight 15 kg). Co-administration of triazole antifungals (TZS) and azithromycin (AZM) were identified as significant covariates reducing CL/F.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Li2023,
+                        author = {Li, Z and Zhang, Q and He, H and Sun, N and Zhang, R and Yang, CQ and Zhao, LB},
+                        title = {Population pharmacokinetics of ruxolitinib in children with hemophagocytic lymphohistiocytosis: focus on the drug-drug interactions},
+                        journal = {Cancer Chemotherapy and Pharmacology}, year = {2023}, volume = {91}, pages = {121--132},
+                        doi = {10.1007/s00280-022-04494-4}
+                    }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1007/s00280-022-04494-4]]>
+                </reference>
+            </references>
+        </study>
+        <comments>
+            <comment lang='en'>Drug file derived from the adult ruxolitinib model (ch.tucuxi.ruxolitinib.tachet2026), restructured with the paediatric population pharmacokinetic parameters (Table 2 and final model equations, ruxo_ped_2023). Reference values author/journal/year to be confirmed from the full manuscript.</comment>
+        </comments>
+    </head>
+    <drugModel>
+        <drugId>ruxolitinib</drugId>
+        <drugModelId>ch.tucuxi.ruxolitinib.Li2023</drugModelId>
+		<domain>
+            <description>
+                <desc lang='en'>Children with haemophagocytic lymphohistiocytosis (HLH) receiving oral ruxolitinib, with or without triazole antifungals and/or azithromycin.</desc>
+                <desc lang='fr'>Enfants atteints de lymphohistiocytose hémophagocytaire (HLH) traités par ruxolitinib oral, avec ou sans antifongiques triazolés et/ou azithromycine.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The age shall be between 0 and 18 years</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs />
+                            <code>
+                                <![CDATA[
+                                return ((age >= 0) && (age <= 18));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>Total Body Weight</name>
+                    <name lang='fr'>Poids total</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Total body weight of patient, in kilograms</desc>
+                    <desc lang='fr'>Poids total du patient, en kilogramme</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>30</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>15</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>The body weight shall be in the interval [3,100].</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 3) && (bodyweight <= 100));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>TZS</covariateId>
+                <covariateName>
+                    <name lang='en'>Triazole antifungal co-medication</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Presence of a triazole antifungal co-medication (1 = present, 0 = absent), e.g. fluconazole, voriconazole, posaconazole, itraconazole.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>int</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>TZS should be 0 (absent) or 1 (present)</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>TZS</id>
+                                    <type>int</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((TZS >= 0) && (TZS <= 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>Indicator function for triazole antifungal co-medication. Effect on CL/F: multiplicative factor 0.690 (i.e. exp(-0.371)).</comment>
+                </comments>
+            </covariate>
+            <covariate>
+                <covariateId>AZM</covariateId>
+                <covariateName>
+                    <name lang='en'>Azithromycin co-medication</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Presence of azithromycin co-medication (1 = present, 0 = absent).</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>int</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>AZM should be 0 (absent) or 1 (present)</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>AZM</id>
+                                    <type>int</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((AZM >= 0) && (AZM <= 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>Indicator function for azithromycin co-medication. Effect on CL/F: multiplicative factor 0.676 (i.e. exp(-0.392)).</comment>
+                </comments>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>ruxolitinib</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Ruxolitinib</name>
+                </activeMoietyName>
+                <unit>ng/ml</unit>
+                <analyteIdList>
+                    <analyteId>ruxolitinib</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>ng/ml</unit>
+                            <min>
+                                <standardValue>10</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>300</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>100</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>500</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>5</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments>
+                            <comment lang='en'>Targets are indicative, extrapolated from adult data, and should be adapted based on clinical context and indication (e.g. GvHD) and local paediatric expertise.</comment>
+                        </comments>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>ruxolitinib</groupId>
+                <pkModelId>linear.1comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>ruxolitinib</analyteId>
+                        <unit>ug/l</unit>
+                        <molarMass>
+                            <value>306.37</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>Ruxolitinib (INC424) is a selective JAK1/JAK2 inhibitor. Molecular formula: C17H18N6.</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>proportional</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.063</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>9.8</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>TZS</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>AZM</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            // CL/F (L/h) = 9.80 * (BW/15)^0.748 * exp(-0.371*TZS) * exp(-0.392*AZM) * exp(eta_CL)
+                                            //            = 9.80 * (BW/15)^0.748 * 0.690^TZS * 0.676^AZM * exp(eta_CL)
+                                            TVCL = 9.80 * Math.pow((bodyweight / 15), 0.748) * Math.exp(-0.371 * TZS) * Math.exp(-0.392 * AZM);
+                                            return TVCL;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.033</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>CL must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>30.6</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            // V/F (L) = 30.6 * (BW/15)^0.792 * exp(eta_V) (eta_V fixed to 0, no BSV estimated)
+                                            TVV = 30.6 * Math.pow((bodyweight / 15), 0.792);
+                                            return TVV;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>V must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>oralSolution</formulation>
+                <administrationName>Ruxolitinib</administrationName>
+                <administrationRoute>oral</administrationRoute>
+                <absorptionModel>extra</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>ruxolitinib</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>5</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>1.25</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>20</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>1.25</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>12</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>12</value>
+                            <value>24</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                    <parameterSetAnalyteGroup>
+                        <analyteGroupId>ruxolitinib</analyteGroupId>
+                        <absorptionModel>extra</absorptionModel>
+                        <parameterSet>
+                            <parameters>
+                                <parameter>
+                                    <parameterId>Ka</parameterId>
+                                    <unit>h-1</unit>
+                                    <parameterValue>
+                                        <standardValue>1.05</standardValue>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>exponential</bsvType>
+                                        <stdDevs>
+                                            <stdDev>0.151</stdDev>
+                                        </stdDevs>
+                                    </bsv>
+                                    <validation>
+                                        <errorMessage>
+                                            <text lang='en'>Ka must be positive</text>
+                                        </errorMessage>
+                                        <operation>
+                                            <softFormula>
+                                                <inputs>
+                                                    <input>
+                                                        <id>Ka</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
+                                                <code>
+                                                    <![CDATA[
+                                                    return Ka > 0.0;
+                                                    ]]>
+                                                </code>
+                                            </softFormula>
+                                            <comments/>
+                                        </operation>
+                                        <comments/>
+                                    </validation>
+                                    <comments>
+                                        <comment lang='en'>Ka = 1.05 h-1, BSV CV 15.1% (exponential).</comment>
+                                    </comments>
+                                </parameter>
+                                <parameter>
+                                    <parameterId>F</parameterId>
+                                    <unit>%</unit>
+                                    <parameterValue>
+                                        <standardValue>1</standardValue>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>none</bsvType>
+                                        <stdDevs />
+                                    </bsv>
+                                    <comments/>
+                                </parameter>
+                            </parameters>
+                            <correlations />
+                        </parameterSet>
+                    </parameterSetAnalyteGroup>
+                </absorptionParameters>
+            </formulationAndRoute>
+        </formulationAndRoutes>
+        <timeConsiderations>
+            <halfLife>
+                <unit>h</unit>
+                <duration>
+                    <standardValue>2.2</standardValue>
+                </duration>
+                <multiplier>17</multiplier>
+                <comments>
+                    <comment lang='en'>Calculated from population PK parameters at reference body weight (15 kg): t1/2 = V_pop/CL_pop * ln(2) = 30.6/9.80 * 0.693 ≈ 2.2 h.</comment>
+                </comments>
+            </halfLife>
+            <outdatedMeasure>
+                <unit>d</unit>
+                <duration>
+                    <standardValue>30</standardValue>
+                </duration>
+                <comments>
+                    <comment lang='en'>After 1 month, past TDM values can be neglected given the short half-life of ruxolitinib.</comment>
+                </comments>
+            </outdatedMeasure>
+        </timeConsiderations>
+        <comments/>
+    </drugModel>
+</model>
