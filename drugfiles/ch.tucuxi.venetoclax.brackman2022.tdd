@@ -1,0 +1,977 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Michael Philippe</revisionAuthorName>
+                <institution>IHOP</institution>
+                <email>michael.philippe@lyon.unicancer.fr</email>
+                <date>2022-05-12</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-25</date>
+                <comments>
+                    <comment lang='en'>Added DOI &amp; BibTex references. Harmonized covariate settings.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>L01XX52</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>venetoclax</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Venetoclax</name>
+                <name lang='fr'>Vénétoclax</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Venetoclax, sold under the brand names Venclexta and Venclyxto, is a medication used to treat adults with chronic lymphocytic leukemia (CLL), small lymphocytic lymphoma (SLL), or acute myeloid leukemia (AML).</desc>
+                <desc lang='fr'>Le venetoclax, commercialisé sous les noms Venclexta et Venclyxto, est un médicament utilisé pour traiter les adultes atteints de leucémie lymphoïde chronique (LLC), de lymphome lymphocytaire de petite taille (LLP) ou de leucémie myéloïde aiguë (LMA).</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>To be determined.</text>
+                <text lang='fr'>À déterminer.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Venetoclax exposure‐efficacy and exposure‐safety relationships in patients with treatment‐naïve acute myeloid leukemia who are ineligible for intensive chemotherapy</name>
+            </studyName>
+            <studyAuthors>Deanna Brackman, Doerthe Eckert, Rajeev Menon, Ahmed Hamed Salem, Jalaja Potluri, B. Douglas Smith, Andrew H. Wei, John Hayslip, Dale Miles, Sven Mensing, Sathej Gopalakrishnan, Jiuhong Zha</studyAuthors>
+            <description>
+                <desc lang='en'>This study evaluated venetoclax population pharmacokinetics (popPK) in patients with treatment‐naïve acute myeloid leukemia and assessed the relationship between venetoclax exposure and clinical response for venetoclax in combination with either a hypomethylating agent (HMA) or low‐dose cytarabine (LDAC). A total of 771 patients who received venetoclax from 5 Phase 1–3 studies were included in the popPK model.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Brackman2022,
+                                                                                                      title = {Venetoclax exposure–efficacy and exposure–safety relationships in patients with treatment-naïve acute myeloid leukemia who are ineligible for intensive chemotherapy},
+                                                                                                      journal = {Hematological Oncology},
+                                                                                                      volume = {40},
+                                                                                                      number = {2},
+                                                                                                      pages = {269–279},
+                                                                                                      year = {2022},
+                                                                                                      doi = {10.1002/hon.2964},
+                                                                                                      url = {https://doi.org/10.1002/hon.2964},
+                                                                                                      author = {Deanna Brackman and Doerthe Eckert and Rajeev Menon and Ahmed Hamed Salem and Jalaja Potluri and B. Douglas Smith and Andrew H. Wei and John Hayslip and Dale Miles and Sven Mensing and Sathej Gopalakrishnan and Jiuhong Zha},
+                                                                                                      keywords = {Venetoclax, Acute Myeloid Leukemia, Population Pharmacokinetics, Exposure-Efficacy, Exposure-Safety, Hypomethylating Agents, Low-Dose Cytarabine},
+                                                                                                      abstract = {This study evaluated venetoclax population pharmacokinetics (popPK) in patients with treatment-naïve acute myeloid leukemia and assessed the relationship between venetoclax exposure and clinical response for venetoclax in combination with either a hypomethylating agent (HMA) or low-dose cytarabine (LDAC). A total of 771 patients who received venetoclax from 5 Phase 1–3 studies were included in the popPK model. Exposure-response analyses included data from 575 patients for venetoclax/placebo plus HMA and 279 patients for venetoclax/placebo plus LDAC. The popPK model successfully characterized venetoclax plasma concentrations over time and confirmed venetoclax exposure did not vary significantly with age, weight, sex, mild to moderate hepatic impairment, or mild to severe renal impairment. Asian patients had 67% higher mean relative bioavailability than non-Asian patients; however, the range of exposures in Asian patients was similar to non-Asian patients. For all efficacy endpoints with both treatment combinations, efficacy was higher in the venetoclax treatment groups compared with the respective control arm of placebo plus azacitidine or LDAC. Within patients who received venetoclax, no significant exposure-efficacy relationships were identified for either treatment combination, indicating that the beneficial effects of venetoclax were already maximized in the dose ranges studied. There was no apparent effect of venetoclax exposure on treatment-emergent Grade ≥3 thrombocytopenia or infections for either combination. Rates of treatment-emergent Grade ≥3 neutropenia were higher in the venetoclax treatment arms compared with the respective control arms; however, within patients who received venetoclax, there was only a shallow relationship or no apparent relationship with venetoclax exposure for venetoclax plus HMA or LDAC, respectively. Along with the efficacy and safety data previously published, the exposure-response analyses support the venetoclax dose regimens of 400 mg once daily (QD) plus HMA and 600 mg QD plus LDAC in treatment-naïve AML patients who are ineligible for intensive chemotherapy.}
+                                                                                                    }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1002/hon.2964]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>venetoclax</drugId>
+        <drugModelId>ch.tucuxi.venetoclax.brackman2022</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adult patients treated with venetoclax for acute myeloid leukemia, aged 19-102, weight 45-155 kg.</desc>
+                <desc lang='fr'>Patients adultes traités par vénétoclax contre la leucémie aigüe myéloïde, âgés de 19 à 102 ans, pesant de 45 à 155 kg.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 19 to 102 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 19 à 102 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 19) && (age <= 102));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 45 and 155 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 45 et 155 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 45) && (bodyweight <= 155));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>comed_CYP_inhib_mod</covariateId>
+                <covariateName>
+                    <name lang='en'>moderate CYP3A4 inhibitor co-administration</name>
+                    <name lang='fr'>co-administration d&apos;inhibiteur modéré CYP3A4</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient receives a moderate CYP3A4 inhibitor (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit un inhibiteur modéré de CYP3A4 (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Moderate CYP3A4 inhibitor co-administration must be 0 or 1.</text>
+                        <text lang='fr'>La co-administration d&apos;inhibiteur modéré CYP3A4 doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_CYP_inhib_mod</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((comed_CYP_inhib_mod == 0) || (comed_CYP_inhib_mod == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>comed_CYP_inhib_str</covariateId>
+                <covariateName>
+                    <name lang='en'>strong CYP3A4 inhibitor co-administration</name>
+                    <name lang='fr'>co-administration d&apos;inhibiteur puissant CYP3A4</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient receives a strong CYP3A4 inhibitor co-administration (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit un inhibiteur puissant de CYP3A4 (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Strong CYP3A4 inhibitor co-administration must be 0 or 1.</text>
+                        <text lang='fr'>La co-administration d&apos;inhibiteur puissant CYP3A4 doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_CYP_inhib_str</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((comed_CYP_inhib_str == 0) || (comed_CYP_inhib_str == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>comed_aza</covariateId>
+                <covariateName>
+                    <name lang='en'>azacitidine co-administration</name>
+                    <name lang='fr'>co-administration d&apos;azacitidine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient receives an azacitidine co-administration (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit de l&apos;azacitidine (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Azacitidine co-administration must be 0 or 1.</text>
+                        <text lang='fr'>La co-administration d&apos;azacitidine doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_aza</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((comed_aza == 0) || (comed_aza == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>sex</covariateId>
+                <covariateName>
+                    <name lang='en'>sex</name>
+                    <name lang='fr'>sexe</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is a male (=1), a female (=0), or unknown (=0.5). The default value is 0.5.</desc>
+                    <desc lang='fr'>Cela indique si le patient est un homme (=1), une femme (=0), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
+                </description>
+                <unit>
+                </unit>
+                <covariateType>sex</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Sex must be 0, 0.5, or 1.</text>
+                        <text lang='fr'>Le sexe doit être 0, 0.5 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>sex</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((sex == 0) || (sex == 0.5) || (sex == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>comed_OATP_inhib</covariateId>
+                <covariateName>
+                    <name lang='en'>OATP inhibitor co-administration</name>
+                    <name lang='en'>co-administration d&apos;inhibiteur OATP</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient receives an OATP inhibitor co-administration (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit un inhibiteur OATP (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>OATP inhibitor co-administration must be 0 or 1.</text>
+                        <text lang='fr'>La co-administration d&apos;inhibiteur OATP doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_OATP_inhib</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((comed_OATP_inhib == 0) || (comed_OATP_inhib == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>fasting</covariateId>
+                <covariateName>
+                    <name lang='en'>fasted state</name>
+                    <name lang='fr'>à jeun</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient has eaten between an hour before the drug intake up to two hours after (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient s&apos;est nourri dans une période d&apos;une heure avant la prise du médicament jusqu&apos;à deux heures après (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Fasted state must be 0 or 1.</text>
+                        <text lang='fr'>À jeun doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>fasting</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((fasting == 0) || (fasting == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>72</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>63</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>venetoclax</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Venetoclax</name>
+                </activeMoietyName>
+                <unit>mg/l</unit>
+                <analyteIdList>
+                    <analyteId>venetoclax</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>peak</targetType>
+                        <targetValues>
+                            <unit>mg/l</unit>
+                            <min>
+                                <standardValue>0.1</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>5</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>2.1</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>100</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>0.0001</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <times>
+                            <unit>h</unit>
+                            <min>
+                                <standardValue>0</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>12</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>5</standardValue>
+                            </best>
+                        </times>
+                        <comments>
+                            <comment lang='en'>Cmax target not clearly defined. Mean Cmax = 2.1 +/- 1.1 in SPC</comment>
+                        </comments>
+                    </target>
+                    <target>
+                        <targetType>auc24</targetType>
+                        <targetValues>
+                            <unit>h*mg/l</unit>
+                            <min>
+                                <standardValue>0.5</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>65</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>32</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>200</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>0.0001</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments>
+                            <comment lang='en'>Target AUC not clearly defined. AUC24 = 32 +/- 16 in SPC (400mg/24h)</comment>
+                        </comments>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>venetoclax</groupId>
+                <pkModelId>linear.2comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>venetoclax</analyteId>
+                        <unit>mg/l</unit>
+                        <molarMass>
+                            <value>868.45</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>Venetoclax is the only active compound</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>proportional</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.469</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>18.8</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>comed_CYP_inhib_str</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>comed_CYP_inhib_mod</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>comed_OATP_inhib</id>
+                                                <type>bool</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            MODeff = (1-0.186*comed_CYP_inhib_mod);
+                                            STRONGeff = (1-0.825*comed_CYP_inhib_str);
+                                            OATPeff = (1-0.147*comed_OATP_inhib);
+                                            
+                                            TVCL = 18.8 * MODeff * STRONGeff * OATPeff;
+                                            
+                                            return TVCL;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>lognormal</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.423</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>Individual clearance must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V1</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>110</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>comed_aza</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>sex</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            AZAeff = (1 + 0.24*comed_aza);
+                                            SEXeff = (1 - 0.28*sex);
+                                            
+                                            TVV1 = 110 * AZAeff * SEXeff;
+                                            
+                                            return TVV1;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>lognormal</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.484</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>Volume of distribution must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V1</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V1 > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V2</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>115</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>Peripheral volume must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V2</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V2 > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>Q</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>3.88</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>Q must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>Q</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return Q > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>oralSolution</formulation>
+                <administrationName>Oral</administrationName>
+                <administrationRoute>oral</administrationRoute>
+                <absorptionModel>extra</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>venetoclax</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>400</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>50</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>800</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>100</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues>
+                            <value>50</value>
+                            <value>100</value>
+                        </fixedValues>
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>24</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>12</value>
+                            <value>24</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                    <parameterSetAnalyteGroup>
+                        <analyteGroupId>venetoclax</analyteGroupId>
+                        <absorptionModel>extra</absorptionModel>
+                        <parameterSet>
+                            <parameters>
+                                <parameter>
+                                    <parameterId>F</parameterId>
+                                    <unit>%</unit>
+                                    <parameterValue>
+                                        <standardValue>1</standardValue>
+                                        <aprioriComputation>
+                                            <softFormula>
+                                                <inputs>
+                                                    <input>
+                                                        <id>fasting</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
+                                                <code>
+                                                    <![CDATA[
+                                                    FASTINGeff = (1+0.25*fasting);
+                                                    
+                                                    TVF = FASTINGeff;
+                                                    
+                                                    return TVF;
+                                                    ]]>
+                                                </code>
+                                            </softFormula>
+                                            <comments/>
+                                        </aprioriComputation>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>lognormal</bsvType>
+                                        <stdDevs>
+                                            <stdDev>0.314</stdDev>
+                                        </stdDevs>
+                                    </bsv>
+                                    <validation>
+                                        <errorMessage>
+                                            <text lang='fr'>F shall be in the interval [0,1].</text>
+                                        </errorMessage>
+                                        <operation>
+                                            <softFormula>
+                                                <inputs>
+                                                    <input>
+                                                        <id>F</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
+                                                <code>
+                                                    <![CDATA[
+                                                    return F <= 1.0 and F > 0.0;
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                    <parameter>
+                                        <parameterId>Ka</parameterId>
+                                        <unit>h-1</unit>
+                                        <parameterValue>
+                                            <standardValue>0.1525</standardValue>
+                                        </parameterValue>
+                                        <bsv>
+                                            <bsvType>none</bsvType>
+                                            <stdDevs />
+                                        </bsv>
+                                        <validation>
+                                            <errorMessage>
+                                                <text lang='fr'>Ka must be positive</text>
+                                            </errorMessage>
+                                            <operation>
+                                                <softFormula>
+                                                    <inputs>
+                                                        <input>
+                                                            <id>Ka</id>
+                                                            <type>double</type>
+                                                        </input>
+                                                    </inputs>
+                                                    <code>
+                                                        <![CDATA[
+                                                        return Ka > 0.0;
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                </parameters>
+                                <correlations />
+                            </parameterSet>
+                        </parameterSetAnalyteGroup>
+                    </absorptionParameters>
+                </formulationAndRoute>
+            </formulationAndRoutes>
+            <timeConsiderations>
+                <halfLife>
+                    <unit>h</unit>
+                    <duration>
+                        <standardValue>26</standardValue>
+                    </duration>
+                    <multiplier>10</multiplier>
+                    <comments>
+                        <comment lang='en'>Steady-state reached after 5 half-lives</comment>
+                    </comments>
+                </halfLife>
+                <outdatedMeasure>
+                    <unit>d</unit>
+                    <duration>
+                        <standardValue>180</standardValue>
+                    </duration>
+                    <comments>
+                        <comment lang='en'>TDM values collected more than 180 days ago are not taken into account</comment>
+                    </comments>
+                </outdatedMeasure>
+            </timeConsiderations>
+            <comments/>
+        </drugModel>
+    </model>
