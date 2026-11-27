@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Pascal André</revisionAuthorName>
+                <institution>CHUV</institution>
+                <email>Pascal.Andre@chuv.ch</email>
+                <date>2020-03-16</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>review</revisionAction>
+                <revisionAuthorName>Thierry Buclin</revisionAuthorName>
+                <institution>CHUV</institution>
+                <email>Thierry.Buclin@CHUV.ch</email>
+                <date>2020-04-08</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2021-10-06</date>
+                <comments>
+                    <comment lang='en'>Just added the bibtex reference and corrected some minor issues</comment>
+                </comments>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2020-10-30</date>
+                <comments>
+                    <comment lang='en'>Modified the drug model id</comment>
+                </comments>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-20</date>
+                <comments>
+                    <comment lang='en'>Added DOI reference.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J05AR10</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>lopinavir</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Lopinavir</name>
+                <name lang='fr'>Lopinavir</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Lopinavir is an antiretroviral agent developed for the control of HIV infection. It is co-formulated with ritonavir as a booster agent, under the commercial name Kaletra. This product has been proposed as a treatment against the COVID-19 infection. This PK reference document has been set up to facilitate the interpretation of lopinavir TDM measurements performed in the context of its utilization against COVID-19.</desc>
+                <desc lang='en'>Le lopinavir est un agent antirétroviral développé pour le traitement de l’infection par le VIH. Il est coformulé avec le ritonavir comme agent potentialisateur, sous le nom commercial Kaletra. Ce produit a été proposé comme traitement contre l’infection à COVID-19. Ce document de référence pharmacocinétique a été élaboré pour faciliter l’interprétation des mesures de TDM du lopinavir réalisées dans le cadre de son utilisation contre la COVID-19.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>The TDM strategy is theoretically based on the verification that lopinavir concentrations remain above a certain threshold over the entire dosage interval. This means checking that the trough concentration does not drop below a given target value.</text>
+                <text lang='en'>La stratégie de TDM repose théoriquement sur la vérification que les concentrations de lopinavir restent au-dessus d’un certain seuil pendant tout l’intervalle de dosage. Cela signifie s’assurer que la concentration résiduelle ne descende pas en dessous d’une valeur cible donnée.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Comparison of Population Pharmacokinetics Based on Steady-State Assumption Versus Electronically Monitored Adherence to Lopinavir, Atazanavir, Efavirenz, and Etravirine: A Retrospective Study.</name>
+            </studyName>
+            <studyAuthors>Fuchs Aline, Rotzinger Aurélie, Cavassini Matthias, Bugnon Olivier, Buclin Thierry, Schneider Marie Paule, Csajka Chantal</studyAuthors>
+            <description>
+                <desc lang='en'>This study evaluates the impact of adherence measurement by electronic monitoring on PopPK parameter estimation and individual concentration profile predictions, and also the influence of adherence issues on the clinical interpretation of a concentration measurement.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@Article{fuchsf16comparison,
+                                                            author   = {Fuchs, Aline and Rotzinger, Aurélie and Cavassini, Matthias and Bugnon, Olivier and Buclin, Thierry and Schneider, Marie Paule and Csajka, Chantal},
+                                                            title    = {Comparison of Population Pharmacokinetics Based on Steady-State Assumption Versus Electronically Monitored Adherence to Lopinavir, Atazanavir, Efavirenz, and Etravirine: A Retrospective Study},
+                                                            journal  = {Therapeutic Drug Monitoring},
+                                                            year     = {2016},
+                                                            volume   = {38},
+                                                            number   = {4},
+                                                            issn     = {0163-4356},
+                                                            abstract = {Background:},
+                                                            keywords = {medication adherence, therapeutic drug monitoring, electronic monitoring, pocket-doses, population pharmacokinetics},
+                                                            refid    = {00007691-201608000-00012},
+                                                            url      = {https://journals.lww.com/drug-monitoring/Fulltext/2016/08000/Comparison_of_Population_Pharmacokinetics_Based_on.12.aspx},
+                                                            }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1097/FTD.0000000000000297]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>lopinavir</drugId>
+        <drugModelId>ch.tucuxi.lopinavir.fuchs2016</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>To be completed.</desc>
+                <desc lang='fr'>À compléter.</desc>
+            </description>
+            <constraints />
+        </domain>
+        <covariates />
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>lopinavir</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Lopinavir</name>
+                </activeMoietyName>
+                <unit>ug/l</unit>
+                <analyteIdList>
+                    <analyteId>lopinavir</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>ug/l</unit>
+                            <min>
+                                <standardValue>3000</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>12000</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>6000</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>16000</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>1000</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments>
+                            <comment lang='en'>There is no efficacy target defined for the treatment of COVID-19 infection. Targets inspired from HIV infection control and trough concentrations usually achieved under standard dosage in HIV patients are used instead, considering that the same dosage of Kaletra is recommended in COVID-19 infection.</comment>
+                        </comments>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>lopinavir</groupId>
+                <pkModelId>linear.1comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>lopinavir</analyteId>
+                        <unit>ug/l</unit>
+                        <molarMass>
+                            <value>629</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>Lopinavir is the main active substance in the Kaletra product, coformulated with a small dose of ritonavir essentially associated for its inhibitory effect on CYP3A4. Yet ritonavir might contribute to a small extent to the antiviral efficacy of the drug against the SARS-CoV-2 coronavirus.</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>mixed</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>907</standardValue>
+                                </sigma>
+                                <sigma>
+                                    <standardValue>0.33</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>4.5</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>proportional</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.3</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>CL must be strictly positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>38</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>V must be strictly positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>oralSolution</formulation>
+                <administrationName>Per os</administrationName>
+                <administrationRoute>oral</administrationRoute>
+                <absorptionModel>extra</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>lopinavir</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>400</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>100</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>400</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>100</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues>
+                            <value>600</value>
+                            <value>800</value>
+                            <value>1000</value>
+                        </fixedValues>
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>12</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>6</value>
+                            <value>8</value>
+                            <value>24</value>
+                            <value>48</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                    <parameterSetAnalyteGroup>
+                        <analyteGroupId>lopinavir</analyteGroupId>
+                        <absorptionModel>extra</absorptionModel>
+                        <parameterSet>
+                            <parameters>
+                                <parameter>
+                                    <parameterId>F</parameterId>
+                                    <unit>-</unit>
+                                    <parameterValue>
+                                        <standardValue>1</standardValue>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>none</bsvType>
+                                        <stdDevs />
+                                    </bsv>
+                                    <validation>
+                                        <errorMessage>
+                                            <text lang='en'>F must be strictly comprised between 0 and 1</text>
+                                        </errorMessage>
+                                        <operation>
+                                            <softFormula>
+                                                <inputs>
+                                                    <input>
+                                                        <id>F</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
+                                                <code>
+                                                    <![CDATA[
+                                                    return F <= 1.0 and F > 0.0;
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                    <parameter>
+                                        <parameterId>Ka</parameterId>
+                                        <unit>h-1</unit>
+                                        <parameterValue>
+                                            <standardValue>0.22</standardValue>
+                                        </parameterValue>
+                                        <bsv>
+                                            <bsvType>none</bsvType>
+                                            <stdDevs />
+                                        </bsv>
+                                        <validation>
+                                            <errorMessage>
+                                                <text lang='en'>Ka must be strictly positive</text>
+                                            </errorMessage>
+                                            <operation>
+                                                <softFormula>
+                                                    <inputs>
+                                                        <input>
+                                                            <id>Ka</id>
+                                                            <type>double</type>
+                                                        </input>
+                                                    </inputs>
+                                                    <code>
+                                                        <![CDATA[
+                                                        return Ka > 0.0;
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                </parameters>
+                                <correlations />
+                            </parameterSet>
+                        </parameterSetAnalyteGroup>
+                    </absorptionParameters>
+                </formulationAndRoute>
+            </formulationAndRoutes>
+            <timeConsiderations>
+                <halfLife>
+                    <unit>h</unit>
+                    <duration>
+                        <standardValue>6</standardValue>
+                    </duration>
+                    <multiplier>10</multiplier>
+                    <comments>
+                        <comment lang='en'>Gross evaluation of half-life in the presence of ritonavir</comment>
+                    </comments>
+                </halfLife>
+                <outdatedMeasure>
+                    <unit>d</unit>
+                    <duration>
+                        <standardValue>10</standardValue>
+                    </duration>
+                    <comments>
+                        <comment lang='en'>Comment to add....</comment>
+                    </comments>
+                </outdatedMeasure>
+            </timeConsiderations>
+            <comments/>
+        </drugModel>
+    </model>
