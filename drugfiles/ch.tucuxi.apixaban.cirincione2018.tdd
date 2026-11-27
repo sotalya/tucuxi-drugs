@@ -1,0 +1,1110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Thierry Buclin</revisionAuthorName>
+                <institution>Service of clinical pharmacology, University Hospital of Lausanne (CHUV), Switzerland</institution>
+                <email>Thierry.Buclin@CHUV.ch</email>
+                <date>2020-10-21</date>
+                <comments>
+                    <comment lang='en'>This parameter file for apixaban has been elaborated for the master thesis of Selim Forster</comment>
+                </comments>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-22</date>
+                <comments>
+                    <comment lang='en'>Added DOI reference. Harmonized covariate settings.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>B01AF02</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>apixaban</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Apixaban</name>
+                <name lang='fr'>Apixaban</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Apixaban is an oral anticoagulant medication used to treat and prevent blood clots. It works as a factor Xa inhibitor, decreasing the blood&apos;s ability to clot and helping to prevent harmful clots from forming in blood vessels.</desc>
+                <desc lang='fr'>L&apos;apixaban est un médicament anticoagulant oral utilisé pour traiter et prévenir les caillots sanguins. Il agit comme un inhibiteur du facteur Xa, réduisant la capacité de coagulation du sang et aidant à prévenir la formation de caillots nuisibles dans les vaisseaux sanguins.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>At present, apixaban is not considered as requiring TDM.</text>
+                <text lang='fr'>Actuellement, une approche TDM n&apos;est pas considérée nécessaire pour l&apos;apixaban.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population Pharmacokinetics of Apixaban in Subjects With Nonvalvular Atrial Fibrillation</name>
+            </studyName>
+            <studyAuthors>Cirincione B., Kowalski K., Frost C. et al.</studyAuthors>
+            <description>
+                <desc lang='en'>This is a global population PK study based on intensive and sparse apixaban concentration data, measured by LCMS, collected from 12 clinical studies (8 phase I studies, 3 phase II and 1 phase III studies in acute coronary syndrome and non-valvular atrial fibrillation. The dataset consisted of 11,968 apixaban concentrations from 4,385 subjects.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@Article{cirincione18population,
+                                                                                                                                                                  author    = {Cirincione, Brenda and Kowalski, Kenneth and Nielsen, Jace and Roy, Amit and Thanneer, Neelima and Byon, Wonkyung and Boyd, Rebecca and Wang, Xiaoli and Leil, Tarek and LaCreta, Frank and Ueno, Takayo and Oishi, Masayo and Frost, Charles},
+                                                                                                                                                                  title     = {Population Pharmacokinetics of Apixaban in Subjects With Nonvalvular Atrial Fibrillation},
+                                                                                                                                                                  journal   = {CPT: pharmacometrics \& systems pharmacology},
+                                                                                                                                                                  year      = {2018},
+                                                                                                                                                                  volume    = {7},
+                                                                                                                                                                  number    = {11},
+                                                                                                                                                                  pages     = {728--738},
+                                                                                                                                                                  month     = nov,
+                                                                                                                                                                  issn      = {2163-8306},
+                                                                                                                                                                  abstract  = {This analysis describes the population pharmacokinetics (PPK) of apixaban in nonvalvular atrial fibrillation (NVAF) subjects, and quantifies the impact of intrinsic and extrinsic factors on exposure. The PPK model was developed using data from phase I-III studies. Apixaban exposure was characterized by a two-compartment PPK model with first-order absorption and elimination. Predictive covariates on apparent clearance included age, sex, Asian race, renal function, and concomitant strong/moderate cytochrome P450 (CYP)3A4/P-glycoprotein (P-gp) inhibitors. Individual covariate effects generally resulted in < 25% change in apixaban exposure vs. the reference NVAF subject (non-Asian, male, aged 65 years, weighing 70 kg without concomitant CYP3A4/P-gp inhibitors), except for severe renal impairment, which resulted in 55% higher exposure than the reference subject. The dose-reduction algorithm resulted in a ~27% lower median exposure, with a large overlap between the 2.5-mg and 5-mg groups. The impact of Asian race on apixaban exposure was < 15% and not considered clinically significant.},
+                                                                                                                                                                  comment   = {30259707[pmid] PMC6263664[pmcid]},
+                                                                                                                                                                  database  = {PubMed},
+                                                                                                                                                                  edition   = {2018/09/30},
+                                                                                                                                                                  keywords  = {Adult, Area Under Curve, Atrial Fibrillation/*drug therapy, Dose-Response Relationship, Drug, Factor Xa Inhibitors/administration & dosage/*pharmacokinetics/therapeutic use, Female, Humans, Male, Models, Biological, Pyrazoles/administration & dosage/*pharmacokinetics/therapeutic use, Pyridones/administration & dosage/*pharmacokinetics/therapeutic use},
+                                                                                                                                                                  language  = {eng},
+                                                                                                                                                                  publisher = {John Wiley and Sons Inc.},
+                                                                                                                                                                  url       = {https://pubmed.ncbi.nlm.nih.gov/30259707},
+                                                                                                                                                                }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1002/psp4.12347]]>
+                </reference>
+            </references>
+        </study>
+        <comments>
+            <comment lang='en'>Information to be completed...</comment>
+        </comments>
+    </head>
+    <drugModel>
+        <drugId>apixaban</drugId>
+        <drugModelId>ch.tucuxi.apixaban.cirincione2018</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adults, both healthy volunteers and patients with acute coronary syndrome or non-valvular atrial fibrillation, aged 18-94 years, weight 32-198 kg, creatinine clearance 12-320 mL/min.</desc>
+                <desc lang='fr'>Adultes, à la fois volontaires sains et patients atteints de syndrome coronarien aigu ou de fibrillation atriale non valvulaire, âgés de 18 à 94 ans, pesant de 32 à 198 kg, avec une clairance de la créatinine de 12 à 320 mL/min.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 18 to 98 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 18 à 98 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 18) && (age <= 98));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>soft</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 30 and 200 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 30 et 200 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 30) && (bodyweight <= 200));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population with creatinine clearance between 12 and 320 mL/min.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population ayant une clairance de la créatinine comprise entre 12 et 320 mL/min.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>clcr</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>clcr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((clcr >= 12) && (clcr <= 320));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>sex</covariateId>
+                <covariateName>
+                    <name lang='en'>sex</name>
+                    <name lang='fr'>sexe</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is a male (=0), a female (=1), or unknown (=0.5). The default value is 0.5.</desc>
+                    <desc lang='fr'>Cela indique si le patien est un homme (=0), une femme (=1), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
+                </description>
+                <unit>
+                </unit>
+                <covariateType>sex</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Sex must be 0, 0.5, or 1.</text>
+                        <text lang='fr'>Le sexe doit être 0, 0.5 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>sex</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((sex == 0) || (sex == 0.5) || (sex == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>65</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>nightdosing</covariateId>
+                <covariateName>
+                    <name lang='en'>night dosing</name>
+                    <name lang='fr'>dose de nuit</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates whether the last dose was taken at night (=1), or day (=0). The default value is  0.</desc>
+                    <desc lang='fr'>Cela indique si la dernière dose a été prise de nuit (=1) ou de jour (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Night dosing must be 0 or 1.</text>
+                        <text lang='fr'>La dose de nuit doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>nightdosing</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((nightdosing == 0) || (nightdosing == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>76</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>asian</covariateId>
+                <covariateName>
+                    <name lang='en'>asian</name>
+                    <name lang='fr'>asiatique</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Asian indicates if the patient is asian (=1), or caucasian or african (=0). The default value is 0.</desc>
+                    <desc lang='en'>Asiatique indique si le patient est asiatique (=1), ou caucasien ou africain (=0) ou inconnu (=0.5). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Asian must be 0 or 1.</text>
+                        <text lang='en'>Asiatique doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>asian</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((asian == 0) || (asian == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>dis_nvaf</covariateId>
+                <covariateName>
+                    <name lang='en'>non-valvular atrial fibrillation condition</name>
+                    <name lang='fr'>condition de fibrillation atriale non valvulaire</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is treated for non-valvular atrial fibrillation (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient est traité pour la fibrillation atriale non valvulaire (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Non-valvular atrial fibrillation condition must be 0 or 1.</text>
+                        <text lang='fr'>La condition de fibrillation atriale non valvulaire doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>dis_nvaf</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((nvaf >= 0.0) && (nvaf <= 1.0));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>dis_acs</covariateId>
+                <covariateName>
+                    <name lang='en'>acute coronary syndrome</name>
+                    <name lang='fr'>syndrome coronarien aigu</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is treated for acute coronary syndrome (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient est traité pour le syndrome coronarien aigu (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Acute coronary syndrome must be 0 or 1.</text>
+                        <text lang='fr'>Le syndrome coronarien aigu doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>dis_acs</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((dis_acs == 0) || (dis_acs == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>comed_CYP_inhib</covariateId>
+                <covariateName>
+                    <name lang='en'>CYP3A4/3A5 inhibitors co-administration</name>
+                    <name lang='fr'>co-administration d&apos;inhibiteurs CYP3A4/3A5</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient receives CYP3A4 or CYP3A5 inhibitors (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit des inhibiteurs de CYP3A4 ou CYP3A5 (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>CYP3A4/3A5 inhibitors co-administration must be 0 or 1.</text>
+                        <text lang='fr'>La co-administration d&apos;inhibiteurs CYP3A4/3A5 doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_CYP_inhib</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((comed_CYP_inhib == 0) || (comed_CYP_inhib == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>dose_apixaban</covariateId>
+                <covariateName>
+                    <name lang='en'>apixaban dose</name>
+                    <name lang='fr'>dose d&apos;apixaban</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s apixaban dose in mg. It must equal the unitary dose.</desc>
+                    <desc lang='fr'>Dose d&apos;apixaban du patient en mg. Elle doit être égal à la dose unitaire.</desc>
+                </description>
+                <unit>mg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>2.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Apixaban dose should be between 0.5 and 20 mg.</text>
+                        <text lang='fr'>La dose d&apos;apixaban doit être comprise entre 0.5 et 20 mg.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>dose_apixaban</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((dose_apixaban >= 0.5) && (dose_apixaban <= 20.0));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>clcr</covariateId>
+                <covariateName>
+                    <name lang='en'>creatinine clearance</name>
+                    <name lang='fr'>clairance de la créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s creatinine clearance in mL/min.</desc>
+                    <desc lang='fr'>Clairance de la créatinine du patient en mL/min.</desc>
+                </description>
+                <unit>ml/min</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>114</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Creatinine clearance must be positive.</text>
+                        <text lang='fr'>La clairance de la créatinine doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>clcr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (clcr >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>apixaban</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Apixaban</name>
+                </activeMoietyName>
+                <unit>ug/l</unit>
+                <analyteIdList>
+                    <analyteId>apixaban</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>ug/l</unit>
+                            <min>
+                                <standardValue>50</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>200</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>100</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>400</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>20</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments>
+                            <comment lang='en'>Target is only indicative and has not been validated !</comment>
+                        </comments>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>apixaban</groupId>
+                <pkModelId>linear.2comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>apixaban</analyteId>
+                        <unit>ug/l</unit>
+                        <molarMass>
+                            <value>459.5</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>apixaban is the active ingredient itself</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>exponential</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.31</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments>
+                                <comment lang='en'>log-normal error model</comment>
+                            </comments>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>3.59</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>clcr</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>age</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>sex</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>asian</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>dis_nvaf</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>dis_acs</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>comed_CYP_inhib</id>
+                                                <type>bool</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            FLG=0;
+                                            if (clcr > 150) FLG = 1;
+                                            
+                                            CRCL = (1-FLG)*clcr+FLG*150;
+                                            TVCLR = 1.57*(CRCL/80);
+                                            CLNR1 = 2.02*Math.pow((age/65),(-0.429));
+                                            CLNR = CLNR1*(1-0.216*(1-sex));
+                                            
+                                            COV1 = (1-asian*0.119);
+                                            COV2 = (1-dis_nvaf*0.139)*(1-dis_acs*0.215);
+                                            CONMED1 = (1-comed_CYP_inhib*0.146);
+                                            
+                                            TVCL = (TVCLR+CLNR)*COV1*COV2*CONMED1;
+                                            
+                                            return TVCL;
+                                            											
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>lognormal</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.31</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>CL must be strictly positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return (CL > 0.0);
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V1</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>30</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>dis_acs</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>dis_nvaf</id>
+                                                <type>bool</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            TVV2 = 30.0*(Math.pow((bodyweight/70),0.79))*(1-dis_nvaf*0.0405)*(1-dis_acs*0.180);
+                                            
+                                            return TVV2;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>lognormal</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.0294</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>Volume must be strictly positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V1</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return (V1 > 0.0);
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V2</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>27</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>lognormal</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.24</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>peripheral volume must be strictly positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V2</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return (V2 > 0.0);
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>Q</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>1.91</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>lognormal</bsvType>
+                                <stdDevs>
+                                    <stdDev>1.55</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>Intercompartmental clearance must be strictly positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>Q</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return (Q > 0.0);
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>oralSolution</formulation>
+                <administrationName>Eliquis° oral tablet</administrationName>
+                <administrationRoute>oral</administrationRoute>
+                <absorptionModel>extra</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>apixaban</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>2.5</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>1.25</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>20</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>1.25</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>12</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>12</value>
+                            <value>24</value>
+                            <value>48</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                    <parameterSetAnalyteGroup>
+                        <analyteGroupId>apixaban</analyteGroupId>
+                        <absorptionModel>extra</absorptionModel>
+                        <parameterSet>
+                            <parameters>
+                                <parameter>
+                                    <parameterId>F</parameterId>
+                                    <unit>-</unit>
+                                    <parameterValue>
+                                        <standardValue>1</standardValue>
+                                        <aprioriComputation>
+                                            <softFormula>
+                                                <inputs>
+                                                    <input>
+                                                        <id>dose_apixaban</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
+                                                <code>
+                                                    <![CDATA[
+                                                    GAM = 0.857;
+                                                    IMF = 0.4202;
+                                                    
+                                                    F1 = 1;
+                                                    if (dose_apixaban > 2.5) F1 = 1-IMF*Math.pow(((dose_apixaban-2.5)/47.5),GAM);
+                                                    
+                                                    return F1;
+                                                    ]]>
+                                                </code>
+                                            </softFormula>
+                                            <comments/>
+                                        </aprioriComputation>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>none</bsvType>
+                                        <stdDevs />
+                                    </bsv>
+                                    <validation>
+                                        <errorMessage>
+                                            <text lang='fr'>Bioavailability must be strictly positive</text>
+                                        </errorMessage>
+                                        <operation>
+                                            <softFormula>
+                                                <inputs>
+                                                    <input>
+                                                        <id>F</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
+                                                <code>
+                                                    <![CDATA[
+                                                    													return ((F <= 1.0) && (F > 0.0));
+                                                                                    													
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                    <parameter>
+                                        <parameterId>Ka</parameterId>
+                                        <unit>h-1</unit>
+                                        <parameterValue>
+                                            <standardValue>0.473</standardValue>
+                                            <aprioriComputation>
+                                                <softFormula>
+                                                    <inputs>
+                                                        <input>
+                                                            <id>nightdosing</id>
+                                                            <type>double</type>
+                                                        </input>
+                                                    </inputs>
+                                                    <code>
+                                                        <![CDATA[
+                                                        TVKA = 0.473*(1 - nightdosing*0.433);
+                                                        														return (TVKA);
+                                                        														
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </aprioriComputation>
+                                        </parameterValue>
+                                        <bsv>
+                                            <bsvType>lognormal</bsvType>
+                                            <stdDevs>
+                                                <stdDev>0.263</stdDev>
+                                            </stdDevs>
+                                        </bsv>
+                                        <validation>
+                                            <errorMessage>
+                                                <text lang='fr'>Absorption rate constant must be strictly positive</text>
+                                            </errorMessage>
+                                            <operation>
+                                                <softFormula>
+                                                    <inputs>
+                                                        <input>
+                                                            <id>Ka</id>
+                                                            <type>double</type>
+                                                        </input>
+                                                    </inputs>
+                                                    <code>
+                                                        <![CDATA[
+                                                        														return (Ka > 0.0);
+                                                        														
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                </parameters>
+                                <correlations />
+                            </parameterSet>
+                        </parameterSetAnalyteGroup>
+                    </absorptionParameters>
+                </formulationAndRoute>
+            </formulationAndRoutes>
+            <timeConsiderations>
+                <halfLife>
+                    <unit>h</unit>
+                    <duration>
+                        <standardValue>12</standardValue>
+                    </duration>
+                    <multiplier>10</multiplier>
+                    <comments>
+                        <comment lang='en'>comment...</comment>
+                    </comments>
+                </halfLife>
+                <outdatedMeasure>
+                    <unit>d</unit>
+                    <duration>
+                        <standardValue>100</standardValue>
+                    </duration>
+                    <comments>
+                        <comment lang='en'>Values older than 100 days are not more taken into accout for current TDM</comment>
+                    </comments>
+                </outdatedMeasure>
+            </timeConsiderations>
+            <comments/>
+        </drugModel>
+    </model>
