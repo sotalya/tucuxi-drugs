@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>Service of clinical pharmacology, CHUV, Lausanne</institution>
+                <email>paul.thoueille@chuv.ch</email>
+                <date>2025-07-23</date>
+                <comments/>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>‎J05AG05</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>rilpivirine</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Rilpivirine</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Rilpivirine is a non-nucleosidic reverse transcriptase inhibitor, mostly used in combination with other antiretroviral agents in the therapy of human immunodeficiency virus (HIV) infection.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>The protein-adjusted concentration required for 90% inhibition of viral replication (PAIC90) with rilpivirine is 12 ng/mL (Margolis et al., 2015). However, the clinical target thresholds are higher based on available drug exposure–response studies. A threshold of 50 ng/mL has been recommended as the minimum concentration to
+                                                            increase the likelihood of a therapeutic response (Aouri et al., 2016; Dickinson et al., 2015). Some authors concluded that even higher plasma levels of rilpivirine of up to 100 ng/mL should be targeted (Néant et al., 2019). Finally, multivariable analyses showed that rilpivirine resistance mutations at baseline, HIV-1 subtype A6/A1, body mass index (BMI) greater than 30 kg/m2, or low rilpivirine
+                                                and/or cabotegravir trough concentration (Ctrough) 4 weeks after the initial loading dose (i.e., 32 ng/mL and 1,120 ng/mL, respectively, corresponding to the first quartile of concentrations observed in Phase III trials) were associated with an increased risk of virologic failure.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population Pharmacokinetics and Pharmacogenetics Analysis of Rilpivirine in HIV-1-Infected Individuals</name>
+            </studyName>
+            <studyAuthors>Aouri, M., Barcelo, C., Guidi, M., Rotger, M., Cavassini, M., Hizrel, C., Buclin, T., Decosterd, L.A., Csajka, C., The Swiss HIV Cohort Study</studyAuthors>
+            <description>
+                <desc lang='en'>A total of 325 plasma RPV concentration data were collected from 249 adult HIV-infected
+                                                patients as part of routine TDM performed in our several Swiss centers between April 2013 and January 2015.</desc>
+            </description>
+			<references>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1128/AAC.00899-16]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>rilpivirine</drugId>
+        <drugModelId>ch.tucuxi.rilpivirine.aouri2017</drugModelId>
+		<domain>
+            <description>
+                <desc lang='en'>Adult HIV-1-infected patients at steady state on oral rilpivirine 25 mg once daily (with emtricitabine/tenofovir DF), aged 22-80 years, weighing 42-112 kg.</desc>
+                <desc lang='fr'>Patients adultes infectés par le VIH-1, à l&apos;état d&apos;équilibre sous rilpivirine orale 25 mg une fois par jour (avec emtricitabine/ténofovir DF), âgés de 22 à 80 ans, pesant de 42 à 112 kg.</desc>
+            </description>
+            <constraints />
+        </domain>
+        <covariates />
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>rilpivirine</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Rilpivirine</name>
+                </activeMoietyName>
+                <unit>ng/ml</unit>
+                <analyteIdList>
+                    <analyteId>rilpivirine</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>ng/ml</unit>
+                            <min>
+                                <standardValue>32</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>500</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>50</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>500</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>12</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments/>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>rilpivirine</groupId>
+                <pkModelId>linear.1comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>rilpivirine</analyteId>
+                        <unit>ug/l</unit>
+                        <molarMass>
+                            <value>366.42</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description/>
+                        <errorModel>
+                            <errorModelType>mixed</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>9.8</standardValue>
+                                </sigma>
+                                <sigma>
+                                    <standardValue>0.216</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>11.7</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.33</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>CL must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>401</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>V must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>oralSolution</formulation>
+                <administrationName>Rilpivirine</administrationName>
+                <administrationRoute>oral</administrationRoute>
+                <absorptionModel>infusion</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>rilpivirine</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>25</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>25</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>100</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>25</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>24</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>12</value>
+                            <value>24</value>
+                            <value>48</value>
+                            <value>72</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <availableInfusions>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>4</standardValue>
+                        </default>
+                        <fixedValues />
+                    </availableInfusions>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                </absorptionParameters>
+            </formulationAndRoute>
+        </formulationAndRoutes>
+        <timeConsiderations>
+            <halfLife>
+                <unit>h</unit>
+                <duration>
+                    <standardValue>24</standardValue>
+                </duration>
+                <multiplier>10</multiplier>
+                <comments>
+                    <comment lang='en'>The half-life mentioned by the manufacturer is 45 h. We have calculated 24 h based on PK parameters.</comment>
+                </comments>
+            </halfLife>
+            <outdatedMeasure>
+                <unit>d</unit>
+                <duration>
+                    <standardValue>100</standardValue>
+                </duration>
+                <comments>
+                    <comment lang='en'>After 3 months, the past TDM values can be neglected</comment>
+                </comments>
+            </outdatedMeasure>
+        </timeConsiderations>
+        <comments/>
+    </drugModel>
+</model>
