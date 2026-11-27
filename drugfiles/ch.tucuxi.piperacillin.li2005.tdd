@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Pedro y Marta</revisionAuthorName>
+                <institution>Hospital Vall d&apos;Hebron</institution>
+                <email>mmiarons@vhebron.net</email>
+                <date>2021-04-13</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2021-05-19</date>
+                <comments>
+                    <comment lang='en'>Correction of various fields</comment>
+                </comments>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2021-06-23</date>
+                <comments>
+                    <comment lang='en'>Update of dosage regimen</comment>
+                </comments>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-22</date>
+                <comments>
+                    <comment lang='en'>Added DOI and BibTex references. Harmonized covariate settings.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J01CR05</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>piperacillin</activeSubstance>
+                <activeSubstance>tazobactam</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Piperacillin/Tazobactam</name>
+                <name lang='fr'>Pipéracilline/Tazobactam</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Piperacillin/tazobactam is a combination medication that includes the antibiotic piperacillin and the beta-lactamase inhibitor tazobactam. This combination enhances the effectiveness of piperacillin against bacteria that produce beta-lactamase, an enzyme that can render many antibiotics ineffective.</desc>
+                <desc lang='fr'>La pipéracilline/tazobactam est une association médicamenteuse comprenant l’antibiotique pipéracilline et l’inhibiteur de beta-lactamase tazobactam. Cette combinaison renforce l’efficacité de la pipéracilline contre les bactéries qui produisent la beta-lactamase, une enzyme pouvant rendre de nombreux antibiotiques inefficaces.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>To be determined.</text>
+                <text lang='fr'>À déterminer.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population pharmacokinetics and pharmacodynamics of piperacillin/tazobactam in patients with complicated intra-abdominal infection</name>
+            </studyName>
+            <studyAuthors>Chonghua Li, Joseph L. Kuti, Charles H. Nightingale, Debra L. Mansfield, Adrian Dana, David P. Nicolau</studyAuthors>
+            <description>
+                <desc lang='en'>This study aimed to investigate the population pharmacokinetics and pharmacodynamics of piperacillin and tazobactam in hospitalized patients.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Li2005,
+                                                              title = {Population Pharmacokinetics and Pharmacodynamics of Piperacillin/Tazobactam in Patients with Complicated Intra-Abdominal Infection},
+                                                              journal = {Journal of Antimicrobial Chemotherapy},
+                                                              volume = {56},
+                                                              number = {2},
+                                                              pages = {388--395},
+                                                              year = {2005},
+                                                              doi = {10.1093/jac/dki243},
+                                                              url = {https://doi.org/10.1093/jac/dki243},
+                                                              author = {Chonghua Li and Joseph L. Kuti and Charles H. Nightingale and Debra L. Mansfield and Adrian Dana and David P. Nicolau},
+                                                              keywords = {Piperacillin, Tazobactam, Pharmacokinetics, Pharmacodynamics, Intra-abdominal infection},
+                                                              abstract = {Objectives: We investigated the population pharmacokinetics and pharmacodynamics of piperacillin and tazobactam in hospitalized patients. Patients and methods: A multicentre, randomized clinical trial was conducted in hospitalized patients with complicated intra-abdominal infection. Patients received piperacillin/tazobactam administered by either continuous infusion (13.5 g over 24 h, n = 130) or intermittent infusion (3.375 g every 6 h, n = 132). NONMEM was used to perform population pharmacokinetic analysis in a subset of patients (n = 56) who had serum samples obtained at steady-state for drug concentration analyses. Classification and regression tree analysis was used to identify the breakpoints of piperacillin PK-PD indexes in 94 patients with causative pathogen's MIC. Results: A one-compartment model was applied to fit the data. Creatinine clearance and body weight were the most significant variables to explain patient variability in piperacillin and tazobactam clearance and volume of distribution. The infusion method had no influence on PK parameters. For patients (n = 30) receiving intermittent infusion in the pharmacokinetic study, mean Cmax and half-life were 122.22 mg/L and 1.17 h for piperacillin, and 15.74 mg/L and 1.81 h for tazobactam. For patients (n = 26) receiving continuous infusion in the pharmacokinetic study, mean steady-state concentration was 35.31 ± 12.15 mg/L for piperacillin and 7.29 ± 3.28 mg/L for tazobactam. As a result of a low rate of failures (<11%) observed in the trial and the low MICs for infecting pathogens, no association could be established between clinical/microbiological outcome and drug exposure. Conclusions: Intermittent infusion and continuous infusion of piperacillin and tazobactam provided sufficient drug exposure to treat those pathogens commonly implicated in intra-abdominal infections.}
+                                                            }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1093/jac/dki243]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>Piperacillin/tazobactam</drugId>
+        <drugModelId>ch.tucuxi.piperacillin.li2005</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adult patients treated with piperacillin &amp; tazobactam for complicated intra-abdominal infection, aged 18-85 years, weight 55-136 kg, creatinine clearance 22-150 mL/min.</desc>
+                <desc lang='fr'>Patients adultes traités par pipéracilline et tazobactam pour une infection intra-abdominale compliquée, âgés de 18 à 82 ans, pesant de 55 à 115 kg, avec une clairance de la créatinine de 22 à 150 mL/min.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 18 to 85 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 18 à 85 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 18) && (age <= 85));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 55 and 136 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 55 et 136 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 55) && (bodyweight <= 136));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population with creatinine clearance between 22 and 150 mL/min.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population ayant une clairance de la créatinine comprise entre 22 et 150 mL/min.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>clcr</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>clcr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((clcr >= 22) && (clcr <= 150));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>clcr</covariateId>
+                <covariateName>
+                    <name lang='en'>creatinine clearance</name>
+                    <name lang='fr'>clairance de la créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s creatinine clearance in mL/min.</desc>
+                    <desc lang='fr'>Clairance de la créatinine du patient en mL/min.</desc>
+                </description>
+                <unit>ml/min</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>89</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Creatinine clearance must be positive.</text>
+                        <text lang='fr'>La clairance de la créatinine doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>clcr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (clcr  > 0.0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>82</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids du patient doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>48</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age >= 0);
+                                
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>piperacillin</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Piperacillin</name>
+                </activeMoietyName>
+                <unit>mg/l</unit>
+                <analyteIdList>
+                    <analyteId>piperacillin</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residualDividedByMic</targetType>
+                        <targetValues>
+                            <unit>-</unit>
+                            <min>
+                                <standardValue>4</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>8</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>4</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>60</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>2</standardValue>
+                            </inefficacyAlarm>
+                            <mic>
+                                <unit>mg/l</unit>
+                                <micValue>
+                                    <standardValue>0.5</standardValue>
+                                </micValue>
+                            </mic>
+                        </targetValues>
+                        <comments/>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>piperacillin</groupId>
+                <pkModelId>linear.1comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>piperacillin</analyteId>
+                        <unit>mg/l</unit>
+                        <molarMass>
+                            <value>839.8</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description/>
+                        <errorModel>
+                            <errorModelType>mixed</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>1.77</standardValue>
+                                </sigma>
+                                <sigma>
+                                    <standardValue>0.185</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>14.65</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>clcr</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return 5.05 + 9.6 * clcr / 89;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>lognormal</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.277</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Error in PK parameter (CL).</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>22.3</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return 22.3 * bodyweight / 81.8;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>lognormal</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.252</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Error in PK parameter (V).</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>parenteralSolution</formulation>
+                <administrationName>iv</administrationName>
+                <administrationRoute>intravenousDrip</administrationRoute>
+                <absorptionModel>infusion</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>piperacillin</analyteId>
+                            <factor>0.8888</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>4500</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>2250</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>4500</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>281.25</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>8</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>6</value>
+                            <value>8</value>
+                            <value>12</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <availableInfusions>
+                        <unit>min</unit>
+                        <default>
+                            <standardValue>60</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>30</value>
+                            <value>60</value>
+                            <value>120</value>
+                            <value>180</value>
+                            <value>240</value>
+                            <value>360</value>
+                        </fixedValues>
+                    </availableInfusions>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                </absorptionParameters>
+            </formulationAndRoute>
+        </formulationAndRoutes>
+        <timeConsiderations>
+            <halfLife>
+                <unit>h</unit>
+                <duration>
+                    <standardValue>1</standardValue>
+                </duration>
+                <multiplier>16</multiplier>
+                <comments/>
+            </halfLife>
+            <outdatedMeasure>
+                <unit>d</unit>
+                <duration>
+                    <standardValue>24</standardValue>
+                </duration>
+                <comments/>
+            </outdatedMeasure>
+        </timeConsiderations>
+        <comments/>
+    </drugModel>
+</model>
