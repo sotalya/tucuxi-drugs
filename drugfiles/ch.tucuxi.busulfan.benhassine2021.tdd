@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Khalil Ben Hassine</revisionAuthorName>
+                <institution>Faculté de médecine, UNIGE</institution>
+                <email>khalil.benhassine@unige.ch</email>
+                <date>2022-09-14</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Khalil Ben Hassine</revisionAuthorName>
+                <institution>Hôpitaux univrsitaire de Genève</institution>
+                <email>khalil.benhassine@unige.ch</email>
+                <date>2025-03-05</date>
+                <comments>
+                    <comment lang='en'>Setting toxicity and inefficacy alarms + Adjustment of model equations</comment>
+                </comments>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2025-03-06</date>
+                <comments>
+                    <comment lang='en'>Simplifying the CL equation + two covariates to int instead of double</comment>
+                </comments>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-22</date>
+                <comments>
+                    <comment lang='en'>Added BibTex &amp; DOI references. Harmonized covariate settings.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>L01AB01</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>busulfan</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Busulfan</name>
+                <name lang='fr'>Busulfan</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Alkylating agent used in conditioning regimens for hematopoietic stem cell transplantation.</desc>
+                <desc lang='fr'>Agent alkylant utilisé dans les schémas de conditionnement pour la transplantation de cellules souches hématopoïétiques.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>Based on a cumulative AUC target chosen by the treating physician.</text>
+                <text lang='fr'>Basé sur un objectif cumulatif de l’AUC choisi par le médecin traitant.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Precision dosing of intravenous busulfan in pediatric hematopoietic stem cell transplantation: Results from a multicenter population pharmacokinetic study</name>
+            </studyName>
+            <studyAuthors>Khalil Ben Hassine, Tiago Nava, Yves Théoret, Christa E. Nath, Youssef Daali, Nastya Kassir, Victor Lewis, Robbert G. M. Bredius, Peter J. Shaw, Henrique Bittencourt, Maja Krajinovic, Chakradhara Rao Satyanarayana Uppugunduri, Marc Ansari</studyAuthors>
+            <description>
+                <desc lang='en'>Multicenter population pharmacokinetic study in a large population of children and adolescents undergoing hematopoietic stem cell transplantation.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@Article{benhassine21population,
+                                                                                                      author    = {Khalil Ben Hassine, Tiago Nava, Yves Théoret, Christa E. Nath, Youssef Daali, Nastya Kassir, Victor Lewis, Robbert G. M. Bredius, Peter J. Shaw, Henrique Bittencourt, Maja Krajinovic, Chakradhara Rao Satyanarayana Uppugunduri, Marc Ansari},
+                                                                                                      title     = {Precision dosing of intravenous busulfan in pediatric hematopoietic stem cell transplantation: Results from a multicenter population pharmacokinetic study},
+                                                                                                      journal   = {CPT: pharmacometrics \& systems pharmacology},
+                                                                                                      year      = {2021},
+                                                                                                      volume    = {10},
+                                                                                                      number    = {9},
+                                                                                                      pages     = {1043-1056},
+                                                                                                      month     = sep,
+                                                                                                      issn      = {2163-8306},
+                                                                                                      abstract  = {Busulfan (Bu) is a common component of conditioning regimens before hematopoietic stem cell transplantation (HSCT) and is known for high interpatient pharmacokinetic (PK) variability. This study aimed to develop and externally validate a multicentric, population PK (PopPK) model for intravenous Bu in pediatric patients before HSCT to first study the influence of glutathione-s-transferase A1 (GSTA1) polymorphisms on Bu's PK in a large multicentric pediatric population while accounting for fludarabine (Flu) coadministration and, second, to establish an individualized, model-based, first-dose recommendation for intravenous Bu that can be widely used in pediatric patients. The model was built using data from 302 patients from five transplantation centers who received a Bu-based conditioning regimen. External model validation used data from 100 patients. The relationship between body weight and Bu clearance (CL) was best described by an age-dependent allometric scaling of a body weight model. A stepwise covariate analysis identified Day 1 of Bu conditioning, GSTA1 metabolic groups based on GSTA1 polymorphisms, and Flu coadministration as significant covariates influencing Bu CL. The final model adequately predicted Bu first-dose CL in the external cohort, with 81% of predicted area under the curves within the therapeutic window. The final model showed minimal bias (mean prediction error, −0.5%; 95% confidence interval [CI], −3.1% to 2.0%) and acceptable precision (mean absolute prediction error percentage, 18.7%; 95% CI, 17.0%–20.5%) in Bu CL prediction for dosing. This multicentric PopPK study confirmed the influence of GSTA1 polymorphisms and Flu coadministration on Bu CL. The developed model accurately predicted Bu CL and first doses in an external cohort of pediatric patients.},
+                                                                                                      comment   = {34453497[pmid] PMC8452291[pmcid]},
+                                                                                                      database  = {PubMed},
+                                                                                                      edition   = {2021/09/20},
+                                                                                                      keywords  = {Adult, Area Under Curve, Atrial Fibrillation/*drug therapy, Dose-Response Relationship, Drug, Factor Xa Inhibitors/administration & dosage/*pharmacokinetics/therapeutic use, Female, Humans, Male, Models, Biological, Pyrazoles/administration & dosage/*pharmacokinetics/therapeutic use, Pyridones/administration & dosage/*pharmacokinetics/therapeutic use},
+                                                                                                      language  = {eng},
+                                                                                                      publisher = {John Wiley and Sons Inc.},
+                                                                                                      url       = {https://pubmed.ncbi.nlm.nih.gov/34453497/},
+                                                                                                    }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1002/psp4.12683]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>busulfan</drugId>
+        <drugModelId>ch.tucuxi.busulfan.benhassine2021</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Children treated with busulfan for hematopoietic stem cell transplantation, aged 0.1-20 years, weight 2.9-101 kg.</desc>
+                <desc lang='fr'>Enfants traités par busulfan dans le cadre d’une transplantation de cellules souches hématopoïétiques, âgés de 0,1 à 20 ans, pesant de 2,9 à 101 kg.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 0.1 to 20 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 0.1 à 20 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age > 0) && (age <= 20));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>soft</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 3 and 101 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 3 et 101 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 3) && (bodyweight <=101));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>20</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>gsta1</covariateId>
+                <covariateName>
+                    <name lang='en'>GSTA1 metabolic group</name>
+                    <name lang='fr'>groupe métabolique GSTA1</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates the genetically determined busulfan metabolization capacity. It can be rapid (=1), intermediate (=2), or poor (=3). The default value is 2.</desc>
+                    <desc lang='fr'>Cela indique la capacité génétique de métabolisation du busulfan. Elle peut être rapide (=1), intermédiaire (=2), ou lente (=3). La valeur par défaut est 2.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>int</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>2</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>GSTA1 metabolic group must be between 1 and 3.</text>
+                        <text lang='fr'>Le groupe métabolique GSTA1 doit être compris entre 1 et 3.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>gsta1</id>
+                                    <type>int</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((gsta1 <= 3) && (gsta1 >= 1));
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+                <covariate>
+                    <covariateId>comed_fludarabine</covariateId>
+                    <covariateName>
+                        <name lang='en'>fludarabine co-administration</name>
+                        <name lang='fr'>co-administration de fludarabine</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>It indicates if the patient receives a fludarabine co-administration (=1), or not (=0). The default value is 0.</desc>
+                        <desc lang='fr'>Cela indique si le patient reçoit de la fludarabine (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                    </description>
+                    <unit>-</unit>
+                    <covariateType>standard</covariateType>
+                    <dataType>bool</dataType>
+                    <interpolationType>direct</interpolationType>
+                    <covariateValue>
+                        <standardValue>0</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Fludarabine co-administration must be 0 or 1.</text>
+                            <text lang='fr'>La co-administration de fludarabine doit être 0 ou 1.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>comed_fludarabine</id>
+                                        <type>bool</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return ((comed_fludarabine == 1) || (comed_fludarabine == 0));
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+                <covariate>
+                    <covariateId>conditioningday</covariateId>
+                    <covariateName>
+                        <name lang='en'>day of conditioning</name>
+                        <name lang='fr'>jour de conditionnement</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>It indicates if the patient receives doses 1 to 4 of four times daily dosing or first dose of once daily dosing (=1), doses 5 to 8 of four times daily dosing or second dose of once daily dosing, to be added at the time of the 5th infusion (=2), or subsequent doses (=3 or 4). The default value is 1.</desc>
+                        <desc lang='fr'>Cela indique si le patient reçoit les doses 1 à 4 d’un schéma de quatre prises quotidiennes ou la première dose d’un schéma à une prise quotidienne (=1), les doses 5 à 8 d’un schéma de quatre prises quotidiennes ou la deuxième dose d’un schéma à une prise quotidienne, à ajouter au moment de la 5ᵉ perfusion (=2), ou les doses suivantes (=3 ou 4). La valeur par défaut est 1.</desc>
+                    </description>
+                    <unit>-</unit>
+                    <covariateType>standard</covariateType>
+                    <dataType>int</dataType>
+                    <interpolationType>linear</interpolationType>
+                    <refreshPeriod>
+                        <unit>d</unit>
+                        <value>1</value>
+                    </refreshPeriod>
+                    <covariateValue>
+                        <standardValue>1</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Day of conditioning must be between 1 and 4.</text>
+                            <text lang='fr'>Le jour de conditionnement doit être compris entre 1 et 4.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>conditioningday</id>
+                                        <type>int</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return ((conditioningday >= 1) && (conditioningday <= 4));
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+            </covariates>
+            <activeMoieties>
+                <activeMoiety>
+                    <activeMoietyId>busulfan</activeMoietyId>
+                    <activeMoietyName>
+                        <name lang='en'>Busulfan</name>
+                    </activeMoietyName>
+                    <unit>ug/l</unit>
+                    <analyteIdList>
+                        <analyteId>busulfan</analyteId>
+                    </analyteIdList>
+                    <analytesToMoietyFormula>
+                        <hardFormula>direct</hardFormula>
+                        <comments/>
+                    </analytesToMoietyFormula>
+                    <targets>
+                        <target>
+                            <targetType>mean</targetType>
+                            <targetValues>
+                                <unit>ug/l</unit>
+                                <min>
+                                    <standardValue>600</standardValue>
+                                </min>
+                                <max>
+                                    <standardValue>900</standardValue>
+                                </max>
+                                <best>
+                                    <standardValue>750</standardValue>
+                                </best>
+                                <toxicityAlarm>
+                                    <standardValue>1050</standardValue>
+                                </toxicityAlarm>
+                                <inefficacyAlarm>
+                                    <standardValue>500</standardValue>
+                                </inefficacyAlarm>
+                            </targetValues>
+                            <comments>
+                                <comment lang='en'>This is the target cumulative for a regimen with 16 doses over 4 days, i.e. a dose every 6h, or 4 doses over 4 days, i.e. once daily dosing.</comment>
+                            </comments>
+                        </target>
+                        <target>
+                            <targetType>cumulativeAuc</targetType>
+                            <targetValues>
+                                <unit>mg*h/l</unit>
+                                <min>
+                                    <standardValue>80</standardValue>
+                                </min>
+                                <max>
+                                    <standardValue>100</standardValue>
+                                </max>
+                                <best>
+                                    <standardValue>90</standardValue>
+                                </best>
+                                <toxicityAlarm>
+                                    <standardValue>101</standardValue>
+                                </toxicityAlarm>
+                                <inefficacyAlarm>
+                                    <standardValue>50</standardValue>
+                                </inefficacyAlarm>
+                            </targetValues>
+                            <comments/>
+                        </target>
+                    </targets>
+                </activeMoiety>
+            </activeMoieties>
+            <analyteGroups>
+                <analyteGroup>
+                    <groupId>busulfan</groupId>
+                    <pkModelId>linear.2comp.macro</pkModelId>
+                    <analytes>
+                        <analyte>
+                            <analyteId>busulfan</analyteId>
+                            <unit>ug/l</unit>
+                            <molarMass>
+                                <value>246.292</value>
+                                <unit>g/mol</unit>
+                            </molarMass>
+                            <description/>
+                            <errorModel>
+                                <errorModelType>proportional</errorModelType>
+                                <sigmas>
+                                    <sigma>
+                                        <standardValue>0.11</standardValue>
+                                    </sigma>
+                                </sigmas>
+                                <comments/>
+                            </errorModel>
+                            <comments/>
+                        </analyte>
+                    </analytes>
+                    <dispositionParameters>
+                        <parameters>
+                            <parameter>
+                                <parameterId>CL</parameterId>
+                                <unit>l/h</unit>
+                                <parameterValue>
+                                    <standardValue>4.92</standardValue>
+                                    <aprioriComputation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>bodyweight</id>
+                                                    <type>double</type>
+                                                </input>
+                                                <input>
+                                                    <id>age</id>
+                                                    <type>double</type>
+                                                </input>
+                                                <input>
+                                                    <id>gsta1</id>
+                                                    <type>int</type>
+                                                </input>
+                                                <input>
+                                                    <id>conditioningday</id>
+                                                    <type>int</type>
+                                                </input>
+                                                <input>
+                                                    <id>comed_fludarabine</id>
+                                                    <type>bool</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                theta_1 = 4.92;
+                                                
+                                                theta_2= 1.14*Math.pow(((age/12)+0.77),-0.20);
+                                                
+                                                if (gsta1 == 1)
+                                                 theta_3=1.10;
+                                                else if (gsta1 == 3)
+                                                 theta_3=0.88;
+                                                else
+                                                 theta_3=1;
+                                                
+                                                if (comed_fludarabine == 0)
+                                                 theta_4=1;
+                                                else if (gsta1==1 || gsta1==2)
+                                                 theta_4=0.92;
+                                                else if (gsta1==3)
+                                                 theta_4=0.96;
+                                                
+                                                if (conditioningday == 1)
+                                                 theta_5=1.09;
+                                                else
+                                                 theta_5=1;
+                                                
+                                                return (theta_1*Math.pow((bodyweight/20),theta_2)*theta_3*theta_4*theta_5);
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </aprioriComputation>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>proportional</bsvType>
+                                    <stdDevs>
+                                        <stdDev>0.22</stdDev>
+                                    </stdDevs>
+                                </bsv>
+                                <comments/>
+                            </parameter>
+                            <parameter>
+                                <parameterId>V1</parameterId>
+                                <unit>l</unit>
+                                <parameterValue>
+                                    <standardValue>12.95</standardValue>
+                                    <aprioriComputation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>bodyweight</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                theta_1=12.95;
+                                                				return theta_1*bodyweight/20;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </aprioriComputation>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>proportional</bsvType>
+                                    <stdDevs>
+                                        <stdDev>0.17</stdDev>
+                                    </stdDevs>
+                                </bsv>
+                                <comments/>
+                            </parameter>
+                            <parameter>
+                                <parameterId>Q</parameterId>
+                                <unit>l/h</unit>
+                                <parameterValue>
+                                    <standardValue>1.77</standardValue>
+                                    <aprioriComputation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>bodyweight</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                theta_1=1.77;
+                                                				return theta_1*bodyweight/20;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </aprioriComputation>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>proportional</bsvType>
+                                    <stdDevs>
+                                        <stdDev>0.7</stdDev>
+                                    </stdDevs>
+                                </bsv>
+                                <comments/>
+                            </parameter>
+                            <parameter>
+                                <parameterId>V2</parameterId>
+                                <unit>l</unit>
+                                <parameterValue>
+                                    <standardValue>2.09</standardValue>
+                                    <aprioriComputation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>bodyweight</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                theta_1=2.09;
+                                                				return theta_1*bodyweight/20;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </aprioriComputation>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>proportional</bsvType>
+                                    <stdDevs>
+                                        <stdDev>0.64</stdDev>
+                                    </stdDevs>
+                                </bsv>
+                                <comments/>
+                            </parameter>
+                        </parameters>
+                        <correlations>
+                            <correlation>
+                                <param1>CL</param1>
+                                <param2>V1</param2>
+                                <value>0.57</value>
+                                <comments/>
+                            </correlation>
+                        </correlations>
+                    </dispositionParameters>
+                </analyteGroup>
+            </analyteGroups>
+            <formulationAndRoutes>
+                <formulationAndRoute>
+                    <formulationAndRouteId>IVInf</formulationAndRouteId>
+                    <formulation>parenteralSolution</formulation>
+                    <administrationName>IV Infusion</administrationName>
+                    <administrationRoute>intravenousDrip</administrationRoute>
+                    <absorptionModel>infusion</absorptionModel>
+                    <dosages>
+                        <standardTreatment>
+                            <isFixedDuration>true</isFixedDuration>
+                            <timeValue>
+                                <unit>d</unit>
+                                <value>4</value>
+                            </timeValue>
+                        </standardTreatment>
+                        <analyteConversions>
+                            <analyteConversion>
+                                <analyteId>busulfan</analyteId>
+                                <factor>1</factor>
+                            </analyteConversion>
+                        </analyteConversions>
+                        <availableDoses>
+                            <unit>mg</unit>
+                            <default>
+                                <standardValue>20</standardValue>
+                            </default>
+                            <rangeValues>
+                                <from>
+                                    <standardValue>1</standardValue>
+                                </from>
+                                <to>
+                                    <standardValue>400</standardValue>
+                                </to>
+                                <step>
+                                    <standardValue>1</standardValue>
+                                </step>
+                            </rangeValues>
+                            <fixedValues />
+                        </availableDoses>
+                        <availableIntervals>
+                            <unit>h</unit>
+                            <default>
+                                <standardValue>6</standardValue>
+                            </default>
+                            <fixedValues>
+                                <value>6</value>
+                            </fixedValues>
+                        </availableIntervals>
+                        <availableInfusions>
+                            <unit>min</unit>
+                            <default>
+                                <standardValue>120</standardValue>
+                            </default>
+                            <fixedValues>
+                                <value>120</value>
+                            </fixedValues>
+                        </availableInfusions>
+                        <comments/>
+                    </dosages>
+                    <absorptionParameters>
+                    </absorptionParameters>
+                </formulationAndRoute>
+            </formulationAndRoutes>
+            <timeConsiderations>
+                <halfLife>
+                    <unit>h</unit>
+                    <duration>
+                        <standardValue>12</standardValue>
+                    </duration>
+                    <multiplier>10</multiplier>
+                    <comments/>
+                </halfLife>
+                <outdatedMeasure>
+                    <unit>d</unit>
+                    <duration>
+                        <standardValue>100</standardValue>
+                    </duration>
+                    <comments/>
+                </outdatedMeasure>
+            </timeConsiderations>
+            <comments/>
+        </drugModel>
+    </model>
