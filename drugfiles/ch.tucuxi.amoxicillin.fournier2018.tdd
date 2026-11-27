@@ -1,0 +1,741 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>CHUV</institution>
+                <email>paul.thoueille@chuv.ch</email>
+                <date>2026-03-26</date>
+                <comments>
+                    <comment lang='en'>Drug file generated from Fournier et al. 2018, population PK of amoxicillin in ICU burn patients.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J01CA04</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>amoxicillin</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Amoxicillin</name>
+                <name lang='fr'>Amoxicilline</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Amoxicillin is a beta-lactam antibiotic of the aminopenicillin class used to treat a wide range of bacterial infections. It is administered intravenously in critically ill patients, including burn patients. Its elimination is primarily renal, and its pharmacokinetics are significantly altered in burn patients due to capillary leak syndrome, altered renal function and changes in volume of distribution.</desc>
+                <desc lang='fr'>L&apos;amoxicilline est un antibiotique bêta-lactamine de la classe des aminopénicillines utilisé pour traiter un large spectre d&apos;infections bactériennes. Elle est administrée par voie intraveineuse chez les patients gravement malades, notamment les patients brûlés. Son élimination est principalement rénale, et sa pharmacocinétique est significativement altérée chez les brûlés en raison du syndrome de fuite capillaire, de modifications de la fonction rénale et de variations du volume de distribution.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>The pharmacodynamic target for amoxicillin is the percentage of the dosing interval during which the free drug concentration exceeds the MIC (fT&gt;MIC). A target of fT&gt;MIC ≥ 50% is generally considered efficient for beta-lactams. A more conservative target of fT&gt;MIC = 100% may be preferable in critically ill patients. Prolonging infusion duration from 30 min to 2 h is recommended in cases of high MIC or augmented renal clearance.</text>
+                <text lang='fr'>La cible pharmacodynamique de l&apos;amoxicilline est le pourcentage de l&apos;intervalle de dosage durant lequel la concentration libre dépasse la CMI (fT&gt;CMI). Une cible de fT&gt;CMI ≥ 50% est généralement considérée comme efficace pour les bêta-lactamines. Une cible plus conservatrice de fT&gt;CMI = 100% peut être préférable chez les patients gravement malades. Il est recommandé de prolonger la durée de perfusion de 30 min à 2 h en cas de CMI élevée ou de clairance rénale augmentée.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population Pharmacokinetic Study of Amoxicillin-Treated Burn Patients Hospitalized at a Swiss Tertiary-Care Center</name>
+            </studyName>
+            <studyAuthors>Anne Fournier, Sylvain Goutelle, Yok-Ai Que, Philippe Eggimann, Olivier Pantet, Farshid Sadeghipour, Pierre Voirol, Chantal Csajka</studyAuthors>
+            <description>
+                <desc lang='en'>Prospective population PK study of intravenous amoxicillin in 21 consecutive ICU burn patients at a Swiss tertiary-care centre (CHUV, Lausanne). A two-compartment model with combined additive and proportional residual error best described the data. Creatinine clearance (CLCR, Cockcroft-Gault) influenced CL linearly, and body weight (BW) was allometrically related to V1. CL showed between-subject variability (CV = 37.3%). Monte-Carlo simulations were used to evaluate probability of target attainment (PTA) for various dosage regimens and levels of renal function.</desc>
+                <desc lang='fr'>Étude populationnelle prospective de pharmacocinétique de l&apos;amoxicilline intraveineuse chez 21 patients brûlés consécutifs en soins intensifs au CHUV, Lausanne. Un modèle à deux compartiments avec erreur résiduelle combinée additive et proportionnelle a décrit au mieux les données. La clairance de la créatinine (CLCR, Cockcroft-Gault) influençait linéairement la CL, et le poids corporel (BW) était allométriquement lié à V1. La CL présentait une variabilité interindividuelle (CV = 37,3%). Des simulations de Monte-Carlo ont été utilisées pour évaluer la probabilité d&apos;atteinte de la cible (PTA) pour différents schémas de dosage et niveaux de fonction rénale.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Fournier2018,
+                                                                                  title   = {Population Pharmacokinetic Study of Amoxicillin-Treated Burn Patients Hospitalized at a Swiss Tertiary-Care Center},
+                                                                                  journal = {Antimicrobial Agents and Chemotherapy},
+                                                                                  volume  = {62},
+                                                                                  number  = {9},
+                                                                                  pages   = {e00505-18},
+                                                                                  year    = {2018},
+                                                                                  doi     = {10.1128/AAC.00505-18},
+                                                                                  url     = {https://doi.org/10.1128/AAC.00505-18},
+                                                                                  author  = {Anne Fournier and Sylvain Goutelle and Yok-Ai Que and Philippe Eggimann and Olivier Pantet and Farshid Sadeghipour and Pierre Voirol and Chantal Csajka},
+                                                                                  keywords = {amoxicillin, pharmacokinetics, burn patients, population pharmacokinetics}
+                                                                                }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1128/AAC.00505-18]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>amoxicillin</drugId>
+        <drugModelId>ch.tucuxi.amoxicillin.fournier2018</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adult ICU burn patients receiving intravenous amoxicillin, aged 16–93 years, body weight 60–132 kg. Median creatinine clearance (Cockcroft-Gault) was 128 ml/min (range: from severe renal impairment to augmented renal clearance). Primarily studied in patients with normal to augmented renal function.</desc>
+                <desc lang='fr'>Patients adultes brûlés en soins intensifs recevant de l&apos;amoxicilline par voie intraveineuse, âgés de 16 à 93 ans, poids 60–132 kg. La clairance de la créatinine médiane (Cockcroft-Gault) était de 128 ml/min (allant d&apos;une insuffisance rénale sévère à une clairance rénale augmentée).</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 16 to 93 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population âgée de 16 à 93 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 16) && (age <= 93));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 60 and 132 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 60 et 132 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 60) && (bodyweight <= 132));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids corporel</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg. In the study, actual body weight on admission (range 60–132 kg, median 72.4 kg) was used. V1 is allometrically scaled to BW/70.</desc>
+                    <desc lang='fr'>Poids corporel du patient en kg. Dans l&apos;étude, le poids à l&apos;admission (intervalle 60–132 kg, médiane 72,4 kg) a été utilisé. V1 est mis à l&apos;échelle allométriquement selon BW/70.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>70</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids corporel doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>Median BW on admission was 72.4 kg in the study population. Default set to 70 kg (reference value used in the covariate model).</comment>
+                </comments>
+            </covariate>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years. Used to compute CLCR via the Cockcroft-Gault formula.</desc>
+                    <desc lang='fr'>Âge du patient en années. Utilisé pour calculer la CLCR via la formule de Cockcroft-Gault.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>50</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>Mean age in the study population was 50.1 years.</comment>
+                </comments>
+            </covariate>
+            <covariate>
+                <covariateId>sex</covariateId>
+                <covariateName>
+                    <name lang='en'>sex</name>
+                    <name lang='fr'>sexe</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s sex: male (=1), female (=0), unknown (=0.5). Used in the Cockcroft-Gault formula for CLCR computation. The study population was predominantly male (76.2%).</desc>
+                    <desc lang='fr'>Sexe du patient : homme (=1), femme (=0), inconnu (=0.5). Utilisé dans la formule de Cockcroft-Gault pour le calcul de la CLCR. La population de l&apos;étude était majoritairement masculine (76,2%).</desc>
+                </description>
+                <unit>
+                </unit>
+                <covariateType>sex</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Sex must be 0 (female), 0.5 (unknown), or 1 (male).</text>
+                        <text lang='fr'>Le sexe doit être 0 (femme), 0,5 (inconnu), ou 1 (homme).</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>sex</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((sex == 0) || (sex == 0.5) || (sex == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>creatinine</covariateId>
+                <covariateName>
+                    <name lang='en'>serum creatinine</name>
+                    <name lang='fr'>créatinine sérique</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s serum creatinine concentration in umol/L. Used to compute CLCR via the Cockcroft-Gault formula.</desc>
+                    <desc lang='fr'>Concentration de créatinine sérique du patient en umol/L. Utilisée pour calculer la CLCR via la formule de Cockcroft-Gault.</desc>
+                </description>
+                <unit>umol/l</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>73.4</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Serum creatinine must be positive.</text>
+                        <text lang='fr'>La créatinine sérique doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>creatinine</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (creatinine > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>clcr</covariateId>
+                <covariateName>
+                    <name lang='en'>creatinine clearance (Cockcroft-Gault)</name>
+                    <name lang='fr'>clairance de la créatinine (Cockcroft-Gault)</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s creatinine clearance estimated by the Cockcroft-Gault formula in ml/min. This is the key covariate influencing amoxicillin clearance in the model. The median CLCR in the study population was 128 ml/min. The reference value used in the model is 110 ml/min (mean population CLCR). The linear covariate model is: TVCL = CL * [1 + theta_CLCR * (CLCR - 110)], with theta_CLCR = 0.57.</desc>
+                    <desc lang='fr'>Clairance de la créatinine estimée par la formule de Cockcroft-Gault en ml/min. C&apos;est la covariable clé influençant la clairance de l&apos;amoxicilline dans le modèle. La CLCR médiane dans la population de l&apos;étude était de 128 ml/min. La valeur de référence utilisée dans le modèle est 110 ml/min (CLCR moyenne de la population). Le modèle de covariable linéaire est : TVCL = CL * [1 + theta_CLCR * (CLCR - 110)], avec theta_CLCR = 0,57.</desc>
+                </description>
+                <unit>ml/min</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>110</standardValue>
+                    <aprioriComputation>
+                        <hardFormula>eGFR_CockcroftGaultGeneral</hardFormula>
+                        <comments/>
+                    </aprioriComputation>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Creatinine clearance must be positive.</text>
+                        <text lang='fr'>La clairance de la créatinine doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>clcr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (clcr > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>Default set to 110 ml/min, which is the mean CLCR of the study population and the reference value for the covariate model. The linear relationship TVCL = CL * [1 + 0.57 * (CLCR - 110)] was identified by stepwise covariate modelling. CLCR explained 35% of the initial estimated interpatient variability in CL.</comment>
+                </comments>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>amoxicillin</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Amoxicillin</name>
+                    <name lang='fr'>Amoxicilline</name>
+                </activeMoietyName>
+                <unit>mg/l</unit>
+                <analyteIdList>
+                    <analyteId>amoxicillin</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>mg/l</unit>
+                            <min>
+                                <standardValue>10</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>80</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>20</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>110</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>0.5</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments>
+                            <comment lang='en'>Amoxicillin is a time-dependent antibiotic. The primary PK/PD target is fT&gt;MIC (fraction of the dosing interval above MIC). A target of fT&gt;MIC &gt;= 50% is considered efficient for beta-lactams (penicillins). A more conservative target of fT&gt;MIC = 100% may be preferable in critically ill patients (DALI study). The residual target values here are indicative and should be interpreted in light of the MIC of the causative pathogen. The free fraction of amoxicillin is 82% (protein binding 18%).</comment>
+                            <comment lang='fr'>L&apos;amoxicilline est un antibiotique temps-dépendant. La cible PK/PD primaire est le fT&gt;CMI (fraction de l&apos;intervalle de dosage au-dessus de la CMI). Une cible de fT&gt;CMI &gt;= 50% est considérée comme efficace pour les bêta-lactamines (pénicillines). Une cible plus conservatrice de fT&gt;CMI = 100% peut être préférable chez les patients gravement malades. La fraction libre de l&apos;amoxicilline est de 82% (liaison protéique 18%).</comment>
+                        </comments>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>amoxicillin</groupId>
+                <pkModelId>linear.2comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>amoxicillin</analyteId>
+                        <unit>mg/l</unit>
+                        <molarMass>
+                            <value>365.4</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>Amoxicillin plasma concentration (free + bound). Protein binding is 18%, so free fraction is 82%.</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>mixed</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.08</standardValue>
+                                </sigma>
+                                <sigma>
+                                    <standardValue>0.37</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments>
+                                <comment lang='en'>Combined additive and proportional residual error model. Proportional error CV = 37% and additive error = 0.08 mg/L, as reported in Table 3 of Fournier et al. 2018 (covariate model estimates).</comment>
+                            </comments>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>13.6</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>clcr</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            theta_cl      = 13.6;
+                                            theta_clcr_cl = 0.57;
+                                            ref_clcr      = 110.0;
+                                            
+                                            TVCL = theta_cl * (1.0 + theta_clcr_cl * ((clcr - ref_clcr)/ref_clcr));
+                                            
+                                            return TVCL;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.373</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>CL must be positive.</text>
+                                    <text lang='fr'>La clairance doit être positive.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return (CL > 0);
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments>
+                                <comment lang='en'>Population CL = 13.6 L/h at reference CLCR = 110 ml/min. Between-subject variability CV = 37.3% (exponential BSV model; only CL had random effects in the final model). Renal function (CLCR) explained 35% of initial interpatient variability in CL.</comment>
+                            </comments>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V1</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>9.73</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            theta_v1 = 9.73;
+                                            ref_bw   = 70.0;
+                                            
+                                            TVV1 = theta_v1 * (bodyweight / ref_bw);
+                                            
+                                            return TVV1;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>V1 must be positive.</text>
+                                    <text lang='fr'>V1 doit être positif.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V1</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return (V1 > 0);
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments>
+                                <comment lang='en'>Central volume of distribution. Population value 9.73 L at BW = 70 kg (allometrically scaled). No BSV was estimated in the final model — models incorporating BSV on V1, V2, and Q either did not improve model fit or poorly estimated the corresponding random effects.</comment>
+                            </comments>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V2</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>17.6</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>V2 must be positive.</text>
+                                    <text lang='fr'>V2 doit être positif.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V2</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return (V2 > 0);
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments>
+                                <comment lang='en'>Peripheral volume of distribution. Population value 17.6 L. No covariate relationship or BSV estimated in the final model.</comment>
+                            </comments>
+                        </parameter>
+                        <parameter>
+                            <parameterId>Q</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>20.1</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Q must be positive.</text>
+                                    <text lang='fr'>Q doit être positif.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>Q</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return (Q > 0);
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments>
+                                <comment lang='en'>Intercompartmental clearance. Population value 20.1 L/h. No covariate relationship or BSV estimated in the final model.</comment>
+                            </comments>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>parenteralSolution</formulation>
+                <administrationName>intravenous infusion</administrationName>
+                <administrationRoute>intravenousDrip</administrationRoute>
+                <absorptionModel>infusion</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>amoxicillin</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>1000</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>500</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>2000</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>500</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>8</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>4</value>
+                            <value>6</value>
+                            <value>8</value>
+                            <value>12</value>
+                            <value>24</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <availableInfusions>
+                        <unit>min</unit>
+                        <default>
+                            <standardValue>30</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>30</value>
+                            <value>60</value>
+                            <value>120</value>
+                            <value>180</value>
+                            <value>240</value>
+                        </fixedValues>
+                    </availableInfusions>
+                    <comments>
+                        <comment lang='en'>Standard dosage in patients with normal renal function (CLCR ~100 ml/min): 1–2 g q6–8h. Augmented renal clearance (CLCR 150–200 ml/min) may require doses up to 2 g q4h. Renal impairment (CLCR 15–30 ml/min): 0.5–1 g q8–12h. Extended infusion (2 h) is recommended when treating infections caused by organisms with high MIC values. Amoxicillin alone is more stable than the combination with clavulanic acid and can be administered over 2 h.</comment>
+                    </comments>
+                </dosages>
+                <absorptionParameters>
+                </absorptionParameters>
+            </formulationAndRoute>
+        </formulationAndRoutes>
+        <timeConsiderations>
+            <halfLife>
+                <unit>h</unit>
+                <duration>
+                    <standardValue>0.8</standardValue>
+                </duration>
+                <multiplier>20</multiplier>
+                <comments>
+                    <comment lang='en'>Half-life of approximately 0.8 h at steady state (CLCR = 110 ml/min, BW = 70 kg), as reported in the abstract of Fournier et al. 2018. Half-life increases with decreasing renal function and/or increasing body weight.</comment>
+                </comments>
+            </halfLife>
+            <outdatedMeasure>
+                <unit>d</unit>
+                <duration>
+                    <standardValue>1</standardValue>
+                </duration>
+                <comments>
+                    <comment lang='en'>Given the short half-life of amoxicillin (~0.8 h in normal renal function), drug concentration measurements more than 24 h old are considered outdated for TDM purposes.</comment>
+                </comments>
+            </outdatedMeasure>
+        </timeConsiderations>
+        <comments>
+            <comment lang='en'>Two-compartment model with linear elimination (macro rate constant parameterisation: CL, V1, Q, V2). Based on Fournier et al. 2018, Antimicrob Agents Chemother 62:e00505-18. Population: 21 adult ICU burn patients, 185 amoxicillin concentrations. NONMEM FOCE with interaction. Covariates: CLCR (linear effect on CL), BW (allometric effect on V1). Only CL had between-subject variability in the final model (exponential BSV, omega = 0.360). Residual error: combined additive (0.08 mg/L) + proportional (37%).</comment>
+            <comment lang='fr'>Modèle à deux compartiments avec élimination linéaire (paramétrage par constantes de taux macros : CL, V1, Q, V2). Basé sur Fournier et al. 2018, Antimicrob Agents Chemother 62:e00505-18. Population : 21 patients adultes brûlés en soins intensifs, 185 concentrations d&apos;amoxicilline. NONMEM FOCE avec interaction. Covariables : CLCR (effet linéaire sur CL), BW (effet allométrique sur V1). Seule la CL avait une variabilité interindividuelle dans le modèle final (BSV exponentielle, omega = 0,360). Erreur résiduelle : combinée additive (0,08 mg/L) + proportionnelle (37%).</comment>
+        </comments>
+    </drugModel>
+</model>
