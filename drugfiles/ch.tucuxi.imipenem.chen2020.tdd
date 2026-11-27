@@ -1,0 +1,799 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>CHUV</institution>
+                <email>paul.thoueille@chuv.ch</email>
+                <date>2026-03-26</date>
+                <comments>
+                    <comment lang='en'>Two-compartment population PK model of imipenem in critically ill ICU patients with or without ECMO. Parameters from Chen et al. 2020 (Antimicrob Agents Chemother 64:e00385-20). Covariates on CL: creatinine clearance (power function), body weight (power function), ECMO status (exponential). N=247 patients, 580 plasma samples collected by TDM or dedicated PK study. NONMEM ADVAN3 FOCE.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J01DH51</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>imipenem</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Imipenem</name>
+                <name lang='fr'>Imipénème</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Imipenem is the first licensed carbapenem antibiotic, used to treat serious hospital-related infections caused by Gram-negative bacteria (Enterobacteriaceae, Pseudomonas aeruginosa, Acinetobacter spp.). It is administered intravenously as the combination imipenem-cilastatin (cilastatin inhibits renal tubular degradation of imipenem). Its bactericidal activity is time-dependent: the pharmacodynamic index is the free fraction of time above the MIC (fT&gt;MIC). Plasma protein binding is approximately 20% (free fraction f=0.8). Primary elimination is renal (approximately 70% unchanged), with a short half-life of about 1 h in healthy subjects, potentially prolonged in ICU patients with renal impairment.</desc>
+                <desc lang='fr'>L&apos;imipénème est le premier carbapénème autorisé, utilisé pour traiter les infections hospitalières graves causées par des bactéries Gram-négatives (Enterobacteriaceae, Pseudomonas aeruginosa, Acinetobacter spp.). Il est administré par voie intraveineuse sous forme de combinaison imipénème-cilastatine (la cilastatine inhibe la dégradation tubulaire rénale de l&apos;imipénème). Son activité bactéricide est temps-dépendante : l&apos;index pharmacodynamique est la fraction libre du temps supérieur à la CMI (fT&gt;CMI). La liaison aux protéines plasmatiques est d&apos;environ 20% (fraction libre f=0,8). L&apos;élimination est principalement rénale (environ 70% sous forme inchangée), avec une courte demi-vie d&apos;environ 1 h chez les sujets sains, potentiellement prolongée chez les patients en soins intensifs avec insuffisance rénale.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>TDM of imipenem should be performed in critically ill patients, particularly those with unstable renal function, on ECMO, or receiving CRRT. Trough concentrations (0.5 h before next dose) and mid-interval concentrations (3 h before next dose) are collected at steady state (after at least 4 doses). Target: free trough concentration above 1x MIC (conservative) to 4x MIC (optimal for severe infections). For Enterobacteriaceae (MIC breakpoint 2 mg/L), target Cmin of 2-8 mg/L. For Pseudomonas aeruginosa or Acinetobacter (MIC breakpoint 4 mg/L), higher targets are required. Dose adjustment is warranted for CLCR below 70 mL/min. ECMO patients require increased doses (estimated CL is approximately 3× higher).</text>
+                <text lang='fr'>Le TDM de l&apos;imipénème doit être réalisé chez les patients de soins intensifs, en particulier ceux avec une fonction rénale instable, sous ECMO ou sous CRRT. Les concentrations résiduelles (0,5 h avant la prochaine dose) et à mi-intervalle (3 h avant la prochaine dose) sont collectées à l&apos;état d&apos;équilibre (après au moins 4 doses). Cible : concentration résiduelle libre supérieure à 1× CMI (conservatrice) à 4× CMI (optimale pour les infections sévères). Pour les Enterobacteriaceae (CMI seuil 2 mg/L), cible Cmin de 2 à 8 mg/L. Pour Pseudomonas aeruginosa ou Acinetobacter (CMI seuil 4 mg/L), des cibles plus élevées sont nécessaires. Un ajustement posologique est justifié pour une ClCr inférieure à 70 mL/min. Les patients sous ECMO nécessitent des doses augmentées (la CL estimée est environ 3 fois plus élevée).</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Imipenem Population Pharmacokinetics: Therapeutic Drug Monitoring Data Collected in Critically Ill Patients with or without Extracorporeal Membrane Oxygenation</name>
+            </studyName>
+            <studyAuthors>Wenqian Chen, Dan Zhang, Wenwen Lian, Xiaoxue Wang, Wenwen Du, Zhu Zhang, Dongjie Guo, Xianglin Zhang, Qingyuan Zhan, Pengmei Li</studyAuthors>
+            <description>
+                <desc lang='en'>A two-compartment population PK model of imipenem was developed using NONMEM (ADVAN3, FOCE) in 247 critically ill ICU patients (580 plasma samples). Creatinine clearance (Cockcroft-Gault), body weight, and ECMO status were identified as significant covariates on clearance. The model was validated by bootstrap (n=1000) and prediction-corrected VPC. Monte Carlo simulations evaluated dosing schemes based on fT&gt;MIC targets.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Chen2020,
+                                                                                                                            title   = {Imipenem Population Pharmacokinetics: Therapeutic Drug Monitoring Data Collected in Critically Ill Patients with or without Extracorporeal Membrane Oxygenation},
+                                                                                                                            journal = {Antimicrobial Agents and Chemotherapy},
+                                                                                                                            volume  = {64},
+                                                                                                                            number  = {6},
+                                                                                                                            pages   = {e00385-20},
+                                                                                                                            year    = {2020},
+                                                                                                                            doi     = {10.1128/AAC.00385-20},
+                                                                                                                            url     = {https://doi.org/10.1128/AAC.00385-20},
+                                                                                                                            author  = {Wenqian Chen and Dan Zhang and Wenwen Lian and Xiaoxue Wang and Wenwen Du and Zhu Zhang and Dongjie Guo and Xianglin Zhang and Qingyuan Zhan and Pengmei Li},
+                                                                                                                            keywords = {imipenem, pharmacokinetics, critically ill, ECMO, TDM, NONMEM}
+                                                                                                                        }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1128/AAC.00385-20]]>
+                </reference>
+            </references>
+        </study>
+        <comments>
+            <comment lang='en'>This model was developed in a Chinese tertiary ICU (China-Japan Friendship Hospital, Beijing). Population: 247 patients, 67.6% male, median age 67 years (range 20-97), median weight 65 kg (range 37.5-110), median CLcr 59.1 mL/min (range 5.81-293.49). 48 patients were on ECMO, 58 on CRRT. Primary diagnosis: pulmonary infection (74.1%). The model does not apply to paediatric patients. CRRT influence was absorbed into CLcr in the final model. Correlation between individual variabilities on CL and Vc was estimated at 0.102 (not encoded in the current implementation).</comment>
+        </comments>
+    </head>
+    <drugModel>
+        <drugId>imipenem</drugId>
+        <drugModelId>ch.tucuxi.imipenem.chen2020</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Critically ill adult ICU patients with or without ECMO, aged 20-97 years, weight 37.5-110 kg, creatinine clearance 5.81-293.49 mL/min.</desc>
+                <desc lang='fr'>Patients adultes de soins intensifs avec ou sans ECMO, âgés de 20 à 97 ans, pesant de 37,5 à 110 kg, clairance de la créatinine de 5,81 à 293,49 mL/min.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes patients aged 20 to 97 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population âgée de 20 à 97 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 20) && (age <= 97));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>soft</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes patients weighing between 37.5 and 110 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 37.5 et 110 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 37.5) && (bodyweight <= 110));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>soft</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes patients with creatinine clearance between 5 and 300 mL/min.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population avec une clairance de la créatinine comprise entre 5 et 300 mL/min.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>clcr</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>clcr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((clcr >= 5) && (clcr <= 300));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>65</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids du patient doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>67</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>sex</covariateId>
+                <covariateName>
+                    <name lang='en'>sex</name>
+                    <name lang='fr'>sexe</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is a female (=0), a male (=1), or unknown (=0.5). The default value is 0.5. Used in the Cockcroft-Gault formula for creatinine clearance computation.</desc>
+                    <desc lang='fr'>Cela indique si le patient est une femme (=0), un homme (=1), ou inconnu (=0.5). La valeur par défaut est 0.5. Utilisé dans la formule de Cockcroft-Gault pour le calcul de la clairance de la créatinine.</desc>
+                </description>
+                <unit>
+                </unit>
+                <covariateType>sex</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Sex must be 0, 0.5, or 1.</text>
+                        <text lang='fr'>Le sexe doit être 0, 0.5 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>sex</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((sex == 0) || (sex == 0.5) || (sex == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>creatinine</covariateId>
+                <covariateName>
+                    <name lang='en'>serum creatinine concentration</name>
+                    <name lang='fr'>concentration sérique de créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s serum creatinine concentration in umol/L. Used to derive creatinine clearance via the Cockcroft-Gault formula.</desc>
+                    <desc lang='fr'>Concentration sérique de créatinine du patient en µmol/L. Utilisée pour calculer la clairance de la créatinine via la formule de Cockcroft-Gault.</desc>
+                </description>
+                <unit>umol/l</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>87.35</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Serum creatinine must be positive.</text>
+                        <text lang='fr'>La créatinine sérique doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>creatinine</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (creatinine > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>Median value in the study population (Table 1: SCR 87.35 µmol/L).</comment>
+                </comments>
+            </covariate>
+            <covariate>
+                <covariateId>clcr</covariateId>
+                <covariateName>
+                    <name lang='en'>creatinine clearance</name>
+                    <name lang='fr'>clairance de la créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s creatinine clearance in mL/min, calculated by the Cockcroft-Gault formula. Median value in the study: 59.1 mL/min. This is the reference value used in the CL covariate formula.</desc>
+                    <desc lang='fr'>Clairance de la créatinine du patient en mL/min, calculée par la formule de Cockcroft-Gault. Valeur médiane dans l&apos;étude : 59,1 mL/min. C&apos;est la valeur de référence utilisée dans la formule de covariable de CL.</desc>
+                </description>
+                <unit>ml/min</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>59.1</standardValue>
+                    <aprioriComputation>
+                        <hardFormula>eGFR_CockcroftGaultGeneral</hardFormula>
+                        <comments/>
+                    </aprioriComputation>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Creatinine clearance must be positive.</text>
+                        <text lang='fr'>La clairance de la créatinine doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>clcr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (clcr >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>ecmo</covariateId>
+                <covariateName>
+                    <name lang='en'>ECMO status</name>
+                    <name lang='fr'>statut ECMO</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates whether the patient is receiving extracorporeal membrane oxygenation (ECMO=1) or not (ECMO=0). Default value is 0. ECMO significantly increases imipenem clearance (estimated CL approximately 3.2× higher in ECMO patients). Proposed mechanism: augmented renal clearance and higher rate of CRRT co-administration in ECMO patients.</desc>
+                    <desc lang='fr'>Indique si le patient est sous oxygénation par membrane extracorporelle (ECMO=1) ou non (ECMO=0). Valeur par défaut : 0. L&apos;ECMO augmente significativement la clairance de l&apos;imipénème (CL estimée environ 3,2 fois plus élevée chez les patients sous ECMO). Mécanisme proposé : clairance rénale augmentée et taux plus élevé de CRRT concomitante chez les patients sous ECMO.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>ECMO status must be 0 or 1.</text>
+                        <text lang='fr'>Le statut ECMO doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>ecmo</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((ecmo == 0) || (ecmo == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>48 of 247 patients (19.4%) were on ECMO. The ECMO covariate was modelled as an exponential effect on CL: CL_ECMO = CL_typical * exp(1.16). This gives an approximately 3.19-fold increase in CL for ECMO patients relative to non-ECMO patients with the same CLcr and weight.</comment>
+                </comments>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>imipenem</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Imipenem</name>
+                    <name lang='fr'>Imipénème</name>
+                </activeMoietyName>
+                <unit>mg/l</unit>
+                <analyteIdList>
+                    <analyteId>imipenem</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>mg/l</unit>
+                            <min>
+                                <standardValue>2</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>8</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>4</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>32</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>1</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments>
+                            <comment lang='en'>Residual concentration target used as a surrogate for the %fT&gt;MIC PK/PD index. Targets are based on EUCAST MIC breakpoints: susceptible Enterobacteriaceae S&lt;=2 mg/L, Pseudomonas aeruginosa S&lt;=2 mg/L. Minimum target: Cmin &gt;= 1x MIC = 2 mg/L. Best target: Cmin &gt;= 2x MIC = 4 mg/L. Upper target: 16 mg/L (8x MIC). Toxicity alarm at 32 mg/L (imipenem CNS toxicity risk, mainly relevant in patients with renal impairment and CNS disease). Free fraction f=0.8 should be accounted for in clinical interpretation.</comment>
+                        </comments>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>imipenem</groupId>
+                <pkModelId>linear.2comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>imipenem</analyteId>
+                        <unit>mg/l</unit>
+                        <molarMass>
+                            <value>299.35</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>Imipenem is the active beta-lactam component of imipenem-cilastatin. Measured as total imipenem plasma concentration by UPLC-MS/MS in this study.</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>mixed</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.003</standardValue>
+                                </sigma>
+                                <sigma>
+                                    <standardValue>0.062</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>8.88</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>clcr</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>ecmo</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            theta_cl       = 8.88;
+                                            theta_clcr_cl  = 0.295;
+                                            theta_wt_cl    = 0.306;
+                                            theta_ecmo_cl  = 1.16;
+                                            
+                                            TVCL = theta_cl
+                                                   * Math.pow(clcr / 59.1, theta_clcr_cl)
+                                                   * Math.pow(bodyweight / 65.0, theta_wt_cl)
+                                                   * Math.exp(theta_ecmo_cl * ecmo);
+                                            
+                                            return TVCL;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments>
+                                        <comment lang='en'>From Table 2: CLTV=8.88 L/h, theta_CLCR=0.295 (bootstrap 0.243-0.358), theta_WT=0.306 (bootstrap 0.137-0.519), theta_ECMO=1.16 (bootstrap 1.04-1.31). Reference CLcr=59.1 mL/min (population median), reference WT=65.0 kg (population median). For ECMO patients (ecmo=1), CL is multiplied by exp(1.16)=3.19. For non-ECMO patients (ecmo=0), exp(1.16*0)=1 (no effect). Example: non-ECMO patient, median covariates: CL=8.88 L/h. ECMO patient, median covariates: CL=28.3 L/h.</comment>
+                                    </comments>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.177</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Calculated CL must be positive.</text>
+                                    <text lang='fr'>La CL calculée doit être positive.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return (CL > 0);
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments>
+                                <comment lang='en'>BSV: 17.7% CV (Table 2), omega=0.177 for exponential IIV model. Bootstrap 95% CI: 12.6-25.8% CV.</comment>
+                            </comments>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V1</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>20.5</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.148</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Calculated V1 must be positive.</text>
+                                    <text lang='fr'>Le V1 calculé doit être positif.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V1</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return (V1 > 0);
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments>
+                                <comment lang='en'>Central volume of distribution Vc=20.5 L (Table 2). BSV: 14.8% CV, omega=0.148. No covariate on V1 in the final model. Bootstrap 95% CI: 16.4-23.9 L. Note: Correlation between IIV on CL and V1 estimated at 0.102 (bootstrap 0.036-0.225) — not encoded in the current implementation.</comment>
+                            </comments>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V2</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>8.86</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Calculated V2 must be positive.</text>
+                                    <text lang='fr'>Le V2 calculé doit être positif.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V2</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return (V2 > 0);
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments>
+                                <comment lang='en'>Peripheral volume of distribution Vp=8.86 L (Table 2). IIV fixed to 0 due to poor precision in omega estimates. Bootstrap 95% CI: 5.60-22.91 L (wide, reflecting fixed IIV).</comment>
+                            </comments>
+                        </parameter>
+                        <parameter>
+                            <parameterId>Q</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>1.74</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Calculated Q must be positive.</text>
+                                    <text lang='fr'>Le Q calculé doit être positif.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>Q</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return (Q > 0);
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments>
+                                <comment lang='en'>Intercompartmental clearance Q=1.74 L/h (Table 2). IIV fixed to 0 due to poor precision in omega estimates. Bootstrap 95% CI: 1.20-5.07 L/h (wide, reflecting fixed IIV).</comment>
+                            </comments>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>parenteralSolution</formulation>
+                <administrationName>intravenous infusion</administrationName>
+                <administrationRoute>intravenousDrip</administrationRoute>
+                <absorptionModel>infusion</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>imipenem</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>500</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>250</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>1000</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>250</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>8</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>4</value>
+                            <value>6</value>
+                            <value>8</value>
+                            <value>12</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <availableInfusions>
+                        <unit>min</unit>
+                        <default>
+                            <standardValue>60</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>30</value>
+                            <value>60</value>
+                            <value>120</value>
+                            <value>180</value>
+                            <value>240</value>
+                        </fixedValues>
+                    </availableInfusions>
+                    <comments>
+                        <comment lang='en'>Study used 1-hour infusions (infusionTimeInMinutes=60 for TDM data; 0.5-hour infusion for dedicated PK data). Doses ranged from 250 mg to 1000 mg with intervals q6h to q12h. Most common regimen: 500 mg q8h (49.8% of patients). Imipenem-cilastatin (Zienam, MSD) was used throughout.</comment>
+                    </comments>
+                </dosages>
+                <absorptionParameters>
+                </absorptionParameters>
+            </formulationAndRoute>
+        </formulationAndRoutes>
+        <timeConsiderations>
+            <halfLife>
+                <unit>h</unit>
+                <duration>
+                    <standardValue>1.5</standardValue>
+                </duration>
+                <multiplier>30</multiplier>
+                <comments>
+                    <comment lang='en'>Terminal half-life approximately 1 h in healthy subjects; potentially prolonged in ICU patients with renal dysfunction. A value of 1.5 h is used here as a representative estimate for critically ill patients. Steady state is considered reached after approximately 45 h (30 x 1.5 h), which corresponds to 7-8 doses at q6h or 5-6 doses at q8h.</comment>
+                </comments>
+            </halfLife>
+            <outdatedMeasure>
+                <unit>d</unit>
+                <duration>
+                    <standardValue>2</standardValue>
+                </duration>
+                <comments>
+                    <comment lang='en'>Given the short half-life and the rapidly changing physiology of ICU patients, TDM samples older than 2 days are considered not informative for the current PK state.</comment>
+                </comments>
+            </outdatedMeasure>
+        </timeConsiderations>
+        <comments>
+            <comment lang='en'>The IIV correlation between CL and V1 (eta_CL, eta_V1 = 0.102, bootstrap 0.036-0.225) is not currently encoded in this implementation. Including this correlation would slightly improve individual parameter predictions. CRRT effect: included in the original forward selection (OFV decrease 5.81) but removed in backward elimination (threshold p &lt; 0.005). The authors note that CLcr (derived from serum creatinine via Cockcroft-Gault) already captures part of the CRRT effect indirectly. Therefore, this model can be applied to CRRT patients, with the caveat that CLcr should reflect the combined residual renal + CRRT clearance as best as possible.</comment>
+        </comments>
+    </drugModel>
+</model>
