@@ -1,0 +1,737 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2019-06-11</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2021-01-04</date>
+                <comments>
+                    <comment lang='en'>Modified the half life multiplier</comment>
+                </comments>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2023-06-30</date>
+                <comments>
+                    <comment lang='en'>Added the bibtex reference</comment>
+                </comments>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-22</date>
+                <comments>
+                    <comment lang='en'>Added DOI reference. Completed Head and Domain. Harmonized covariate settings.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J05AE10</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>darunavir</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Darunavir</name>
+                <name lang='fr'>Darunavir</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Darunavir is a new HIV PI that retains virological activity in the presence of multiple protease mutations. As such, darunavir appears to be a useful component of optimized combination antiretroviral therapy for HIV-infected patients previously treated with antiretrovirals.</desc>
+                <desc lang='en'>Le darunavir est un nouvel inhibiteur de la protéase (IP) du VIH qui conserve son activité virologique en présence de multiples mutations de la protéase. À ce titre, le darunavir semble constituer un composant utile d’une thérapie antirétrovirale combinée optimisée chez les patients infectés par le VIH ayant déjà été traités par des antirétroviraux</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>Adverse events reported from preliminary safety data indicate that darunavir has a similar safety profile to other currently available PIs. The recommended adult dosage of darunavir is 600 mg (two tablets) combined with ritonavir 100 mg every 12 hours with food. Darunavir should be used with caution in patients with hepatic dysfunction. No dosage adjustment is necessary for patients with mild or moderate renal dysfunction.</text>
+                <text lang='en'>Les événements indésirables rapportés à partir des données préliminaires de sécurité indiquent que le darunavir présente un profil de sécurité similaire à celui des autres inhibiteurs de la protéase actuellement disponibles. La posologie recommandée chez l’adulte est de 600 mg de darunavir (deux comprimés) en association avec 100 mg de ritonavir toutes les 12 heures, à prendre avec de la nourriture. Le darunavir doit être utilisé avec prudence chez les patients présentant une insuffisance hépatique. Aucun ajustement de la dose n’est nécessaire chez les patients présentant une insuffisance rénale légère à modérée.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Darunavir Population Pharmacokinetic Model Based on HIV Outpatient Data</name>
+            </studyName>
+            <studyAuthors>Daskapan, Alper and Tran, Quynh T. D. and Cattaneo, Dario and Gervasoni, Cristina and Resnati, Chiara and Stienstra, Ymkje and Bierman, Wouter F. W. and Kosterink, Jos G. W. and van der Werf, Tjip S. and Proost, Johannes H. and Alffenaar, Jan-Willem C. and Touw, Daniel J.</studyAuthors>
+            <description>
+                <desc lang='en'>Darunavir is a second-generation protease inhibitor and is registered for the treatment of HIV-1 infection. The aim of this study was to develop and validate a darunavir population pharmacokinetic model based on data from daily practice.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@Article{Daskapan2019,
+                                                                              author        = {Daskapan, Alper and Tran, Quynh T. D. and Cattaneo, Dario and Gervasoni, Cristina and Resnati, Chiara and Stienstra, Ymkje and Bierman, Wouter F. W. and Kosterink, Jos G. W. and van der Werf, Tjip S. and Proost, Johannes H. and Alffenaar, Jan-Willem C. and Touw, Daniel J.},
+                                                                              title         = {Darunavir Population Pharmacokinetic Model Based on HIV Outpatient Data},
+                                                                              journal       = {Therapeutic Drug Monitoring},
+                                                                              year          = {2019},
+                                                                              volume        = {41},
+                                                                              number        = {1},
+                                                                              issn          = {0163-4356},
+                                                                              abstract      = {Background:},
+                                                                              keywords      = {pharmacokinetics, protease inhibitor, HIV-1 infection, therapeutic drug monitoring},
+                                                                              refid         = {00007691-201902000-00008},
+                                                                              url           = {https://journals.lww.com/drug-monitoring/Fulltext/2019/02000/Darunavir_Population_Pharmacokinetic_Model_Based.8.aspx},
+                                                                            }
+                                                                            ]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1097/FTD.0000000000000576]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>darunavir</drugId>
+        <drugModelId>ch.tucuxi.darunavir.daskapan2019</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adult patients treated with darunavir for HIV-1 infection, aged 24-74 years, weight 40-123 kg, creatinine clearance 9-227 mL/min.</desc>
+                <desc lang='fr'>Patients adultes traités par darunavir pour une infection par le VIH-1, âgés de 24 à 74 ans, pesant de 40 à 123 kg, avec une clairance de la créatinine de 9 à 227 mL/min.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 24 to 74 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 24 à 74 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 24) && (age <= 74));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 40 and 123 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 40 et 123 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight < 124) && (bodyweight > 39));
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </checkOperation>
+                        <comments/>
+                    </constraint>
+                    <constraint>
+                        <constraintType>hard</constraintType>
+                        <errorMessage>
+                            <text lang='en'>The study includes a population with creatinine clearance between 9 and 227 mL/min.</text>
+                            <text lang='fr'>L&apos;étude est basée sur une population ayant une clairance de la créatinine comprise entre 9 et 227 mL/min.</text>
+                        </errorMessage>
+                        <requiredCovariates>
+                            <covariateId>clcr</covariateId>
+                        </requiredCovariates>
+                        <checkOperation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>clcr</id>
+                                        <type>double</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return ((clcr >= 9) && (clcr <= 227));
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </checkOperation>
+                        <comments/>
+                    </constraint>
+                </constraints>
+            </domain>
+            <covariates>
+                <covariate>
+                    <covariateId>bodyweight</covariateId>
+                    <covariateName>
+                        <name lang='en'>body weight</name>
+                        <name lang='fr'>poids</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                        <desc lang='fr'>Poids du patient en kg.</desc>
+                    </description>
+                    <unit>kg</unit>
+                    <covariateType>standard</covariateType>
+                    <dataType>double</dataType>
+                    <interpolationType>linear</interpolationType>
+                    <refreshPeriod>
+                        <unit>d</unit>
+                        <value>1</value>
+                    </refreshPeriod>
+                    <covariateValue>
+                        <standardValue>70</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Body weight must be positive.</text>
+                            <text lang='fr'>Le poids doit être positif.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>bodyweight</id>
+                                        <type>double</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return (bodyweight >= 0);
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+                <covariate>
+                    <covariateId>sex</covariateId>
+                    <covariateName>
+                        <name lang='en'>sex</name>
+                        <name lang='fr'>sexe</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>It indicates if the patient is a male (=0), a female (=1), or unknown (=0.5). The default value is 0.5.</desc>
+                        <desc lang='fr'>Cela indique si le patien est un homme (=0), une femme (=1), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
+                    </description>
+                    <unit>
+                    </unit>
+                    <covariateType>sex</covariateType>
+                    <dataType>double</dataType>
+                    <interpolationType>direct</interpolationType>
+                    <covariateValue>
+                        <standardValue>0.5</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Sex must be 0, 0.5, or 1.</text>
+                            <text lang='fr'>Le sexe doit être 0, 0.5 ou 1.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>sex</id>
+                                        <type>double</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return ((sex == 0) || (sex == 0.5) || (sex == 1));
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+                <covariate>
+                    <covariateId>height</covariateId>
+                    <covariateName>
+                        <name lang='en'>height</name>
+                        <name lang='fr'>taille</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>Patient&apos;s height in cm.</desc>
+                        <desc lang='fr'>Taille du patient en cm.</desc>
+                    </description>
+                    <unit>cm</unit>
+                    <covariateType>standard</covariateType>
+                    <dataType>double</dataType>
+                    <interpolationType>linear</interpolationType>
+                    <refreshPeriod>
+                        <unit>y</unit>
+                        <value>1</value>
+                    </refreshPeriod>
+                    <covariateValue>
+                        <standardValue>152</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Height must be positive.</text>
+                            <text lang='fr'>La taille du patient doit être positive.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>height</id>
+                                        <type>double</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return (height >= 0);
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+                <covariate>
+                    <covariateId>age</covariateId>
+                    <covariateName>
+                        <name lang='en'>age</name>
+                        <name lang='fr'>âge</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>Patient&apos;s age in years.</desc>
+                        <desc lang='fr'>Âge du patient en années.</desc>
+                    </description>
+                    <unit>y</unit>
+                    <covariateType>ageInYears</covariateType>
+                    <dataType>double</dataType>
+                    <interpolationType>linear</interpolationType>
+                    <refreshPeriod>
+                        <unit>y</unit>
+                        <value>1</value>
+                    </refreshPeriod>
+                    <covariateValue>
+                        <standardValue>54</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Age must be positive.</text>
+                            <text lang='fr'>L&apos;âge doit être positif.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>age</id>
+                                        <type>double</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return (age >= 0);
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+                <covariate>
+                    <covariateId>clcr</covariateId>
+                    <covariateName>
+                        <name lang='en'>creatinine clearance</name>
+                        <name lang='fr'>clairance de la créatinine</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>Patient&apos;s creatinine clearance in mL/min.</desc>
+                        <desc lang='fr'>Clairance de la créatinine du patient en mL/min.</desc>
+                    </description>
+                    <unit>ml/min</unit>
+                    <covariateType>standard</covariateType>
+                    <dataType>double</dataType>
+                    <interpolationType>linear</interpolationType>
+                    <refreshPeriod>
+                        <unit>d</unit>
+                        <value>1</value>
+                    </refreshPeriod>
+                    <covariateValue>
+                        <standardValue>115</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Creatinine clearance must be positive.</text>
+                            <text lang='fr'>La clairance de la créatinine doit être positive.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>clcr</id>
+                                        <type>double</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return (clcr > 0);
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+            </covariates>
+            <activeMoieties>
+                <activeMoiety>
+                    <activeMoietyId>darunavir</activeMoietyId>
+                    <activeMoietyName>
+                        <name lang='en'>Darunavir</name>
+                    </activeMoietyName>
+                    <unit>ug/l</unit>
+                    <analyteIdList>
+                        <analyteId>darunavir</analyteId>
+                    </analyteIdList>
+                    <analytesToMoietyFormula>
+                        <hardFormula>direct</hardFormula>
+                        <comments/>
+                    </analytesToMoietyFormula>
+                    <targets>
+                    </targets>
+                </activeMoiety>
+            </activeMoieties>
+            <analyteGroups>
+                <analyteGroup>
+                    <groupId>darunavir</groupId>
+                    <pkModelId>linear.1comp.macro</pkModelId>
+                    <analytes>
+                        <analyte>
+                            <analyteId>darunavir</analyteId>
+                            <unit>ug/l</unit>
+                            <molarMass>
+                                <value>547.665</value>
+                                <unit>g/mol</unit>
+                            </molarMass>
+                            <description>
+                                <desc lang='en'>To be written</desc>
+                            </description>
+                            <errorModel>
+                                <errorModelType>additive</errorModelType>
+                                <sigmas>
+                                    <sigma>
+                                        <standardValue>2</standardValue>
+                                    </sigma>
+                                </sigmas>
+                                <comments/>
+                            </errorModel>
+                            <comments/>
+                        </analyte>
+                    </analytes>
+                    <dispositionParameters>
+                        <parameters>
+                            <parameter>
+                                <parameterId>CL</parameterId>
+                                <unit>l/h</unit>
+                                <parameterValue>
+                                    <standardValue>9.47</standardValue>
+                                    <aprioriComputation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>bodyweight</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                return 9.47 * bodyweight / 70.0;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </aprioriComputation>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>lognormal</bsvType>
+                                    <stdDevs>
+                                        <stdDev>0.0619</stdDev>
+                                    </stdDevs>
+                                </bsv>
+                                <validation>
+                                    <errorMessage>
+                                        <text lang='en'>Error in PK parameter (CL).</text>
+                                    </errorMessage>
+                                    <operation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>CL</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                return CL > 0.0;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </operation>
+                                    <comments/>
+                                </validation>
+                                <comments/>
+                            </parameter>
+                            <parameter>
+                                <parameterId>V</parameterId>
+                                <unit>l</unit>
+                                <parameterValue>
+                                    <standardValue>2.13</standardValue>
+                                    <aprioriComputation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>bodyweight</id>
+                                                    <type>double</type>
+                                                </input>
+                                                <input>
+                                                    <id>height</id>
+                                                    <type>double</type>
+                                                </input>
+                                                <input>
+                                                    <id>sex</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                lbm = 45.5 + 4.5 * sex + 0.9 * (height - 152);
+                                                fd = 5;
+                                                lbmc = lbm + (bodyweight - lbm ) * fd;
+                                                return 2.13 * lbmc;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </aprioriComputation>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>lognormal</bsvType>
+                                    <stdDevs>
+                                        <stdDev>0.026</stdDev>
+                                    </stdDevs>
+                                </bsv>
+                                <validation>
+                                    <errorMessage>
+                                        <text lang='en'>Error in PK parameter (V).</text>
+                                    </errorMessage>
+                                    <operation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>V</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                return V > 0.0;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </operation>
+                                    <comments/>
+                                </validation>
+                                <comments/>
+                            </parameter>
+                        </parameters>
+                        <correlations />
+                    </dispositionParameters>
+                </analyteGroup>
+            </analyteGroups>
+            <formulationAndRoutes>
+                <formulationAndRoute>
+                    <formulationAndRouteId>id0</formulationAndRouteId>
+                    <formulation>parenteralSolution</formulation>
+                    <administrationName>free text</administrationName>
+                    <administrationRoute>oral</administrationRoute>
+                    <absorptionModel>extra</absorptionModel>
+                    <dosages>
+                        <analyteConversions>
+                            <analyteConversion>
+                                <analyteId>darunavir</analyteId>
+                                <factor>1</factor>
+                            </analyteConversion>
+                        </analyteConversions>
+                        <availableDoses>
+                            <unit>mg</unit>
+                            <default>
+                                <standardValue>400</standardValue>
+                            </default>
+                            <rangeValues>
+                                <from>
+                                    <standardValue>100</standardValue>
+                                </from>
+                                <to>
+                                    <standardValue>400</standardValue>
+                                </to>
+                                <step>
+                                    <standardValue>100</standardValue>
+                                </step>
+                            </rangeValues>
+                            <fixedValues>
+                                <value>600</value>
+                                <value>800</value>
+                            </fixedValues>
+                        </availableDoses>
+                        <availableIntervals>
+                            <unit>h</unit>
+                            <default>
+                                <standardValue>24</standardValue>
+                            </default>
+                            <fixedValues>
+                                <value>12</value>
+                                <value>24</value>
+                            </fixedValues>
+                        </availableIntervals>
+                        <comments/>
+                    </dosages>
+                    <absorptionParameters>
+                        <parameterSetAnalyteGroup>
+                            <analyteGroupId>darunavir</analyteGroupId>
+                            <absorptionModel>extra</absorptionModel>
+                            <parameterSet>
+                                <parameters>
+                                    <parameter>
+                                        <parameterId>F</parameterId>
+                                        <unit>-</unit>
+                                        <parameterValue>
+                                            <standardValue>0.82</standardValue>
+                                        </parameterValue>
+                                        <bsv>
+                                            <bsvType>none</bsvType>
+                                            <stdDevs />
+                                        </bsv>
+                                        <validation>
+                                            <errorMessage>
+                                                <text lang='fr'>No message yet</text>
+                                            </errorMessage>
+                                            <operation>
+                                                <softFormula>
+                                                    <inputs>
+                                                        <input>
+                                                            <id>F</id>
+                                                            <type>double</type>
+                                                        </input>
+                                                    </inputs>
+                                                    <code>
+                                                        <![CDATA[
+                                                        return F <= 1.0 and F > 0.0;
+                                                            ]]>
+                                                        </code>
+                                                    </softFormula>
+                                                    <comments/>
+                                                </operation>
+                                                <comments/>
+                                            </validation>
+                                            <comments/>
+                                        </parameter>
+                                        <parameter>
+                                            <parameterId>Ka</parameterId>
+                                            <unit>h-1</unit>
+                                            <parameterValue>
+                                                <standardValue>1.04</standardValue>
+                                            </parameterValue>
+                                            <bsv>
+                                                <bsvType>none</bsvType>
+                                                <stdDevs />
+                                            </bsv>
+                                            <validation>
+                                                <errorMessage>
+                                                    <text lang='fr'>No message yet</text>
+                                                </errorMessage>
+                                                <operation>
+                                                    <softFormula>
+                                                        <inputs>
+                                                            <input>
+                                                                <id>Ka</id>
+                                                                <type>double</type>
+                                                            </input>
+                                                        </inputs>
+                                                        <code>
+                                                            <![CDATA[
+                                                            return Ka > 0.0;
+                                                            ]]>
+                                                        </code>
+                                                    </softFormula>
+                                                    <comments/>
+                                                </operation>
+                                                <comments/>
+                                            </validation>
+                                            <comments/>
+                                        </parameter>
+                                    </parameters>
+                                    <correlations />
+                                </parameterSet>
+                            </parameterSetAnalyteGroup>
+                        </absorptionParameters>
+                    </formulationAndRoute>
+                </formulationAndRoutes>
+                <timeConsiderations>
+                    <halfLife>
+                        <unit>h</unit>
+                        <duration>
+                            <standardValue>10</standardValue>
+                        </duration>
+                        <multiplier>20</multiplier>
+                        <comments>
+                            <comment lang='en'>To be defined</comment>
+                        </comments>
+                    </halfLife>
+                    <outdatedMeasure>
+                        <unit>d</unit>
+                        <duration>
+                            <standardValue>100</standardValue>
+                        </duration>
+                        <comments>
+                            <comment lang='en'>To be defined</comment>
+                        </comments>
+                    </outdatedMeasure>
+                </timeConsiderations>
+                <comments/>
+            </drugModel>
+        </model>
