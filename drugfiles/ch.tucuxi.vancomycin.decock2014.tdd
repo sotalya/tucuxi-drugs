@@ -1,0 +1,636 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Dua&apos;a Alrahahleh</revisionAuthorName>
+                <institution>The University of Sydney</institution>
+                <email>dalr7619@uni.sydney.edu.au</email>
+                <date>2022-07-05</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-21</date>
+                <comments>
+                    <comment lang='en'>Added DOI reference. Harmonized covariate settings.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J01XA01</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>vancomycin</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Vancomycin</name>
+                <name lang='fr'>Vancomycine</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Vancomycin is a glycopeptide antibiotic medication used to treat certain bacterial infections. It is administered intravenously (injection into a vein) to treat complicated skin infections, bloodstream infections, endocarditis, bone and joint infections, and meningitis caused by methicillin-resistant Staphylococcus aureus.</desc>
+                <desc lang='fr'>La vancomycine est un antibiotique glycopeptidique utilisé pour traiter certaines infections bactériennes. Elle est administrée par voie intraveineuse (injection dans une veine) pour traiter les infections cutanées compliquées, les infections sanguines, l’endocardite, les infections osseuses et articulaires, ainsi que la méningite causées par Staphylococcus aureus résistant à la méthicilline.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>The efficacy of vancomycin is best predicted by the AUC of circulating concentrations over MIC of the target bacteria. The MIC of most sensitive bacterias is below 1 mg/L, a value usually considered when the actual MIC of the bacterial strain infecting the patient has not been determined. The most usual recommendation regarding AUC/MIC value in the literature is to keep it above 400 h over a one-day interval. This can equivalently be expressed in terms of average concentration with a corresponding minimum target of 17 times the MIC, or 17 mg/L assuming a MIC of 1 mg/L. We use practically a target of 500 h, with an acceptance interval of 400 to 700 h. Accordingly, the concentration target that we recommend for a continuous infusion is 15-25 mg/L.
+                                                                                                                                                                                                                                Another traditional method of dosage optimization often proposed for vancomycin given as intermittent infusion is to target a trough concentration of 10-15 mg/L. Yet a higher target of 15-20 mg/L is recommended for MRSA and other severe infections with Enterococcus of high resistance potential.</text>
+                <text lang='fr'>L’efficacité de la vancomycine est mieux prédite par le rapport AUC des concentrations circulantes sur la CMI de la bactérie cible. La CMI de la plupart des bactéries sensibles est inférieure à 1 mg/L, une valeur généralement retenue lorsque la CMI réelle de la souche bactérienne infectant le patient n’a pas été déterminée. La recommandation la plus courante concernant le rapport AUC/CMI dans la littérature est de le maintenir au-dessus de 400 h sur un intervalle d’un jour. Cela peut être exprimé de manière équivalente en termes de concentration moyenne avec un objectif minimum correspondant de 17 fois la CMI, soit 17 mg/L en supposant une CMI de 1 mg/L. Nous utilisons pratiquement un objectif de 500 h, avec un intervalle d’acceptation de 400 à 700 h. En conséquence, la concentration cible que nous recommandons pour une perfusion continue est de 15 à 25 mg/L.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>A Neonatal Amikacin Covariate Model Can Be Used to Predict Ontogeny of Other Drugs Eliminated Through Glomerular Filtration in Neonates</name>
+            </studyName>
+            <studyAuthors>Roosmarijn F. W. De Cock &amp; Karel Allegaert &amp; Catherine M. T. Sherwin &amp; Elisabet I. Nielsen &amp; Matthijs de Hoog &amp;
+                                                                                                            Johannes N. van den Anker &amp; Meindert Danhof &amp; Catherijne A. J. Knibbe</studyAuthors>
+            <description>
+                <desc lang='en'>Five different neonatal datasets were available on netilmicin, vancomycin, tobramycin and gentamicin. The extensively validated covariate model for amikacin clearance was used to predict clearance of these drugs. In addition, independent reference models were developed based on a systematic covariate analysis. This dataset contained 689 vancomycin concentrations collected in 273 preterm neonates (bBW 385–2,550 g, PNA 1–28 days). Concentrations were taken around the second or
+                                                 third dose infusion of vancomycin.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{de2014neonatal,
+                                                                                  title={A neonatal amikacin covariate model can be used to predict ontogeny of other drugs eliminated through glomerular filtration in neonates},
+                                                                                  author={De Cock, Roosmarijn FW and Allegaert, Karel and Sherwin, Catherine MT and Nielsen, Elisabet I and de Hoog, Matthijs and van den Anker, Johannes N and Danhof, Meindert and Knibbe, Catherijne AJ},
+                                                                                  journal={Pharmaceutical research},
+                                                                                  volume={31},
+                                                                                  number={3},
+                                                                                  pages={754--767},
+                                                                                  year={2014},
+                                                                                  publisher={Springer}
+                                                                                }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1007/s11095-013-1197-y]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>vancomycin</drugId>
+        <drugModelId>ch.tucuxi.vancomycin.decock2014</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Neonate patients treated with intermittent IV vancomycin for bacterial infections, weight 0-4 kg.</desc>
+                <desc lang='fr'>Nourrissons traités par vancomycine IV intermittente pour des infections bactériennes, pesant de 0 à 4 kg.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 0 and 4 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 0 et 4 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight < 4) && (bodyweight >= 0));
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </checkOperation>
+                        <comments/>
+                    </constraint>
+                </constraints>
+            </domain>
+            <covariates>
+                <covariate>
+                    <covariateId>bodyweight</covariateId>
+                    <covariateName>
+                        <name lang='en'>body weight</name>
+                        <name lang='fr'>poids</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                        <desc lang='fr'>Poids du patient en kg.</desc>
+                    </description>
+                    <unit>kg</unit>
+                    <covariateType>standard</covariateType>
+                    <dataType>double</dataType>
+                    <interpolationType>linear</interpolationType>
+                    <refreshPeriod>
+                        <unit>d</unit>
+                        <value>1</value>
+                    </refreshPeriod>
+                    <covariateValue>
+                        <standardValue>1.177</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Body weight must be positive.</text>
+                            <text lang='fr'>Le poids doit être positif.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>bodyweight</id>
+                                        <type>double</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return (bodyweight >= 0);
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+                <covariate>
+                    <covariateId>postnatalage</covariateId>
+                    <covariateName>
+                        <name lang='en'>postnatal age</name>
+                        <name lang='fr'>âge post-natal</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>Patient&apos;s postnatal age in weeks.</desc>
+                        <desc lang='fr'>Âge post-natal du patient en semaines.</desc>
+                    </description>
+                    <unit>w</unit>
+                    <covariateType>ageInWeeks</covariateType>
+                    <dataType>double</dataType>
+                    <interpolationType>linear</interpolationType>
+                    <refreshPeriod>
+                        <unit>w</unit>
+                        <value>1</value>
+                    </refreshPeriod>
+                    <covariateValue>
+                        <standardValue>1</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Postnatal age must be smaller than 45 weeks.</text>
+                            <text lang='fr'>L&apos;âge post-natal doit être inférieur à 45 semaines.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>postnatalage</id>
+                                        <type>double</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return (postnatalage < 45);
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+                <covariate>
+                    <covariateId>bodyweight_birth</covariateId>
+                    <covariateName>
+                        <name lang='en'>body weight at birth</name>
+                        <name lang='fr'>poids à la naissance</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>Patient&apos;s body weight at birth in kg.</desc>
+                        <desc lang='fr'>Poids du patient à la naissance en kg.</desc>
+                    </description>
+                    <unit>kg</unit>
+                    <covariateType>standard</covariateType>
+                    <dataType>double</dataType>
+                    <interpolationType>direct</interpolationType>
+                    <covariateValue>
+                        <standardValue>0.975</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Body weight at birth must be between 0.4 and 3 kg.</text>
+                            <text lang='fr'>Le poids à la naissance doit être compris entre 0.4 et 3 kg.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>bodyweight_birth</id>
+                                        <type>double</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return ((bodyweight_birth >= 0.4) && (bodyweight_birth <= 3));
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+            </covariates>
+            <activeMoieties>
+                <activeMoiety>
+                    <activeMoietyId>vancomycin</activeMoietyId>
+                    <activeMoietyName>
+                        <name lang='en'>vancomycin</name>
+                    </activeMoietyName>
+                    <unit>mg/l</unit>
+                    <analyteIdList>
+                        <analyteId>vancomycin</analyteId>
+                    </analyteIdList>
+                    <analytesToMoietyFormula>
+                        <hardFormula>direct</hardFormula>
+                        <comments/>
+                    </analytesToMoietyFormula>
+                    <targets>
+                        <target>
+                            <targetType>auc24DividedByMic</targetType>
+                            <targetValues>
+                                <unit>h</unit>
+                                <min>
+                                    <standardValue>400</standardValue>
+                                </min>
+                                <max>
+                                    <standardValue>700</standardValue>
+                                </max>
+                                <best>
+                                    <standardValue>540</standardValue>
+                                </best>
+                                <toxicityAlarm>
+                                    <standardValue>1000</standardValue>
+                                </toxicityAlarm>
+                                <inefficacyAlarm>
+                                    <standardValue>100</standardValue>
+                                </inefficacyAlarm>
+                                <mic>
+                                    <unit>mg/l</unit>
+                                    <micValue>
+                                        <standardValue>1</standardValue>
+                                    </micValue>
+                                </mic>
+                            </targetValues>
+                            <comments/>
+                        </target>
+                    </targets>
+                </activeMoiety>
+            </activeMoieties>
+            <analyteGroups>
+                <analyteGroup>
+                    <groupId>vancomycin</groupId>
+                    <pkModelId>linear.2comp.macroRatios</pkModelId>
+                    <analytes>
+                        <analyte>
+                            <analyteId>vancomycin</analyteId>
+                            <unit>mg/l</unit>
+                            <molarMass>
+                                <value>1449.3</value>
+                                <unit>g/mol</unit>
+                            </molarMass>
+                            <description>
+                                <desc lang='en'>vancomycin</desc>
+                            </description>
+                            <errorModel>
+                                <errorModelType>proportional</errorModelType>
+                                <sigmas>
+                                    <sigma>
+                                        <standardValue>0.306</standardValue>
+                                    </sigma>
+                                </sigmas>
+                                <comments/>
+                            </errorModel>
+                            <comments/>
+                        </analyte>
+                    </analytes>
+                    <dispositionParameters>
+                        <parameters>
+                            <parameter>
+                                <parameterId>CL</parameterId>
+                                <unit>l/h</unit>
+                                <parameterValue>
+                                    <standardValue>0.038</standardValue>
+                                    <aprioriComputation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>postnatalage</id>
+                                                    <type>double</type>
+                                                </input>
+                                                <input>
+                                                    <id>bodyweight_birth</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                median1 = 1170;
+                                                median2 = 2;
+                                                m = 1.1;
+                                                n = 0.955;
+                                                clp = 0.038;
+                                                
+                                                cl = clp * Math.pow((bodyweight_birth/median1),m) * (1 + n * (postnatalage/median2));
+                                                
+                                                return cl;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </aprioriComputation>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>lognormal</bsvType>
+                                    <stdDevs>
+                                        <stdDev>0.321</stdDev>
+                                    </stdDevs>
+                                </bsv>
+                                <validation>
+                                    <errorMessage>
+                                        <text lang='en'>CL must be positive value</text>
+                                    </errorMessage>
+                                    <operation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>CL</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                return CL > 0.0;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </operation>
+                                    <comments/>
+                                </validation>
+                                <comments>
+                                    <comment lang='en'>In the paper the variability is w2=0.103</comment>
+                                </comments>
+                            </parameter>
+                            <parameter>
+                                <parameterId>V1</parameterId>
+                                <unit>l</unit>
+                                <parameterValue>
+                                    <standardValue>0.618</standardValue>
+                                    <aprioriComputation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>bodyweight</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                q = 0.952;
+                                                                                                            median = 1170;
+                                                                                                            vp = 0.618;
+                                                                                                            v1 = vp * Math.pow((bodyweight/median),q);
+                                                                                                            return v1;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </aprioriComputation>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>none</bsvType>
+                                    <stdDevs />
+                                </bsv>
+                                <validation>
+                                    <errorMessage>
+                                        <text lang='en'>V1 must be positive value</text>
+                                    </errorMessage>
+                                    <operation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>V1</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                return V1 > 0.0;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </operation>
+                                    <comments/>
+                                </validation>
+                                <comments>
+                                    <comment lang='en'>interindividual error (BSV) was only estimated on cl and considered o for the rest covariates.</comment>
+                                </comments>
+                            </parameter>
+                            <parameter>
+                                <parameterId>RQCL</parameterId>
+                                <unit>l</unit>
+                                <parameterValue>
+                                    <standardValue>0.904</standardValue>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>none</bsvType>
+                                    <stdDevs />
+                                </bsv>
+                                <validation>
+                                    <errorMessage>
+                                        <text lang='en'>The ratio Q/CL must be positive value</text>
+                                    </errorMessage>
+                                    <operation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>RQCL</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                return RQCL > 0.0;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </operation>
+                                    <comments/>
+                                </validation>
+                                <comments/>
+                            </parameter>
+                            <parameter>
+                                <parameterId>RV2V1</parameterId>
+                                <unit>l</unit>
+                                <parameterValue>
+                                    <standardValue>1</standardValue>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>none</bsvType>
+                                    <stdDevs />
+                                </bsv>
+                                <validation>
+                                    <errorMessage>
+                                        <text lang='en'>The ratio V2/V1 must be positive value</text>
+                                    </errorMessage>
+                                    <operation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>RV2V1</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                return RV2V1 > 0.0;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </operation>
+                                    <comments/>
+                                </validation>
+                                <comments/>
+                            </parameter>
+                        </parameters>
+                        <correlations />
+                    </dispositionParameters>
+                </analyteGroup>
+            </analyteGroups>
+            <formulationAndRoutes>
+                <formulationAndRoute>
+                    <formulationAndRouteId>id0</formulationAndRouteId>
+                    <formulation>parenteralSolution</formulation>
+                    <administrationName>Intermittent intravenous infusion</administrationName>
+                    <administrationRoute>intravenousDrip</administrationRoute>
+                    <absorptionModel>infusion</absorptionModel>
+                    <dosages>
+                        <analyteConversions>
+                            <analyteConversion>
+                                <analyteId>vancomycin</analyteId>
+                                <factor>1</factor>
+                            </analyteConversion>
+                        </analyteConversions>
+                        <availableDoses>
+                            <unit>mg</unit>
+                            <default>
+                                <standardValue>45</standardValue>
+                            </default>
+                            <rangeValues>
+                                <from>
+                                    <standardValue>1</standardValue>
+                                </from>
+                                <to>
+                                    <standardValue>20</standardValue>
+                                </to>
+                                <step>
+                                    <standardValue>1</standardValue>
+                                </step>
+                            </rangeValues>
+                            <rangeValues>
+                                <from>
+                                    <standardValue>22</standardValue>
+                                </from>
+                                <to>
+                                    <standardValue>50</standardValue>
+                                </to>
+                                <step>
+                                    <standardValue>2</standardValue>
+                                </step>
+                            </rangeValues>
+                            <rangeValues>
+                                <from>
+                                    <standardValue>55</standardValue>
+                                </from>
+                                <to>
+                                    <standardValue>100</standardValue>
+                                </to>
+                                <step>
+                                    <standardValue>5</standardValue>
+                                </step>
+                            </rangeValues>
+                            <rangeValues>
+                                <from>
+                                    <standardValue>110</standardValue>
+                                </from>
+                                <to>
+                                    <standardValue>200</standardValue>
+                                </to>
+                                <step>
+                                    <standardValue>10</standardValue>
+                                </step>
+                            </rangeValues>
+                            <fixedValues />
+                        </availableDoses>
+                        <availableIntervals>
+                            <unit>h</unit>
+                            <default>
+                                <standardValue>8</standardValue>
+                            </default>
+                            <fixedValues>
+                                <value>8</value>
+                                <value>12</value>
+                                <value>18</value>
+                                <value>24</value>
+                            </fixedValues>
+                        </availableIntervals>
+                        <availableInfusions>
+                            <unit>min</unit>
+                            <default>
+                                <standardValue>60</standardValue>
+                            </default>
+                            <fixedValues>
+                                <value>30</value>
+                                <value>60</value>
+                                <value>120</value>
+                            </fixedValues>
+                        </availableInfusions>
+                        <comments/>
+                    </dosages>
+                    <absorptionParameters>
+                    </absorptionParameters>
+                </formulationAndRoute>
+            </formulationAndRoutes>
+            <timeConsiderations>
+                <halfLife>
+                    <unit>h</unit>
+                    <duration>
+                        <standardValue>8.5</standardValue>
+                    </duration>
+                    <multiplier>31</multiplier>
+                    <comments/>
+                </halfLife>
+                <outdatedMeasure>
+                    <unit>d</unit>
+                    <duration>
+                        <standardValue>15</standardValue>
+                    </duration>
+                    <comments>
+                        <comment lang='en'>not used in the model yet</comment>
+                    </comments>
+                </outdatedMeasure>
+            </timeConsiderations>
+            <comments/>
+        </drugModel>
+    </model>
