@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Dua&apos;a Alrahahleh</revisionAuthorName>
+                <institution>The University of Sydney</institution>
+                <email>dalr7619@uni.sydney.edu.au</email>
+                <date>2022-06-14</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-25</date>
+                <comments>
+                    <comment lang='en'>Added DOI reference. Harmonized covariate settings.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J01XA01</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>vancomycin</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Vancomycin</name>
+                <name lang='fr'>Vancomycine</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Vancomycin is a glycopeptide antibiotic medication used to treat certain bacterial infections. It is administered intravenously (injection into a vein) to treat complicated skin infections, bloodstream infections, endocarditis, bone and joint infections, and meningitis caused by methicillin-resistant Staphylococcus aureus.</desc>
+                <desc lang='fr'>La vancomycine est un antibiotique glycopeptidique utilisé pour traiter certaines infections bactériennes. Elle est administrée par voie intraveineuse (injection dans une veine) pour traiter les infections cutanées compliquées, les infections sanguines, l’endocardite, les infections osseuses et articulaires, ainsi que la méningite causées par Staphylococcus aureus résistant à la méthicilline.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>The efficacy of vancomycin is best predicted by the AUC of circulating concentrations over MIC of the target bacteria. The MIC of most sensitive bacterias is below 1 mg/L, a value usually considered when the actual MIC of the bacterial strain infecting the patient has not been determined. The most usual recommendation regarding AUC/MIC value in the literature is to keep it above 400 h over a one-day interval. This can equivalently be expressed in terms of average concentration with a corresponding minimum target of 17 times the MIC, or 17 mg/L assuming a MIC of 1 mg/L. We use practically a target of 500 h, with an acceptance interval of 400 to 700 h. Accordingly, the concentration target that we recommend for a continuous infusion is 15-25 mg/L.
+                                                                                                                                                Another traditional method of dosage optimization often proposed for vancomycin given as intermittent infusion is to target a trough concentration of 10-15 mg/L. Yet a higher target of 15-20 mg/L is recommended for MRSA and other severe infections with Enterococcus of high resistance potential.</text>
+                <text lang='fr'>L’efficacité de la vancomycine est mieux prédite par le rapport AUC des concentrations circulantes sur la CMI de la bactérie cible. La CMI de la plupart des bactéries sensibles est inférieure à 1 mg/L, une valeur généralement retenue lorsque la CMI réelle de la souche bactérienne infectant le patient n’a pas été déterminée. La recommandation la plus courante concernant le rapport AUC/CMI dans la littérature est de le maintenir au-dessus de 400 h sur un intervalle d’un jour. Cela peut être exprimé de manière équivalente en termes de concentration moyenne avec un objectif minimum correspondant de 17 fois la CMI, soit 17 mg/L en supposant une CMI de 1 mg/L. Nous utilisons pratiquement un objectif de 500 h, avec un intervalle d’acceptation de 400 à 700 h. En conséquence, la concentration cible que nous recommandons pour une perfusion continue est de 15 à 25 mg/L.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Assessment of Vancomycin Pharmacokinetics and Dose Regimen Optimisation in Preterm Neonates</name>
+            </studyName>
+            <studyAuthors>Mwila Mulubwa. Heletje Aletta Griesel. Pierre Mugabo. Ricky Dippenaar. Lizelle Van Wyk.</studyAuthors>
+            <description>
+                <desc lang='en'>This was a randomised double-blind study involving preterm neonates with suspected nosocomial infection who were admitted to the neonatal intensive care units (NICUs). The neonates were randomly allocated to receive either Aspen-Vancomycin® or Sandoz-Vancocin CP ®. Each neonate received vancomycin 15 mg/kg every 12 h (twice daily; BID) via peripheral intravenous line over 60 minutes. Infants were included in the study if they had a corrected postmenstrual age (PMA) of 29–35 weeks and were excluded if they had renal dysfunction or chromosomal abnormalities. The estimated glomerular filtration rate was calculated using Eq: eGFR = 0.33 × height∕(serum creatinine).</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Mehrotra2012,
+                                                              title = {Evaluation of vancomycin dosing regimens in preterm and term neonates using Monte Carlo simulations},
+                                                              journal = {Pharmacotherapy},
+                                                              volume = {32},
+                                                              number = {5},
+                                                              pages = {408--419},
+                                                              year = {2012},
+                                                              doi = {10.1002/j.1875-9114.2012.01029.x},
+                                                              url = {https://doi.org/10.1002/j.1875-9114.2012.01029.x},
+                                                              author = {Nitin Mehrotra and Lisa Tang and Stephanie J. Phelps and Bernd Meibohm},
+                                                              keywords = {Vancomycin, Neonates, Pharmacokinetics, Monte Carlo Simulation, Dosing Regimens},
+                                                              abstract = {Study objective: To compare four common dosing regimens for vancomycin in preterm and term neonates by assessing the probability that each regimen would achieve the widely used therapeutic target serum trough concentrations of 5–15 mg/L and the newly suggested target of 15–20 mg/L. Design: Retrospective population pharmacokinetic analysis using therapeutic drug monitoring data obtained from 1990–2007, with a subsequent simulation study performed on the pharmacokinetic model. Setting: Tertiary-care children's hospital. Patients: One hundred thirty-four preterm (66%) and term (34%) neonates, with a postnatal age of 1–121 days and postmenstrual age of 24.6–44 weeks. Measurements and main results: Therapeutic drug monitoring data for vancomycin were used to develop a population pharmacokinetic model in the target population. Parameter estimates for the derived pharmacostatistical model were used to perform Monte Carlo simulations for four recommended dosing regimens: a standard dose for all neonates, postmenstrual age-based dosing, postmenstrual and postnatal age-based dosing, and serum creatinine-based dosing. Multivariate age-weight distributions were established for term and preterm neonates using Centers for Disease Control and Prevention growth charts and intrauterine and postnatal growth charts from the literature, respectively. Each dosing regimen was treated as a separate scenario in which 200 replicates with 100 patients/replicate were simulated. The 5–15-mg/L target trough serum concentration was achieved in 34% (90% confidence interval [CI] 20–53%), 42% (90% CI 31–55%), 52% (90% CI 43–60%), and 63% (90% CI 54–72%) of patients receiving the standard dose, postmenstrual age-based dose, postmenstrual and postnatal age-based dose, and serum creatinine-based dose, respectively. Serum creatinine-based dosing produced trough concentrations predominantly in the 5–15-mg/L target range, with the smallest variability in both term and preterm neonates. As expected, when the target range was narrow and higher (15–20 mg/L), only 13–21% of patients were within the range across the four dosing regimens. Conclusion: Monte Carlo simulations based on our population pharmacokinetic model suggest that vancomycin dosing guidelines based on serum creatinine concentration have a greater likelihood of achieving trough concentrations in the 5–15-mg/L range compared with other evaluated dosing regimens. None of the four dosing regimens is suitable to produce target trough concentration of 15–20 mg/L in an acceptable number of patients.}
+                                                            }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1007/s40268-020-00302-7]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>vancomycin</drugId>
+        <drugModelId>ch.tucuxi.vancomycin.mulubwa2020</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Neonate patients treated with intermittent IV vancomycin for bacterial infections, weight 0-4 kg.</desc>
+                <desc lang='fr'>Nourrissons traités par vancomycine IV intermittente pour des infections bactériennes, pesant de 0 à 4 kg.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 0 and 4 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 0 et 4 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight < 4) && (bodyweight >= 0));
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </checkOperation>
+                        <comments/>
+                    </constraint>
+                </constraints>
+            </domain>
+            <covariates>
+                <covariate>
+                    <covariateId>bodyweight</covariateId>
+                    <covariateName>
+                        <name lang='en'>body weight</name>
+                        <name lang='fr'>poids</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                        <desc lang='fr'>Poids du patient en kg.</desc>
+                    </description>
+                    <unit>kg</unit>
+                    <covariateType>standard</covariateType>
+                    <dataType>double</dataType>
+                    <interpolationType>linear</interpolationType>
+                    <refreshPeriod>
+                        <unit>d</unit>
+                        <value>1</value>
+                    </refreshPeriod>
+                    <covariateValue>
+                        <standardValue>1.177</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Body weight must be positive.</text>
+                            <text lang='fr'>Le poids doit être positif.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>bodyweight</id>
+                                        <type>double</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return (bodyweight > 0);
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+            </covariates>
+            <activeMoieties>
+                <activeMoiety>
+                    <activeMoietyId>vancomycin</activeMoietyId>
+                    <activeMoietyName>
+                        <name lang='en'>vancomycin</name>
+                    </activeMoietyName>
+                    <unit>mg/l</unit>
+                    <analyteIdList>
+                        <analyteId>vancomycin</analyteId>
+                    </analyteIdList>
+                    <analytesToMoietyFormula>
+                        <hardFormula>direct</hardFormula>
+                        <comments/>
+                    </analytesToMoietyFormula>
+                    <targets>
+                        <target>
+                            <targetType>auc24DividedByMic</targetType>
+                            <targetValues>
+                                <unit>h</unit>
+                                <min>
+                                    <standardValue>400</standardValue>
+                                </min>
+                                <max>
+                                    <standardValue>700</standardValue>
+                                </max>
+                                <best>
+                                    <standardValue>540</standardValue>
+                                </best>
+                                <toxicityAlarm>
+                                    <standardValue>1000</standardValue>
+                                </toxicityAlarm>
+                                <inefficacyAlarm>
+                                    <standardValue>100</standardValue>
+                                </inefficacyAlarm>
+                                <mic>
+                                    <unit>mg/l</unit>
+                                    <micValue>
+                                        <standardValue>1</standardValue>
+                                    </micValue>
+                                </mic>
+                            </targetValues>
+                            <comments/>
+                        </target>
+                    </targets>
+                </activeMoiety>
+            </activeMoieties>
+            <analyteGroups>
+                <analyteGroup>
+                    <groupId>vancomycin</groupId>
+                    <pkModelId>linear.1comp.macro</pkModelId>
+                    <analytes>
+                        <analyte>
+                            <analyteId>vancomycin</analyteId>
+                            <unit>mg/l</unit>
+                            <molarMass>
+                                <value>1447.43</value>
+                                <unit>g/mol</unit>
+                            </molarMass>
+                            <description>
+                                <desc lang='en'>vancomycin</desc>
+                            </description>
+                            <errorModel>
+                                <errorModelType>exponential</errorModelType>
+                                <sigmas>
+                                    <sigma>
+                                        <standardValue>0.284</standardValue>
+                                    </sigma>
+                                </sigmas>
+                                <comments/>
+                            </errorModel>
+                            <comments/>
+                        </analyte>
+                    </analytes>
+                    <dispositionParameters>
+                        <parameters>
+                            <parameter>
+                                <parameterId>CL</parameterId>
+                                <unit>l/h</unit>
+                                <parameterValue>
+                                    <standardValue>0.102</standardValue>
+                                    <aprioriComputation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>bodyweight</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                cl = 0.102*Math.pow((bodyweight/1.48),0.75);
+                                                                                                    return cl;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </aprioriComputation>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>lognormal</bsvType>
+                                    <stdDevs>
+                                        <stdDev>0.04</stdDev>
+                                    </stdDevs>
+                                </bsv>
+                                <validation>
+                                    <errorMessage>
+                                        <text lang='en'>cl should be positive value</text>
+                                    </errorMessage>
+                                    <operation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>CL</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                return CL > 0.0;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </operation>
+                                    <comments/>
+                                </validation>
+                                <comments/>
+                            </parameter>
+                            <parameter>
+                                <parameterId>V</parameterId>
+                                <unit>l</unit>
+                                <parameterValue>
+                                    <standardValue>0.884</standardValue>
+                                    <aprioriComputation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>bodyweight</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                V = 0.884*Math.pow((bodyweight/1.48),1);
+                                                                                                    return V;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </aprioriComputation>
+                                </parameterValue>
+                                <bsv>
+                                    <bsvType>lognormal</bsvType>
+                                    <stdDevs>
+                                        <stdDev>0.506</stdDev>
+                                    </stdDevs>
+                                </bsv>
+                                <validation>
+                                    <errorMessage>
+                                        <text lang='en'>v should be positive value</text>
+                                    </errorMessage>
+                                    <operation>
+                                        <softFormula>
+                                            <inputs>
+                                                <input>
+                                                    <id>V</id>
+                                                    <type>double</type>
+                                                </input>
+                                            </inputs>
+                                            <code>
+                                                <![CDATA[
+                                                return V > 0.0;
+                                                ]]>
+                                            </code>
+                                        </softFormula>
+                                        <comments/>
+                                    </operation>
+                                    <comments/>
+                                </validation>
+                                <comments/>
+                            </parameter>
+                        </parameters>
+                        <correlations />
+                    </dispositionParameters>
+                </analyteGroup>
+            </analyteGroups>
+            <formulationAndRoutes>
+                <formulationAndRoute>
+                    <formulationAndRouteId>id0</formulationAndRouteId>
+                    <formulation>parenteralSolution</formulation>
+                    <administrationName>vancomycin intermittent infusion</administrationName>
+                    <administrationRoute>intravenousDrip</administrationRoute>
+                    <absorptionModel>infusion</absorptionModel>
+                    <dosages>
+                        <analyteConversions>
+                            <analyteConversion>
+                                <analyteId>vancomycin</analyteId>
+                                <factor>1</factor>
+                            </analyteConversion>
+                        </analyteConversions>
+                        <availableDoses>
+                            <unit>mg</unit>
+                            <default>
+                                <standardValue>15</standardValue>
+                            </default>
+                            <rangeValues>
+                                <from>
+                                    <standardValue>1</standardValue>
+                                </from>
+                                <to>
+                                    <standardValue>20</standardValue>
+                                </to>
+                                <step>
+                                    <standardValue>1</standardValue>
+                                </step>
+                            </rangeValues>
+                            <rangeValues>
+                                <from>
+                                    <standardValue>22</standardValue>
+                                </from>
+                                <to>
+                                    <standardValue>50</standardValue>
+                                </to>
+                                <step>
+                                    <standardValue>2</standardValue>
+                                </step>
+                            </rangeValues>
+                            <rangeValues>
+                                <from>
+                                    <standardValue>55</standardValue>
+                                </from>
+                                <to>
+                                    <standardValue>100</standardValue>
+                                </to>
+                                <step>
+                                    <standardValue>5</standardValue>
+                                </step>
+                            </rangeValues>
+                            <rangeValues>
+                                <from>
+                                    <standardValue>110</standardValue>
+                                </from>
+                                <to>
+                                    <standardValue>200</standardValue>
+                                </to>
+                                <step>
+                                    <standardValue>10</standardValue>
+                                </step>
+                            </rangeValues>
+                            <fixedValues />
+                        </availableDoses>
+                        <availableIntervals>
+                            <unit>h</unit>
+                            <default>
+                                <standardValue>24</standardValue>
+                            </default>
+                            <fixedValues>
+                                <value>8</value>
+                                <value>12</value>
+                                <value>18</value>
+                                <value>24</value>
+                            </fixedValues>
+                        </availableIntervals>
+                        <availableInfusions>
+                            <unit>h</unit>
+                            <default>
+                                <standardValue>1</standardValue>
+                            </default>
+                            <fixedValues>
+                                <value>0.5</value>
+                                <value>1</value>
+                                <value>2</value>
+                            </fixedValues>
+                        </availableInfusions>
+                        <comments/>
+                    </dosages>
+                    <absorptionParameters>
+                    </absorptionParameters>
+                </formulationAndRoute>
+            </formulationAndRoutes>
+            <timeConsiderations>
+                <halfLife>
+                    <unit>h</unit>
+                    <duration>
+                        <standardValue>6</standardValue>
+                    </duration>
+                    <multiplier>15</multiplier>
+                    <comments/>
+                </halfLife>
+                <outdatedMeasure>
+                    <unit>d</unit>
+                    <duration>
+                        <standardValue>7</standardValue>
+                    </duration>
+                    <comments>
+                        <comment lang='en'>not used yet by tucuxi</comment>
+                    </comments>
+                </outdatedMeasure>
+            </timeConsiderations>
+            <comments/>
+        </drugModel>
+    </model>
