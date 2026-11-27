@@ -1,0 +1,1103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Soizic Percevault</revisionAuthorName>
+                <institution>HCL</institution>
+                <email>soizic.percevault@chu-lyon.fr</email>
+                <date>2025-01-15</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-20</date>
+                <comments>
+                    <comment lang='en'>Added DOI &amp; BibTex references.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>L04AD02</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>tacrolimus</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Tacrolimus</name>
+                <name lang='fr'>Tacrolimus</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Tacrolimus is an immunosuppressive medication primarily used to prevent organ rejection in transplant patients by reducing the activity of the immune system.</desc>
+                <desc lang='fr'>Le tacrolimus est un médicament immunosuppresseur principalement utilisé pour prévenir le rejet d’organe chez les patients transplantés en réduisant l’activité du système immunitaire.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>All patients: predose
+                    7 patients: 0.5, 1, 1.5, 2, 4, 6, 8, 10, 12
+                To be completed.</text>
+                <text lang='fr'>À compléter.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Prediction of tacrolimus dosage in the early period after heart transplantation: a population pharmacokinetic approach with external validation</name>
+            </studyName>
+            <studyAuthors>Yong Han, Hong Zhou, Jie Cai, Jun Huang, Jing Zhang, Shao-Jun Shi, Ya-Ni Liu, Yu Zhang.</studyAuthors>
+            <description>
+                <desc lang='en'>The aim of this study was to evaluate tacrolimus population pharmacokinetics and investigate factors that explain tacrolimus variability in adult heart transplant patients.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Han2019,
+                                                                                                      title = {Prediction of tacrolimus dosage in the early period after heart transplantation: a population pharmacokinetic approach},
+                                                                                                      journal = {Pharmacogenomics},
+                                                                                                      volume = {20},
+                                                                                                      number = {1},
+                                                                                                      pages = {21–35},
+                                                                                                      year = {2019},
+                                                                                                      doi = {10.2217/pgs-2018-0116},
+                                                                                                      url = {https://doi.org/10.2217/pgs-2018-0116},
+                                                                                                      author = {Ying Han and Hong Zhou and Jiawen Cai and Yujie Zhang and Xueqiang Liu and Ying Li and Xuejun Zhang and Zhiwei Zhang and Yujie Wang and Xuefeng Zhang},
+                                                                                                      keywords = {Tacrolimus, Heart transplantation, Population pharmacokinetics, CYP3A5 genotype, Azole antifungal drugs, Wuzhi capsule, Bayesian estimation, Therapeutic drug monitoring},
+                                                                                                      abstract = {The aim of this study was to evaluate tacrolimus population pharmacokinetics and investigate factors that explain tacrolimus variability in adult heart transplant patients. A total of 707 tacrolimus concentrations from 107 adult heart transplant patients were included in model development. The effects of demographic, clinical factors and CYP3A5 genotype on tacrolimus clearance were evaluated using a nonlinear mixed-effects modeling. 24 patients with 106 tacrolimus concentrations were used for external validation. The pharmacokinetic data were adequately described by a one-compartment model with first-order absorption and elimination. The estimated apparent clearance and volume of distribution of tacrolimus were 13.7 l/h and 791 l, respectively. Tacrolimus apparent clearance was significantly reduced in CYP3A5 nonexpressers (CYP3A5*3/*3), concomitant with azole antifungal drugs and Wuzhi capsule (WZ). A predictive performance was further confirmed in an external validation by Bayesian estimation. Recommended dose regimens were obtained by simulations based on the established model. This is the first population pharmacokinetic study conducted in Chinese heart transplant recipients. These findings are of great importance with regards to tacrolimus dose optimization in heart transplantation patients.}
+                                                                                                    }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.2217/pgs-2018-0116]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>tacrolimus</drugId>
+        <drugModelId>ch.tucuxi.tacrolimus.han2019</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adult patients treated with tacrolimus after heart transplantation. To be completed.</desc>
+                <desc lang='fr'>Patients adultes traités par tacrolimus après une transplantation cardiaque. À compléter.</desc>
+            </description>
+            <constraints />
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>50</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>hematocrit</covariateId>
+                <covariateName>
+                    <name lang='en'>hematocrit</name>
+                    <name lang='fr'>hématocrite</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates the cellular volume compared to blood volume in %.</desc>
+                    <desc lang='fr'>Cela indique le volume cellulaire par rapport au volume sanguin en %.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>30</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Hematocrit must be between 0 and 1.</text>
+                        <text lang='fr'>L&apos;hématocrite doit être compris entre 0 et 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>hematocrit</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((hematocrit >= 0.0) && (hematocrit <= 1.0));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>dose_tacrolimus</covariateId>
+                <covariateName>
+                    <name lang='en'>tacrolimus dose</name>
+                    <name lang='fr'>dose de tacrolimus</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s dose of tacrolimus in mg.</desc>
+                    <desc lang='fr'>Dose de tacrolimus du patient en mg.</desc>
+                </description>
+                <unit>mg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>3</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Tacrolimus dose must be positive.</text>
+                        <text lang='fr'>La dose de tacrolimus doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>dose_tacrolimus</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (dose_tacrolimus >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>transplantation</covariateId>
+                <covariateName>
+                    <name lang='en'>Time since transplantation</name>
+                    <name lang='fr'>Temps depuis la transplantation</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Time since transplantation in days.</desc>
+                    <desc lang='fr'>Le temps depuis la transplantation en jours.</desc>
+                </description>
+                <unit>d</unit>
+                <covariateType>standard</covariateType>
+                <dataType>int</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>30</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Time since transplantation must be positive.</text>
+                        <text lang='fr'>Le temps depuis la transplantation doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>transplantation</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (transplantation >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>gene_CYP3A5</covariateId>
+                <covariateName>
+                    <name lang='en'>carrier of CYP3A5*1 gene</name>
+                    <name lang='fr'>porteur du gène CYP3A5*1</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is a CYP3A5*1 carrier (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient est porteur du gène CYP3A5*1 (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Carrier of CYP3A5*1 gene must be 0 or 1.</text>
+                        <text lang='fr'>Porteur du gène CYP3A5*1 doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>gene_CYP3A5</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((gene_CYP3A5 == 0) || (gene_CYP3A5 == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>comed_CYP_inhib</covariateId>
+                <covariateName>
+                    <name lang='en'>CYP3A4/3A5 inhibitors co-administration</name>
+                    <name lang='fr'>Co-administration d&apos;inhibiteurs CYP3A4/3A5</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient receives CYP3A4 or CYP3A5 inhibitors (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit des inhibiteurs de CYP3A4 ou CYP3A5 (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>CYP3A4/3A5 inhibitors co-administration must be 0 or 1.</text>
+                        <text lang='fr'>La co-administration d&apos;inhibiteurs CYP3A4/3A5 doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_CYP_inhib</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((comed_CYP_inhib == 0) || (comed_CYP_inhib == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>dose_prednisolone</covariateId>
+                <covariateName>
+                    <name lang='en'>prednisolone dose</name>
+                    <name lang='fr'>dose de prednisolone</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s dose of prednisolone in mg.</desc>
+                    <desc lang='fr'>Dose de prednisolone du patient en mg.</desc>
+                </description>
+                <unit>mg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>20</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Prednisolone dose must be positive.</text>
+                        <text lang='fr'>La dose de prednisolone doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>dose_prednisolone</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (dose_prednisolone >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>fatfreemass</covariateId>
+                <covariateName>
+                    <name lang='en'>fat free mass</name>
+                    <name lang='fr'>masse hors graisse</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s fat free mass in kg.</desc>
+                    <desc lang='fr'>Masse hors graisse du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>59</standardValue>
+                    <aprioriComputation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                                <input>
+                                    <id>sex</id>
+                                    <type>double</type>
+                                </input>
+                                <input>
+                                    <id>height</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                // Calcul de l'IMC
+                                
+                                IMC = bodyweight/ (height * height);
+                                
+                                // Vérification du sexe et calcul de la masse maigre
+                                
+                                if (sex > 0.5) { // Homme
+                                
+                                TVFFM = (9270 * bodyweight) / (6680 + (216 * IMC));
+                                
+                                } else { // Femme
+                                
+                                TVFFM = (9270 * bodyweight) / (8780 + (244 * IMC));
+                                
+                                }
+                                
+                                return TVFFM;
+                                
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </aprioriComputation>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Fat free mass must be positive.</text>
+                        <text lang='fr'>La masse hors graisse doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>fatfreemass</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (fatfreemass > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>bodysurfacearea</covariateId>
+                <covariateName>
+                    <name lang='en'>body surface area</name>
+                    <name lang='fr'>surface corporelle</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body surface area in m2.</desc>
+                    <desc lang='fr'>Surface corporelle du patient en m2.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>2.03</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body surface area must be positive.</text>
+                        <text lang='fr'>La surface corporelle doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodysurfacearea</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodysurfacearea > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>gene_CYP3A4</covariateId>
+                <covariateName>
+                    <name lang='en'>carrier of CYP3A4*22 gene</name>
+                    <name lang='fr'>porteur du gène CYP3A4*22</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is a CYP3A4*22 carrier (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient est porteur du gène CYP3A4*22 (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Carrier of CYP3A4*22 gene must be 0 or 1.</text>
+                        <text lang='fr'>Porteur du gène CYP3A4*22 doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>gene_CYP3A4</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((gene_CYP3A4 == 0) || (gene_CYP3A4 == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>albumin</covariateId>
+                <covariateName>
+                    <name lang='en'>albumin concentration</name>
+                    <name lang='fr'>concentration d&apos;albumine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s albumin concentration in g/L.</desc>
+                    <desc lang='fr'>Concentration d&apos;albumine du patient en g/L.</desc>
+                </description>
+                <unit>g/l</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>42</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Albumin concentration must be positive.</text>
+                        <text lang='fr'>La concentration d&apos;albumine doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>albumin</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (albumin > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>58</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>height</covariateId>
+                <covariateName>
+                    <name lang='en'>height</name>
+                    <name lang='fr'>taille</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s height in cm.</desc>
+                    <desc lang='fr'>Taille du patient en cm.</desc>
+                </description>
+                <unit>cm</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>152</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Height must be positive.</text>
+                        <text lang='fr'>La taille du patient doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>height</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (height >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>creatinine</covariateId>
+                <covariateName>
+                    <name lang='en'>serum creatinine concentration</name>
+                    <name lang='fr'>concentration de sérum créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s serum creatinine concentration in umol/L.</desc>
+                    <desc lang='fr'>Concentration de sérum créatinine du patient en umol/L.</desc>
+                </description>
+                <unit>µmol/l</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>80</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Serum creatinine concentration must be positive.</text>
+                        <text lang='fr'>La concentration de sérum créatinine doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>creatinine</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (creatinine >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>sex</covariateId>
+                <covariateName>
+                    <name lang='en'>sex</name>
+                    <name lang='fr'>sexe</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is a male (=1), a female (=0), or unknown (=0.5). The default value is 0.5.</desc>
+                    <desc lang='fr'>Cela indique si le patient est un homme (=1), une femme (=0), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
+                </description>
+                <unit>
+                </unit>
+                <covariateType>sex</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Sex must be 0, 0.5, or 1.</text>
+                        <text lang='fr'>Le sexe doit être 0, 0.5 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>sex</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((sex == 0) || (sex == 0.5) || (sex == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>tacrolimus</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Tacrolimus</name>
+                </activeMoietyName>
+                <unit>ug/l</unit>
+                <analyteIdList>
+                    <analyteId>tacrolimus</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>ug/l</unit>
+                            <min>
+                                <standardValue>5</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>25</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>10</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>30</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>2</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments/>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>tacrolimus</groupId>
+                <pkModelId>linear.1comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>tacrolimus</analyteId>
+                        <unit>ug/l</unit>
+                        <molarMass>
+                            <value>804.018</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>To be written</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>mixed</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.84</standardValue>
+                                </sigma>
+                                <sigma>
+                                    <standardValue>0.233</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>13.7</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>gene_CYP3A5</id>
+                                                <type>int</type>
+                                            </input>
+                                            <input>
+                                                <id>comed_CYP_inhib</id>
+                                                <type>int</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            theta_CL = 13.7;
+                                            
+                                            theta_CYP3A5 = 1.91;
+                                            theta_CYPinhib = 0.608;
+                                            
+                                            TVCL = theta_CL * Math.pow(theta_CYP3A5, gene_CYP3A5) * Math.pow(theta_CYPinhib, comed_CYP_inhib);
+                                            
+                                            return TVCL;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>lognormal</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.369</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>NA</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>791</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>NA</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V_population</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>oralSolution</formulation>
+                <administrationName>Prograf</administrationName>
+                <administrationRoute>oral</administrationRoute>
+                <absorptionModel>extra</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>tacrolimus</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>1</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>0.5</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>5</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>1</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues>
+                            <value>1</value>
+                            <value>1</value>
+                        </fixedValues>
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>12</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>12</value>
+                            <value>24</value>
+                            <value>48</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                    <parameterSetAnalyteGroup>
+                        <analyteGroupId>tacrolimus</analyteGroupId>
+                        <absorptionModel>extra</absorptionModel>
+                        <parameterSet>
+                            <parameters>
+                                <parameter>
+                                    <parameterId>Ka</parameterId>
+                                    <unit>h-1</unit>
+                                    <parameterValue>
+                                        <standardValue>3.8</standardValue>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>none</bsvType>
+                                        <stdDevs />
+                                    </bsv>
+                                    <validation>
+                                        <errorMessage>
+                                            <text lang='fr'>No message yet</text>
+                                        </errorMessage>
+                                        <operation>
+                                            <softFormula>
+                                                <inputs>
+                                                    <input>
+                                                        <id>Ka</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
+                                                <code>
+                                                    <![CDATA[
+                                                    return Ka > 0.0;
+                                                    ]]>
+                                                </code>
+                                            </softFormula>
+                                            <comments/>
+                                        </operation>
+                                        <comments/>
+                                    </validation>
+                                    <comments/>
+                                </parameter>
+                                <parameter>
+                                    <parameterId>F</parameterId>
+                                    <unit>/</unit>
+                                    <parameterValue>
+                                        <standardValue>1</standardValue>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>none</bsvType>
+                                        <stdDevs />
+                                    </bsv>
+                                    <comments/>
+                                </parameter>
+                            </parameters>
+                            <correlations />
+                        </parameterSet>
+                    </parameterSetAnalyteGroup>
+                </absorptionParameters>
+            </formulationAndRoute>
+        </formulationAndRoutes>
+        <timeConsiderations>
+            <halfLife>
+                <unit>h</unit>
+                <duration>
+                    <standardValue>30</standardValue>
+                </duration>
+                <multiplier>30</multiplier>
+                <comments>
+                    <comment lang='en'>To be defined</comment>
+                </comments>
+            </halfLife>
+            <outdatedMeasure>
+                <unit>d</unit>
+                <duration>
+                    <standardValue>100</standardValue>
+                </duration>
+                <comments>
+                    <comment lang='en'>To be defined</comment>
+                </comments>
+            </outdatedMeasure>
+        </timeConsiderations>
+        <comments/>
+    </drugModel>
+</model>
