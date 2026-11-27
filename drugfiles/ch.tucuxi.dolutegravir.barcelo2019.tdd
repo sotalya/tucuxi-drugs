@@ -1,0 +1,773 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Monia Guidi</revisionAuthorName>
+                <institution>Service of Clinical Pharmacology CHUV</institution>
+                <email>monia.guidi@chuv.ch</email>
+                <date>2020-12-14</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2023-06-30</date>
+                <comments>
+                    <comment lang='en'>Added the bibtex reference</comment>
+                </comments>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-22</date>
+                <comments>
+                    <comment lang='en'>Added DOI reference. Harmonized covariate settings.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J05AX12</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>dolutegravir</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Dolutegravir</name>
+                <name lang='fr'>Dolutégravir</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Dolutegravir is an integrase strand-transfer inhibitor (INSTI) recommended as a first-line treatment in HIV-infected patients.</desc>
+                <desc lang='fr'>Le dolutégravir est un inhibiteur de l’intégrase par transfert de brin (INSTI) recommandé comme traitement de première intention chez les patients infectés par le VIH.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>TDM is recommended to monitor treatment compliance.</text>
+                <text lang='fr'>Le TDM est recommandé pour surveiller l’observance du traitement.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population pharmacokinetics of dolutegravir: influence of drug-drug interactions in a real-life setting</name>
+            </studyName>
+            <studyAuthors>Catalina Barcelo, Manel Aouri, Perrine Courlet, Monia Guidi, Dominique L Braun, Huldrych F Günthard, Rein J Piso, Matthias Cavassini, Thierry Buclin, Laurent A Decosterd, Chantal Csajka, Swiss HIV Cohort Study</studyAuthors>
+            <description>
+                <desc lang='en'>A population pharmacokinetic model was developed using NONMEM. Relevant demographic factors, clinical factors and co-medications were tested as potential covariates. A total of 620 dolutegravir plasma concentrations were collected from 521 HIV-infected individuals under steady-state conditions. A one-compartment model with first-order absorption and elimination best characterized dolutegravir pharmacokinetics.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{10.1093/jac/dkz217,
+                                                                                                                            author = {Barcelo, Catalina and Aouri, Manel and Courlet, Perrine and Guidi, Monia and Braun, Dominique L and Günthard, Huldrych F and Piso, Rein J and Cavassini, Matthias and Buclin, Thierry and Decosterd, Laurent A and Csajka, Chantal and Swiss HIV Cohort Study },
+                                                                                                                            title = "{Population pharmacokinetics of dolutegravir: influence of drug–drug interactions in a real-life setting}",
+                                                                                                                            journal = {Journal of Antimicrobial Chemotherapy},
+                                                                                                                            volume = {74},
+                                                                                                                            number = {9},
+                                                                                                                            pages = {2690-2697},
+                                                                                                                            year = {2019},
+                                                                                                                            month = {05},
+                                                                                                                            abstract = "{Dolutegravir is widely prescribed owing to its potent antiviral activity, high genetic barrier and good tolerability. The aim of this study was to characterize dolutegravir’s pharmacokinetic profile and variability in a real-life setting and to identify individual factors and co-medications affecting dolutegravir disposition.A population pharmacokinetic model was developed using NONMEM®. Relevant demographic factors, clinical factors and co-medications were tested as potential covariates. Simulations based on the final model served to compare expected dolutegravir concentrations under standard and alternative dosage regimens in the case of drug–drug interactions.A total of 620 dolutegravir plasma concentrations were collected from 521 HIV-infected individuals under steady-state conditions. A one-compartment model with first-order absorption and elimination best characterized dolutegravir pharmacokinetics. Typical dolutegravir apparent clearance (CL/F) was 0.93 L/h with 32\\% between-subject variability, the apparent volume of distribution was 20.2 L and the absorption rate constant was fixed to 2.24 h−1. Older age, higher body weight and current smoking were associated with higher CL/F. Atazanavir co-administration decreased dolutegravir CL/F by 38\\%, while darunavir modestly increased CL/F by 14\\%. Rifampicin co-administration showed the largest impact on CL/F. Simulations suggest that average dolutegravir trough concentrations are 63\\% lower after 50 mg/12h with rifampicin compared with a standard dosage of 50 mg/24h without rifampicin. Average trough concentrations after 100 mg/24h and 100 mg/12h with rifampicin are 92\\% and 25\\% lower than the standard dosage without rifampicin, respectively.Patients co-treated with dolutegravir and rifampicin might benefit from therapeutic drug monitoring and individualized dosage increase, up to 100 mg/12 h in some cases.}",
+                                                                                                                            issn = {0305-7453},
+                                                                                                                            doi = {10.1093/jac/dkz217},
+                                                                                                                            url = {https://doi.org/10.1093/jac/dkz217},
+                                                                                                                            eprint = {https://academic.oup.com/jac/article-pdf/74/9/2690/29205825/dkz217.pdf},
+                                                                                                                        }
+                                                                                                                        ]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1093/jac/dkz217]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>Dolutegravir</drugId>
+        <drugModelId>ch.tucuxi.dolutegravir.barcelo2019</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adult patients treated with dolutegravir for HIV infection, aged 17-79 years, weight 37-131 kg.</desc>
+                <desc lang='fr'>Patients adultes traités par dolutégravir pour une infection par le VIH, âgés de 17 à 79 ans, pesant de 37 à 131 kg.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 17 to 79 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 17 à 79 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 17) && (age <= 79));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>soft</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 37 and 131 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 37 et 131 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 37) && (bodyweight <= 131));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>47</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>73</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>comed_atv</covariateId>
+                <covariateName>
+                    <name lang='en'>atazanavir co-administration</name>
+                    <name lang='fr'>co-administration d&apos;atazanavir</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient receives an atazanavir co-administration (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit de l&apos;atazanavir (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Atazanavir co-administration must be  0 or 1.</text>
+                        <text lang='fr'>La co-administration d&apos;atazanavir doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_atv</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((comed_atv == 0) || (comed_atv == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>comed_drv</covariateId>
+                <covariateName>
+                    <name lang='en'>darunavir co-administration</name>
+                    <name lang='fr'>co-administration de darunavir</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient receives a darunavir co-administration (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit du darunavir (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Darunavir co-administration must be 0 or 1.</text>
+                        <text lang='fr'>La co-administration de darunavir doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_drv</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((comed_drv == 0) || (comed_drv == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>comed_rif</covariateId>
+                <covariateName>
+                    <name lang='en'>rifampicin co-administration</name>
+                    <name lang='fr'>co-administration de rifampicine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient receives a rifampicin co-administration (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit de la rifampicine (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Rifampicin co-administration must be 0 or 1.</text>
+                        <text lang='fr'>La co-administration de rifampicine doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_rif</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((comed_rif == 0) || (comed_rif == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>smoker</covariateId>
+                <covariateName>
+                    <name lang='en'>smoker</name>
+                    <name lang='fr'>fumeur</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is currently smoking (=1) or not (=0). The default and unknown value is 0.5.</desc>
+                    <desc lang='fr'>Cela indique si le patient est fumeur (=1), ou non (=0). La valeur par défaut et inconnu est 0.5.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Smoker must be 0, 0.5, or 1.</text>
+                        <text lang='fr'>Fumeur doit être 0, 0.5 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>smoker</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((smoker == 0.0) || (smoker == 0.5) || (smoker == 1.0));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>Smoke has to be coded 0 for non smoker and 1 for smoker</comment>
+                </comments>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>Dolutegravir</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Dolutegravir</name>
+                </activeMoietyName>
+                <unit>ug/l</unit>
+                <analyteIdList>
+                    <analyteId>Dolutegravir</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>ug/l</unit>
+                            <min>
+                                <standardValue>300</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>4000</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>1200</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>10000</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>300</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments>
+                            <comment lang='en'>Only the minimum target concentration is reported in the paper of Barcelo et al. No maximum is proposed in the literature. We exctracted the latter by graphical inspection of the percentiles of the paper.</comment>
+                        </comments>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>Dolutegravir</groupId>
+                <pkModelId>linear.1comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>Dolutegravir</analyteId>
+                        <unit>ug/l</unit>
+                        <molarMass>
+                            <value>419.38</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>Dolutegravir is the only active component</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>mixed</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>220</standardValue>
+                                </sigma>
+                                <sigma>
+                                    <standardValue>0.28</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>0.93</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>age</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>comed_atv</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>comed_rif</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>comed_drv</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>smoker</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            AGEeff = Math.pow(age/47,0.22);
+                                            BWeff = (1+0.31*(bodyweight-73)/73);
+                                            SMOKeff = (1+0.19*smoker);
+                                            ATVeff = (1-0.38*comed_atv);
+                                            DRVeff = (1+0.14*comed_drv);
+                                            RIFeff = (1+2.61*comed_rif);
+                                            TVCL = 0.93 * AGEeff * BWeff * SMOKeff * ATVeff * DRVeff * RIFeff;
+                                            return TVCL;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>lognormal</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.32</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Individual clearance must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>20.2</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>Volume of distribution must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>oralSolution</formulation>
+                <administrationName>tablets</administrationName>
+                <administrationRoute>oral</administrationRoute>
+                <absorptionModel>extra</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>Dolutegravir</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>50</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>25</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>300</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>25</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues>
+                            <value>10</value>
+                            <value>30</value>
+                            <value>35</value>
+                            <value>40</value>
+                            <value>60</value>
+                            <value>85</value>
+                            <value>110</value>
+                            <value>135</value>
+                            <value>160</value>
+                            <value>185</value>
+                            <value>130</value>
+                        </fixedValues>
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>24</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>12</value>
+                            <value>24</value>
+                            <value>48</value>
+                            <value>72</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                    <parameterSetAnalyteGroup>
+                        <analyteGroupId>Dolutegravir</analyteGroupId>
+                        <absorptionModel>extra</absorptionModel>
+                        <parameterSet>
+                            <parameters>
+                                <parameter>
+                                    <parameterId>F</parameterId>
+                                    <unit>-</unit>
+                                    <parameterValue>
+                                        <standardValue>1</standardValue>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>none</bsvType>
+                                        <stdDevs />
+                                    </bsv>
+                                    <validation>
+                                        <errorMessage>
+                                            <text lang='en'>Model defines apparent PK parameters values: the bioavailability has to be set to 1</text>
+                                        </errorMessage>
+                                        <operation>
+                                            <softFormula>
+                                                <inputs>
+                                                    <input>
+                                                        <id>F</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
+                                                <code>
+                                                    <![CDATA[
+                                                    return F <= 1.0 and F > 0.0;
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                    <parameter>
+                                        <parameterId>Ka</parameterId>
+                                        <unit>h-1</unit>
+                                        <parameterValue>
+                                            <standardValue>2.24</standardValue>
+                                        </parameterValue>
+                                        <bsv>
+                                            <bsvType>none</bsvType>
+                                            <stdDevs />
+                                        </bsv>
+                                        <validation>
+                                            <errorMessage>
+                                                <text lang='en'>ka has to be positive</text>
+                                            </errorMessage>
+                                            <operation>
+                                                <softFormula>
+                                                    <inputs>
+                                                        <input>
+                                                            <id>Ka</id>
+                                                            <type>double</type>
+                                                        </input>
+                                                    </inputs>
+                                                    <code>
+                                                        <![CDATA[
+                                                        return Ka > 0.0;
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                </parameters>
+                                <correlations />
+                            </parameterSet>
+                        </parameterSetAnalyteGroup>
+                    </absorptionParameters>
+                </formulationAndRoute>
+            </formulationAndRoutes>
+            <timeConsiderations>
+                <halfLife>
+                    <unit>h</unit>
+                    <duration>
+                        <standardValue>14</standardValue>
+                    </duration>
+                    <multiplier>10</multiplier>
+                    <comments>
+                        <comment lang='en'>Steady-state reached after 4 half-lives</comment>
+                    </comments>
+                </halfLife>
+                <outdatedMeasure>
+                    <unit>d</unit>
+                    <duration>
+                        <standardValue>180</standardValue>
+                    </duration>
+                    <comments>
+                        <comment lang='en'>TDM values collected more than 180 days ago are not taken into account</comment>
+                    </comments>
+                </outdatedMeasure>
+            </timeConsiderations>
+            <comments/>
+        </drugModel>
+    </model>
