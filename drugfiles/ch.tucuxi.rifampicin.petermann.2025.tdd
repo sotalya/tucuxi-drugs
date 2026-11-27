@@ -51,7 +51,11 @@
             <description>
                 <desc lang='en'>A rifampicin model based on a Tanzanian (TuberXpert) and a South African (HR1) adult population. Dose ranges from 10-50 mg/kg from over 2 weeks, capturing non-linearity and autoinduction</desc>
             </description>
-            <references/>
+			<references>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1007/s40262-026-01674-w]]>
+                </reference>
+            </references>
         </study>
         <comments/>
     </head>
@@ -60,7 +64,8 @@
         <drugModelId>ch.tucuxi.rifampicin.petermann2025</drugModelId>
         <domain>
             <description>
-                <desc lang='en'>Tanzanian and South African adult patients treated with rifampicin for tuberculosis.</desc>
+                <desc lang='en'>Tanzanian and South African adult patients treated with rifampicin (10-50 mg/kg) for tuberculosis.</desc>
+                <desc lang='fr'>Patients adultes tanzaniens et sud-africains traités par rifampicine (10 à 50 mg/kg) pour une tuberculose.</desc>
             </description>
             <constraints />
         </domain>
