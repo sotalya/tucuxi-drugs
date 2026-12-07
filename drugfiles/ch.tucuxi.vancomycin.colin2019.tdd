@@ -841,19 +841,6 @@
                             <unit>l/h</unit>
                             <parameterValue>
                                 <standardValue>3.22</standardValue>
-                                <aprioriComputation>
-                                    <softFormula>
-                                        <inputs>
-                                        </inputs>
-                                        <code>
-                                            <![CDATA[
-                                            theta_q2 = 3.22;
-                                            return theta_q2;
-                                            ]]>
-                                        </code>
-                                    </softFormula>
-                                    <comments/>
-                                </aprioriComputation>
                             </parameterValue>
                             <bsv>
                                 <bsvType>none</bsvType>
