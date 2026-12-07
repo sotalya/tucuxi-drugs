@@ -45,13 +45,27 @@
         </drug>
         <study>
             <studyName>
-                <name lang='en'>TuberXpert-HR1</name>
+                <name lang='en'>Towards Model-Informed Precision Dosing of High-Dose Rifampicin: A Parsimonious Population Pharmacokinetic Model Capturing Saturation and Autoinduction in Tanzanian and South African Patients with Tuberculosis</name>
             </studyName>
             <studyAuthors>Petermann et al. 2025</studyAuthors>
             <description>
                 <desc lang='en'>A rifampicin model based on a Tanzanian (TuberXpert) and a South African (HR1) adult population. Dose ranges from 10-50 mg/kg from over 2 weeks, capturing non-linearity and autoinduction</desc>
             </description>
 			<references>
+                <reference type='bibtex'>
+                    <![CDATA[@Article{Petermann2026a,
+  author        = {Petermann, Yuan J. and Said, Bibie and Sariko, Margaretha L. and Thoma, Yann and Mpagama, Stellah G. and Csajka, Chantal and Guidi, Monia},
+  title         = {Towards Model-Informed Precision Dosing of High-Dose Rifampicin: A Parsimonious Population Pharmacokinetic Model Capturing Saturation and Autoinduction in Tanzanian and South African Patients with Tuberculosis},
+  journal       = {Clinical Pharmacokinetics},
+  year          = {2026},
+  month         = sep,
+  issn          = {1179-1926},
+  __markedentry = {[ythoma:6]},
+  abstract      = {Rifampicin, a cornerstone of tuberculosis treatment, exhibits complex pharmacokinetics with variable absorption, saturable elimination and time-dependent autoinduction, together with marked inter- and intra-individual variability in drug exposure. These properties challenge standard weight-based dosing and underscore the need for individualized strategies, particularly in high-burden settings like Tanzania. While therapeutic drug monitoring (TDM) supported by model-informed precision dosing (MIPD) is being implemented, few of the existing population pharmacokinetic (popPK) models includes Tanzanians and are parsimonious.},
+  refid         = {Petermann2026},
+  url           = {https://doi.org/10.1007/s40262-026-01674-w},
+}]]>
+                </reference>
                 <reference type='doi'>
                     <![CDATA[https://doi.org/10.1007/s40262-026-01674-w]]>
                 </reference>
