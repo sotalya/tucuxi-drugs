@@ -338,7 +338,12 @@
                                         </errorMessage>
                                         <operation>
                                             <softFormula>
-                                                <inputs />
+                                                <inputs>
+                                                    <input>
+                                                        <id>F</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
                                                 <code>
                                                     <![CDATA[
                                                     return F <= 1.0 && F > 0.0;
