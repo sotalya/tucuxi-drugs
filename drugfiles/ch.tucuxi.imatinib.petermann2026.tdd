@@ -47,24 +47,27 @@
         </drug>
         <study>
             <studyName>
-                <name lang='en'>Rifampicin Exposures and Clinical Outcomes: An Exploratory Analysis for the Determination of Therapeutic Drug Monitoring Efficacy Targets</name>
+                <name lang='en'>Optimizing imatinib sampling strategies through a population approach: a crucial step to model-informed precision dosing validation for point-of-care therapeutic drug monitoring</name>
             </studyName>
-            <studyAuthors>Petermann, Yuan J. and Said, Bibie and Sariko, Margaretha L. and Thoma, Yann and Mpagama, Stellah G. and Csajka, Chantal and Guidi, Monia</studyAuthors>
+            <studyAuthors>Pétermann, Yuan J. and Chen, Junrui and Alberi, Lavinia and Alexandra, Simon and Veuve, François and Choong, Eva and Thoma, Yann and Rigamonti, Roberto and Carvalho, Bruno Da Rocha and Carrara, Sandro and Girardin, François R. and Buclin, Thierry and Csajka, Chantal and Guidi, Monia</studyAuthors>
             <description>
-                <desc lang='en'>Based on Petermann et al. European Journal of Drug Metabolism and Pharmacokinetics 2025</desc>
-                <desc lang='fr'>Basé sur Petermann et al. European Journal of Drug Metabolism and Pharmacokinetics 2025</desc>
+                <desc lang='en'>Based on Petermann et al. BMC Pharmacology and Toxicology 2026</desc>
+                <desc lang='fr'>Basé sur Petermann et al. BMC Pharmacology and Toxicology 2026</desc>
             </description>
             <references>
                 <reference type='bibtex'>
-                    <![CDATA[@Article{Petermann2026,
-  author  = {Petermann, Yuan J. and Said, Bibie and Sariko, Margaretha L. and Thoma, Yann and Mpagama, Stellah G. and Csajka, Chantal and Guidi, Monia},
-  title   = {Rifampicin Exposures and Clinical Outcomes: An Exploratory Analysis for the Determination of Therapeutic Drug Monitoring Efficacy Targets},
-  journal = {European Journal of Drug Metabolism and Pharmacokinetics},
-  year    = {2026},
-  month   = aug,
-  issn    = {2107-0180},
-  refid   = {Petermann2026},
-  url     = {https://doi.org/10.1007/s13318-026-01029-7},
+                    <![CDATA[@Article{Petermann2026b,
+  author   = {Pétermann, Yuan J. and Chen, Junrui and Alberi, Lavinia and Alexandra, Simon and Veuve, François and Choong, Eva and Thoma, Yann and Rigamonti, Roberto and Carvalho, Bruno Da Rocha and Carrara, Sandro and Girardin, François R. and Buclin, Thierry and Csajka, Chantal and Guidi, Monia},
+  title    = {Optimizing imatinib sampling strategies through a population approach: a crucial step to model-informed precision dosing validation for point-of-care therapeutic drug monitoring},
+  journal  = {BMC Pharmacology and Toxicology},
+  year     = {2026},
+  volume   = {27},
+  number   = {1},
+  pages    = {139},
+  month    = jul,
+  issn     = {2050-6511},
+  refid    = {Pétermann2026},
+  url      = {https://doi.org/10.1186/s40360-026-01181-5},
 }
                                         ]]>
                 </reference>
