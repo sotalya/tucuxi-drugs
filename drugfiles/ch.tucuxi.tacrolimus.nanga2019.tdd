@@ -76,7 +76,7 @@
     </head>
     <drugModel>
         <drugId>tacrolimus</drugId>
-        <drugModelId>ch.tucuxi.tacrolimus.nanga.2019</drugModelId>
+        <drugModelId>ch.tucuxi.tacrolimus.nanga2019</drugModelId>
         <domain>
             <description>
                 <desc lang='en'>Patients treated with tacrolimus after kidney or liver transplantation, aged 0.3-68 years, weight 5-128 kg.</desc>
