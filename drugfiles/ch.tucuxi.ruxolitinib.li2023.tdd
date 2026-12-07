@@ -10,6 +10,16 @@
                 <date>2026-06-30</date>
                 <comments/>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2026-12-07</date>
+                <comments>
+                    <comment lang='en'>Added age as a covariate for domain constraints.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -58,7 +68,7 @@
     </head>
     <drugModel>
         <drugId>ruxolitinib</drugId>
-        <drugModelId>ch.tucuxi.ruxolitinib.Li2023</drugModelId>
+        <drugModelId>ch.tucuxi.ruxolitinib.li2023</drugModelId>
 		<domain>
             <description>
                 <desc lang='en'>Children with haemophagocytic lymphohistiocytosis (HLH) receiving oral ruxolitinib, with or without triazole antifungals and/or azithromycin.</desc>
@@ -75,7 +85,12 @@
                     </requiredCovariates>
                     <checkOperation>
                         <softFormula>
-                            <inputs />
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
                             <code>
                                 <![CDATA[
                                 return ((age >= 0) && (age <= 18));
@@ -89,6 +104,51 @@
             </constraints>
         </domain>
         <covariates>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>Age</name>
+                    <name lang='fr'>Âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Age of patient, in years</desc>
+                    <desc lang='fr'>Âge du patient, en années</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>30</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>1.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>The age shall be in the interval [0,18].</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 0) && (age <= 18));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
             <covariate>
                 <covariateId>bodyweight</covariateId>
                 <covariateName>
