@@ -77,7 +77,7 @@
     </head>
     <drugModel>
         <drugId>imatinib</drugId>
-        <drugModelId>ch.tucuxi.imatinib.petermann.2025</drugModelId>
+        <drugModelId>ch.tucuxi.imatinib.petermann2026</drugModelId>
         <domain>
             <description>
                 <desc lang='en'>Adult</desc>
