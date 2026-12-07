@@ -269,6 +269,12 @@
         </xs:sequence>
     </xs:complexType>
 
+    <xs:complexType name="translatedDescsOpt">
+        <xs:sequence>
+            <xs:element name="desc" type="translatedText" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+    </xs:complexType>
+
     <xs:complexType name="stdAprioriValue">
         <xs:sequence>
             <xs:element name="standardValue" type="xs:double" />
@@ -745,7 +751,7 @@
                     <xs:element name="analyteId" type="notEmptyString" />
                     <xs:element name="unit" type="unitType" />
                     <xs:element name="molarMass" type="valueAndUnit" />
-                    <xs:element name="description" type="translatedDescs" />
+                    <xs:element name="description" type="translatedDescsOpt" />
                     <xs:element ref="errorModel" />
                     <xs:element ref="comments" />
                 </xs:sequence>
