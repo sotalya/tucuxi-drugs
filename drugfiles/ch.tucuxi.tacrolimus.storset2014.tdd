@@ -78,7 +78,7 @@
     </head>
     <drugModel>
         <drugId>tacrolimus</drugId>
-        <drugModelId>ch.tucuxi.tacrolimus.storset2020</drugModelId>
+        <drugModelId>ch.tucuxi.tacrolimus.storset2014</drugModelId>
         <domain>
             <description>
                 <desc lang='en'>Adult patients treated with tacrolimus after kidney transplantation, aged 23-74 years, weight 50-121 kg.</desc>
