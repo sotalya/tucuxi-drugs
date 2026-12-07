@@ -572,7 +572,7 @@
                 <duration>
                     <standardValue>240</standardValue>
                 </duration>
-                <multiplier>8</multiplier>
+                <multiplier>10</multiplier>
                 <comments>
                     <comment lang='en'>Terminal (gamma) half-life, median 10 days. With a multiplier of 8 the steady-state horizon is about 1920 hours, consistent with the source simulations, which reached near-steady state around the 11th weekly dose.</comment>
                 </comments>
