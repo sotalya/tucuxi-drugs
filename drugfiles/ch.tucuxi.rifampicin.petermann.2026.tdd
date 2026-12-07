@@ -20,6 +20,16 @@
                     <comment lang='en'>Harmonized covariate settings.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2026-12-07</date>
+                <comments>
+                    <comment lang='en'>Changed the model ID and added the reference.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -75,7 +85,7 @@
     </head>
     <drugModel>
         <drugId>rifampicin</drugId>
-        <drugModelId>ch.tucuxi.rifampicin.petermann2025</drugModelId>
+        <drugModelId>ch.tucuxi.rifampicin.petermann2026</drugModelId>
         <domain>
             <description>
                 <desc lang='en'>Tanzanian and South African adult patients treated with rifampicin (10-50 mg/kg) for tuberculosis.</desc>
