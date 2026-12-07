@@ -10,6 +10,16 @@
                 <date>2025-07-23</date>
                 <comments/>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2026-12-07</date>
+                <comments>
+                    <comment lang='en'>Update the model ID to match the new version of the drugfile, removing the albumine covariate, and correcing an operation input for a domain constraint.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -66,7 +76,7 @@
     </head>
     <drugModel>
         <drugId>bictegravir</drugId>
-        <drugModelId>ch.tucuxi.bictegravir.thoueille2025</drugModelId>
+        <drugModelId>ch.tucuxi.bictegravir.ekobena2025</drugModelId>
         <domain>
             <description>
                 <desc lang='en'>Adult patients treated with bictegravir for HIV in the context of a multi-drug combo treatment, aged 18-85 years, weight 37-135 kg.</desc>
@@ -84,7 +94,12 @@
                     </requiredCovariates>
                     <checkOperation>
                         <softFormula>
-                            <inputs />
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
                             <code>
                                 <![CDATA[
                                 return ((age >= 18) && (age <= 85));
@@ -208,52 +223,6 @@
                             <code>
                                 <![CDATA[
                                 return (bodyweight > 0);
-                                ]]>
-                            </code>
-                        </softFormula>
-                        <comments/>
-                    </operation>
-                    <comments/>
-                </validation>
-                <comments/>
-            </covariate>
-            <covariate>
-                <covariateId>albumin</covariateId>
-                <covariateName>
-                    <name lang='en'>albumin concentration</name>
-                    <name lang='fr'>concentration d&apos;albumine</name>
-                </covariateName>
-                <description>
-                    <desc lang='en'>Patient&apos;s albumin concentration in g/L.</desc>
-                    <desc lang='fr'>Concentration d&apos;albumine du patient en g/L.</desc>
-                </description>
-                <unit>g/l</unit>
-                <covariateType>standard</covariateType>
-                <dataType>double</dataType>
-                <interpolationType>linear</interpolationType>
-                <refreshPeriod>
-                    <unit>d</unit>
-                    <value>1</value>
-                </refreshPeriod>
-                <covariateValue>
-                    <standardValue>45</standardValue>
-                </covariateValue>
-                <validation>
-                    <errorMessage>
-                        <text lang='en'>Albumin concentration must be between 28 and 55 g/L.</text>
-                        <text lang='fr'>La concentration d&apos;albumine du patient doit être comprise entre 28 et 55 g/L.</text>
-                    </errorMessage>
-                    <operation>
-                        <softFormula>
-                            <inputs>
-                                <input>
-                                    <id>albumin</id>
-                                    <type>double</type>
-                                </input>
-                            </inputs>
-                            <code>
-                                <![CDATA[
-                                return ((albumin >= 28) && (albumin <= 55));
                                 ]]>
                             </code>
                         </softFormula>
@@ -495,7 +464,12 @@
                                         </errorMessage>
                                         <operation>
                                             <softFormula>
-                                                <inputs />
+                                                <inputs>
+                                                    <input>
+                                                        <id>F</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
                                                 <code>
                                                     <![CDATA[
                                                     return F <= 1.0 && F > 0.0;
