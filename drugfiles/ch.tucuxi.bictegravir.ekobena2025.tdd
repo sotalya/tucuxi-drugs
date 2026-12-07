@@ -17,7 +17,7 @@
                 <email>yann.thoma@heig-vd.ch</email>
                 <date>2026-12-07</date>
                 <comments>
-                    <comment lang='en'>Update the model ID to match the new version of the drugfile, removing the albumine covariate, and correcing an operation input for a domain constraint.</comment>
+                    <comment lang='en'>Update the model ID to match the new version of the drugfile, removing the albumine covariate, and correcting an operation input for a domain constraint.</comment>
                 </comments>
             </revision>
         </revisions>
