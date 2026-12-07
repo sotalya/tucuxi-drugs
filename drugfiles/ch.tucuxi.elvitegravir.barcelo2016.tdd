@@ -10,6 +10,16 @@
                 <date>2025-07-29</date>
                 <comments/>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2026-12-07</date>
+                <comments>
+                    <comment lang='en'>Modified a covariate: Atazanavir -> comed_atazanavir.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -65,12 +75,12 @@
         </domain>
         <covariates>
             <covariate>
-                <covariateId>Atazanavir</covariateId>
+                <covariateId>comed_atazanavir</covariateId>
                 <covariateName>
-                    <name lang='en'>Atazanavir</name>
+                    <name lang='en'>Comedication of Atazanavir</name>
                 </covariateName>
                 <description>
-                    <desc lang='en'>Atazanavir </desc>
+                    <desc lang='en'>Comedication of Atazanavir </desc>
                 </description>
                 <unit>-</unit>
                 <covariateType>standard</covariateType>
@@ -87,13 +97,13 @@
                         <softFormula>
                             <inputs>
                                 <input>
-                                    <id>Atazanavir</id>
+                                    <id>comed_atazanavir</id>
                                     <type>int</type>
                                 </input>
                             </inputs>
                             <code>
                                 <![CDATA[
-                                return ((Atazanavir>= 0.0) && (Atazanavir<= 1.0));
+                                return ((comed_atazanavir>= 0.0) && (comed_atazanavir<= 1.0));
                                 ]]>
                             </code>
                         </softFormula>
@@ -186,13 +196,13 @@
                                     <softFormula>
                                         <inputs>
                                             <input>
-                                                <id>Atazanavir</id>
+                                                <id>comed_atazanavir</id>
                                                 <type>double</type>
                                             </input>
                                         </inputs>
                                         <code>
                                             <![CDATA[
-                                            TVCL = 7.6 * (1-0.35*Atazanavir);                                              
+                                            TVCL = 7.6 * (1-0.35*comed_atazanavir);                                              
                                             return TVCL;
                                             ]]>
                                         </code>
