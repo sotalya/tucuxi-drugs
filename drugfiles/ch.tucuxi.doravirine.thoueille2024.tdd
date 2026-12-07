@@ -57,7 +57,7 @@
     </head>
     <drugModel>
         <drugId>doravirine</drugId>
-        <drugModelId>ch.tucuxi.doravirine.thoueille2023</drugModelId>
+        <drugModelId>ch.tucuxi.doravirine.thoueille2024</drugModelId>
         <domain>
             <description>
                 <desc lang='en'>Patients adultes vivant avec le VIH traités par doravirine, âgés de 18 à 80 ans.</desc>
@@ -73,7 +73,12 @@
                     </requiredCovariates>
                     <checkOperation>
                         <softFormula>
-                            <inputs />
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
                             <code>
                                 <![CDATA[
                                 return ((age >= 18) && (age <= 80));
@@ -404,7 +409,12 @@
                                         </errorMessage>
                                         <operation>
                                             <softFormula>
-                                                <inputs />
+                                                <inputs>
+                                                    <input>
+                                                        <id>F</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
                                                 <code>
                                                     <![CDATA[
                                                     return F <= 1.0 && F > 0.0;
