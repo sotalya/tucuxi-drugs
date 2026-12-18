@@ -106,7 +106,7 @@
                         <softFormula>
                             <inputs>
                                 <input>
-                                    <id>bodyweight</id>
+                                    <id>age</id>
                                     <type>double</type>
                                 </input>
                             </inputs>
