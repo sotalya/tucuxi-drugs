@@ -151,13 +151,13 @@
                             <text lang='fr'>L&apos;étude est basée sur une population ayant une clairance de la créatinine comprise entre 16 et 120 mL/min.</text>
                         </errorMessage>
                         <requiredCovariates>
-                            <covariateId>bodyweight</covariateId>
+                            <covariateId>clcr</covariateId>
                         </requiredCovariates>
                         <checkOperation>
                             <softFormula>
                                 <inputs>
                                     <input>
-                                        <id>bodyweight</id>
+                                        <id>clcr</id>
                                         <type>double</type>
                                     </input>
                                 </inputs>
