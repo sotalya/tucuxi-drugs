@@ -1004,7 +1004,7 @@
                                             
                                             
                                             
-                                            TVV = theta_V * Math.pow(BW / 50, theta_BW) ;
+                                            TVV = theta_V * Math.pow(bodyweight / 50, theta_bodyweight) ;
                                             
                                             
                                             
