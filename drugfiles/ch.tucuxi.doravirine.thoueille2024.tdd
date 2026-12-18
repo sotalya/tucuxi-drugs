@@ -10,42 +10,62 @@
                 <date>2025-07-14</date>
                 <comments/>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-26</date>
+                <comments>
+                    <comment lang='en'>Added DOI reference. Harmonized covariate settings.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
         <drug>
             <atcs>
-                <atc>‎J05AG06‎</atc>
+                <atc>J05AG06</atc>
             </atcs>
             <activeSubstances>
                 <activeSubstance>doravirine</activeSubstance>
             </activeSubstances>
             <drugName>
                 <name lang='en'>Doravirine</name>
+                <name lang='fr'>Doravirine</name>
             </drugName>
             <drugDescription>
                 <desc lang='en'>Doravirine is a non-nucleosidic reverse transcriptase inhibitor, mostly used in combination with other antiretroviral agents in the therapy of human immunodeficiency virus (HIV) infection. Its clinical antiviral efficacy is considered driven by the maintenance of circulating concentrations above a multiple of the in vitro IC50 (12nM = 5.1 µg/L in T lymphoid cells when extrapolated to 100% normal human serum). It has a good toleability, with neuropsychiatric events expected in case of marked overexposure. As it as substrate of CYP3A4, CYP3A4-inducers are susceptible to compromise its efficacy, and CYP3A4-inhibitors to increase circulating exposure.</desc>
+                <desc lang='fr'>La doravirine est un inhibiteur non nucléosidique de la transcriptase inverse, principalement utilisé en association avec d’autres antirétroviraux dans le traitement de l’infection par le virus de l’immunodéficience humaine (VIH). Son efficacité antivirale clinique est considérée comme dépendante du maintien de concentrations circulantes supérieures à un multiple de l’IC50 in vitro (12 nM = 5,1 µg/L dans les cellules T lymphoïdes lorsqu’extrapolé à 100 % de sérum humain normal). Elle présente une bonne tolérabilité, des effets neuropsychiatriques étant attendus en cas de surexposition marquée. Étant un substrat du CYP3A4, les inducteurs du CYP3A4 peuvent compromettre son efficacité, et les inhibiteurs du CYP3A4 peuvent augmenter l’exposition circulante.</desc>
             </drugDescription>
             <tdmStrategy>
-                <text lang='en'>In biochemical assays, doravirine was found to display a 95%
-                                                                                inhibitory concentration of 8 ng/mL.. However, a clinical minimum trough concentration  (ie, 230 ng/mL) has been suggested based on efficacy and safety trials. This value corresponded to the 10th percentile of doravirine trough concentrations reported in phase III trials and was set as a conservative lower bound for efficacy for a daily dose of doravirine of 100 mg.</text>
+                <text lang='en'>In biochemical assays, doravirine was found to display a 95% inhibitory concentration of 8 ng/mL.. However, a clinical minimum trough concentration  (ie, 230 ng/mL) has been suggested based on efficacy and safety trials. This value corresponded to the 10th percentile of doravirine trough concentrations reported in phase III trials and was set as a conservative lower bound for efficacy for a daily dose of doravirine of 100 mg.</text>
+                <text lang='fr'>Dans des tests biochimiques, il a été trouvé que la doravirine présentait une concentration inhibitrice à 95 % de 8 ng/mL. Cependant, une concentration résiduelle minimale clinique (c’est-à-dire 230 ng/mL) a été suggérée sur la base des essais d’efficacité et de sécurité. Cette valeur correspondait au 10ᵉ percentile des concentrations résiduelles de doravirine rapportées lors des essais de phase III et a été fixée comme limite inférieure prudente pour l’efficacité pour une dose quotidienne de doravirine de 100 mg.</text>
             </tdmStrategy>
         </drug>
         <study>
             <studyName>
                 <name lang='en'>Population pharmacokinetic analysis of doravirine in real-world people with HIV</name>
             </studyName>
-            <studyAuthors>Thoueille P, Delarive L, Cavassini M, Buclin T, Decosterd LA, Marzolini C, Girardin FR, Guidi M; Swiss HIV Cohort Study</studyAuthors>
+            <studyAuthors>Thoueille P., Delarive L., Cavassini M., Buclin T., Decosterd L.A., Marzolini C., Girardin F.R., Guidi M.; Swiss HIV Cohort Study</studyAuthors>
             <description>
                 <desc lang='en'>A total of 174 doravirine concentrations measured in 146 PWH followed up in the therapeutic drug monitoring (TDM) program at the University Hospital of Lausanne (Switzerland) between 2019 and 2023 were included in the analysis.</desc>
             </description>
-			<references>
+            <references>
                 <reference type='bibtex'>
-                    <![CDATA[@article{Thoueille2024,
-                        author = {Thoueille, P and Delarive, L and Cavassini, M and Buclin, T and Decosterd, LA and Marzolini, C and Girardin, FR and Guidi, M and {Swiss HIV Cohort Study}},
-                        title = {Population pharmacokinetic analysis of doravirine in real-world people with HIV},
-                        journal = {British Journal of Clinical Pharmacology}, year = {2024}, volume = {90}, pages = {1058--1065},
-                        doi = {10.1111/bcp.15975}
+                    <![CDATA[@article{RN864,
+                             author = {Thoueille, Paul and Delarive, Luc and Cavassini, Matthias and Buclin, Thierry and Decosterd, Laurent A. and Marzolini, Catia and Girardin, François R. and Guidi, Monia and Study, The Swiss HIV Cohort},
+                             title = {Population pharmacokinetic analysis of doravirine in real-world people with HIV},
+                             journal = {British Journal of Clinical Pharmacology},
+                             volume = {90},
+                             number = {4},
+                             pages = {1058-1065},
+                             abstract = {Aims The pharmacokinetics of doravirine has been studied in clinical trials but not in real-world settings. Our study aims to characterize and identify factors influencing doravirine (a CYP3A4 substrate) pharmacokinetics in real-world people with HIV (PWH). Methods A total of 174 doravirine concentrations measured in 146 PWH followed up in the therapeutic drug monitoring (TDM) program at the University Hospital of Lausanne (Switzerland) between 2019 and 2023 were included in the analysis. Demographic data, clinical information and comedications were recorded during the routine SHCS visits (every 3–6 months). Population pharmacokinetic analysis and Monte Carlo simulations to investigate the clinical significance of the covariates retained in the final model were performed using NONMEM. Results A one-compartment model with first-order absorption and linear elimination best described doravirine pharmacokinetics. Potent CYP3A4 inhibitors and, to a lesser extent age, were the only tested covariates to significantly impact doravirine clearance (CL). Potent CYP3A4 inhibitors reduced CL by 50%, and a 30% decrease in CL was observed in an 80-year-old compared with a 55-year-old PWH. The effect of potent CYP3A4 inhibitors was prominent, explaining 59% of between-subject variability in CL. Model-based simulations predicted 2.8-fold and 1.6-fold increases in median steady-state trough and maximum doravirine concentrations, respectively, when a potent CYP3A4 inhibitor was co-administered. Conclusions Our findings show that potent CYP3A4 inhibitors and age influence doravirine pharmacokinetics. However, given the good tolerability of doravirine, dosing adjustment of doravirine is probably not mandatory in those situations. TDM remains useful essentially in specific clinical situations, such as hepatic impairment, suspected nonadherence or pregnancy.},
+                             ISSN = {0306-5251},
+                             DOI = {https://doi.org/10.1111/bcp.15975},
+                             url = {https://bpspubs.onlinelibrary.wiley.com/doi/abs/10.1111/bcp.15975},
+                             year = {2024},
+                             type = {Journal Article}
                     }]]>
                 </reference>
                 <reference type='doi'>
@@ -60,13 +80,15 @@
         <drugModelId>ch.tucuxi.doravirine.thoueille2024</drugModelId>
         <domain>
             <description>
-                <desc lang='en'>Patients adultes vivant avec le VIH traités par doravirine, âgés de 18 à 80 ans.</desc>
+                <desc lang='en'>Adult patients treated with doravirine for HIV,  aged 18-80 years, weight 39-125kg.</desc>
+                <desc lang='fr'>Patients adultes traités par doravirine pour le VIH, âgés de 18 à 80 ans, pesant de 39 à 125 kg.</desc>
             </description>
             <constraints>
                 <constraint>
                     <constraintType>hard</constraintType>
                     <errorMessage>
-                        <text lang='en'>The age shall be between 18 and 80 years</text>
+                        <text lang='en'>The study includes a population aged from 18 to 80 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 18 à 80 ans.</text>
                     </errorMessage>
                     <requiredCovariates>
                         <covariateId>age</covariateId>
@@ -89,6 +111,33 @@
                     </checkOperation>
                     <comments/>
                 </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 39 and 125 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 39 et 125 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 39) && (bodyweight <= 125));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
             </constraints>
         </domain>
         <covariates>
@@ -99,8 +148,8 @@
                     <name lang='fr'>Age</name>
                 </covariateName>
                 <description>
-                    <desc lang='en'>Age of the patient, in years</desc>
-                    <desc lang='fr'>Âge du patient, en années</desc>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
                 </description>
                 <unit>y</unit>
                 <covariateType>ageInYears</covariateType>
@@ -111,7 +160,8 @@
                 </covariateValue>
                 <validation>
                     <errorMessage>
-                        <text lang='en'>The age shall be in the interval [18,80].</text>
+                        <text lang='en'>Age must be between positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
                     </errorMessage>
                     <operation>
                         <softFormula>
@@ -123,7 +173,7 @@
                             </inputs>
                             <code>
                                 <![CDATA[
-                                return ((age >= 18) && (age <= 80));
+                                return (age > 0);
                                 ]]>
                             </code>
                         </softFormula>
@@ -134,12 +184,14 @@
                 <comments/>
             </covariate>
             <covariate>
-                <covariateId>Inhibitor</covariateId>
+                <covariateId>comed_CYP_inhib</covariateId>
                 <covariateName>
-                    <name lang='en'>Inhibitor</name>
+                    <name lang='en'>CYP3A4 inhibitor co-administration</name>
+                    <name lang='fr'>co-administration d&apos;inhibiteur CYP3A4</name>
                 </covariateName>
                 <description>
-                    <desc lang='en'>CYP3A inhibitor</desc>
+                    <desc lang='en'>It indicates if the patient receives a CYP3A4 inhibitor co-administration (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit un inhibiteur CYP3A4 (=1), ou non (=0). La valeur par défaut est 0.</desc>
                 </description>
                 <unit>-</unit>
                 <covariateType>standard</covariateType>
@@ -150,19 +202,20 @@
                 </covariateValue>
                 <validation>
                     <errorMessage>
-                        <text lang='en'>Inhibitor should be 0 or 1</text>
+                        <text lang='en'>CYP3A4 inhibitor co-administration must be 0 or 1.</text>
+                        <text lang='fr'>La co-administration d&apos;inhibiteur CYP3A4 doit être 0 ou 1.</text>
                     </errorMessage>
                     <operation>
                         <softFormula>
                             <inputs>
                                 <input>
-                                    <id>Inhibitor</id>
+                                    <id>comed_CYP_inhib</id>
                                     <type>int</type>
                                 </input>
                             </inputs>
                             <code>
                                 <![CDATA[
-                                return ((Inhibitor>= 0.0) && (Inhibitor<= 1.0));
+                                return ((comed_CYP_inhib >= 0) && (comed_CYP_inhib <= 1));
                                 ]]>
                             </code>
                         </softFormula>
@@ -170,10 +223,53 @@
                     </operation>
                     <comments/>
                 </validation>
-                <comments>
-                    <comment lang='en'>
-                    </comment>
-                </comments>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>76</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
             </covariate>
         </covariates>
         <activeMoieties>
@@ -258,13 +354,14 @@
                                                 <type>double</type>
                                             </input>
                                             <input>
-                                                <id>Inhibitor</id>
+                                                <id>comed_CYP_inhib</id>
                                                 <type>double</type>
                                             </input>
                                         </inputs>
                                         <code>
                                             <![CDATA[
-                                            TVCL = 3.98 * (1-0.502*Inhibitor)*(1 - 0.67*(age - 55)/55);                                               return TVCL;
+                                            TVCL = 3.98*(1-0.502*comed_CYP_inhib)*(1-0.67*(age-55)/55);
+                                            return TVCL;
                                             ]]>
                                         </code>
                                     </softFormula>
@@ -404,8 +501,7 @@
                                     </bsv>
                                     <validation>
                                         <errorMessage>
-                                            <text lang='fr'>
-                                            </text>
+                                            <text lang='en'>Error in PK parameter (F).</text>
                                         </errorMessage>
                                         <operation>
                                             <softFormula>
@@ -439,8 +535,7 @@
                                         </bsv>
                                         <validation>
                                             <errorMessage>
-                                                <text lang='fr'>
-                                                </text>
+                                                <text lang='en'>Error in PK parametre (Ka).</text>
                                             </errorMessage>
                                             <operation>
                                                 <softFormula>
