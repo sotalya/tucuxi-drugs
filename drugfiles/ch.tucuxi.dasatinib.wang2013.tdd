@@ -10,6 +10,16 @@
                 <date>2025-07-29</date>
                 <comments/>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-26</date>
+                <comments>
+                    <comment lang='en'>Added DOI &amp; BibTex references.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -22,31 +32,40 @@
             </activeSubstances>
             <drugName>
                 <name lang='en'>Dasatinib</name>
+                <name lang='fr'>Dasatinib</name>
             </drugName>
             <drugDescription>
                 <desc lang='en'>Dasatinib is a prototypic short half-life tyrosine kinase inhibitor.</desc>
+                <desc lang='fr'>Le dasatinib est un inhibiteur de tyrosine kinase prototype à courte demi‑vie.</desc>
             </drugDescription>
             <tdmStrategy>
                 <text lang='en'>For dasatinib, TDM could be especially useful to prevent excessive toxicity. The recommended Cmin threshold for toxicity is ≤ 2.5 ng/mL
-                                and for patients aged over 50, a threshold Cmin ≤ 1.5 ng/mL could help prevent pleural effusion. A target Cmax of ≥ 50 ng/mL could be used to reduce the risk of resistance.</text>
+                                                                and for patients aged over 50, a threshold Cmin ≤ 1.5 ng/mL could help prevent pleural effusion. A target Cmax of ≥ 50 ng/mL could be used to reduce the risk of resistance.</text>
+                <text lang='fr'>Pour le dasatinib, la TDM pourrait être particulièrement utile pour prévenir une toxicité excessive. Le seuil recommandé de Cmin pour la toxicité est ≤ 2,5 ng/mL.</text>
             </tdmStrategy>
         </drug>
         <study>
             <studyName>
                 <name lang='en'>Differential effects of dosing regimen on the safety and efficacy of dasatinib: retrospective exposure– response analysis of a Phase III study</name>
             </studyName>
-            <studyAuthors>Wang X, Roy A, Hochhaus A, Kantarjian HM, Chen TT, Shah NP.</studyAuthors>
+            <studyAuthors>Wang X., Roy A., Hochhaus A., Kantarjian H.M., Chen T.T., Shah N.P.</studyAuthors>
             <description>
                 <desc lang='en'>Dasatinib exposure in patients with chronic myeloid leukemia in chronic phase was determined by population pharmacokinetic analysis of data from seven dasatinib clinical studies (N = 981), including the Phase III dose-optimization study (n = 567).</desc>
             </description>
             <references>
                 <reference type='bibtex'>
                     <![CDATA[@article{Wang2013,
-                        author = {Wang, X and Roy, A and Hochhaus, A and Kantarjian, HM and Chen, TT and Shah, NP},
-                        title = {Differential effects of dosing regimen on the safety and efficacy of dasatinib: retrospective exposure-response analysis of a Phase III study},
-                        journal = {Clinical Pharmacology: Advances and Applications}, year = {2013}, volume = {5}, pages = {85--97},
-                        doi = {10.2147/CPAA.S42796}
-                    }]]>
+                                          title = {Differential effects of dosing regimen on the safety and efficacy of dasatinib: retrospective exposure–response analysis of a Phase III study},
+                                          journal = {Clinical Pharmacology: Advances and Applications},
+                                          volume = {5},
+                                          pages = {85–97},
+                                          year = {2013},
+                                          doi = {10.2147/cpaa.s42796},
+                                          url = {https://doi.org/10.2147/cpaa.s42796},
+                                          author = {Xiaoning Wang and Amit Roy and Andreas Hochhaus and Hagop M. Kantarjian and Tai-Tsang Chen and Neil P. Shah},
+                                          keywords = {Dasatinib, Chronic Myeloid Leukemia, Dosing Regimen, Safety, Efficacy, Exposure–Response},
+                                          abstract = {Dasatinib is a prototypic short half-life BCR-ABL1 tyrosine kinase inhibitor. The recommended dose of dasatinib for chronic myeloid leukemia in chronic phase was changed from 70 mg twice daily to 100 mg once daily following a Phase III dose-optimization study. To better understand the superior benefit–risk profile of dasatinib 100 mg once daily, exposure–response was characterized for efficacy (major cytogenetic response) and safety (pleural effusion).}
+                                        }]]>
                 </reference>
                 <reference type='doi'>
                     <![CDATA[https://doi.org/10.2147/CPAA.S42796]]>
@@ -60,11 +79,87 @@
         <drugModelId>ch.tucuxi.dasatinib.wang2013</drugModelId>
         <domain>
             <description>
-                <desc lang='en'>Patients with CML (15–180 mg once daily, 25–120 mg twice daily, and 70 mg twice daily). Patients 15-86 years old.</desc>
+                <desc lang='en'>Patients treated with dasatinib for chronic myeloid leukemia, aged 15-86 years.</desc>
+                <desc lang='fr'>Patients traités par dasatinib pour une leucémie myéloïde chronique, âgés de 15 à 86 ans.</desc>
             </description>
-            <constraints />
-        </domain>
-        <covariates />
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 15 to 86 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 15 à 86 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age <= 15) && (age >=  86));
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </checkOperation>
+                        <comments/>
+                    </constraint>
+                </constraints>
+            </domain>
+        <covariates>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>50</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
         <activeMoieties>
             <activeMoiety>
                 <activeMoietyId>dasatinib</activeMoietyId>
@@ -340,8 +435,7 @@
                                     </bsv>
                                     <validation>
                                         <errorMessage>
-                                            <text lang='fr'>
-                                            </text>
+                                            <text lang='en'>Error in PK parameter (F).</text>
                                         </errorMessage>
                                         <operation>
                                             <softFormula>
@@ -354,80 +448,79 @@
                                                 <code>
                                                     <![CDATA[
                                                     return F <= 1.0 && F > 0.0;
-                                                        ]]>
-                                                    </code>
-                                                </softFormula>
-                                                <comments/>
-                                            </operation>
+                                                    ]]>
+                                                </code>
+                                            </softFormula>
                                             <comments/>
-                                        </validation>
+                                        </operation>
                                         <comments/>
-                                    </parameter>
-                                    <parameter>
-                                        <parameterId>Ka</parameterId>
-                                        <unit>h-1</unit>
-                                        <parameterValue>
-                                            <standardValue>2.1</standardValue>
-                                        </parameterValue>
-                                        <bsv>
-                                            <bsvType>exponential</bsvType>
-                                            <stdDevs>
-                                                <stdDev>1</stdDev>
-                                            </stdDevs>
-                                        </bsv>
-                                        <validation>
-                                            <errorMessage>
-                                                <text lang='fr'>
-                                                </text>
-                                            </errorMessage>
-                                            <operation>
-                                                <softFormula>
-                                                    <inputs>
-                                                        <input>
-                                                            <id>Ka</id>
-                                                            <type>double</type>
-                                                        </input>
-                                                    </inputs>
-                                                    <code>
-                                                        <![CDATA[
-                                                        return Ka > 0.0;
-                                                        ]]>
-                                                    </code>
-                                                </softFormula>
-                                                <comments/>
-                                            </operation>
+                                    </validation>
+                                    <comments/>
+                                </parameter>
+                                <parameter>
+                                    <parameterId>Ka</parameterId>
+                                    <unit>h-1</unit>
+                                    <parameterValue>
+                                        <standardValue>2.1</standardValue>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>exponential</bsvType>
+                                        <stdDevs>
+                                            <stdDev>1</stdDev>
+                                        </stdDevs>
+                                    </bsv>
+                                    <validation>
+                                        <errorMessage>
+                                            <text lang='en'>Error in PK parameter (Ka).</text>
+                                        </errorMessage>
+                                        <operation>
+                                            <softFormula>
+                                                <inputs>
+                                                    <input>
+                                                        <id>Ka</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
+                                                <code>
+                                                    <![CDATA[
+                                                    return Ka > 0.0;
+                                                    ]]>
+                                                </code>
+                                            </softFormula>
                                             <comments/>
-                                        </validation>
+                                        </operation>
                                         <comments/>
-                                    </parameter>
-                                </parameters>
-                                <correlations />
-                            </parameterSet>
-                        </parameterSetAnalyteGroup>
-                    </absorptionParameters>
-                </formulationAndRoute>
-            </formulationAndRoutes>
-            <timeConsiderations>
-                <halfLife>
-                    <unit>h</unit>
-                    <duration>
-                        <standardValue>2.93</standardValue>
-                    </duration>
-                    <multiplier>33</multiplier>
-                    <comments>
-                        <comment lang='en'>The half-life mentioned by the manufacturer is 5-6h.  2.93 h based on PK parameters.</comment>
-                    </comments>
-                </halfLife>
-                <outdatedMeasure>
-                    <unit>d</unit>
-                    <duration>
-                        <standardValue>100</standardValue>
-                    </duration>
-                    <comments>
-                        <comment lang='en'>After 3 months, the past TDM values can be neglected</comment>
-                    </comments>
-                </outdatedMeasure>
-            </timeConsiderations>
-            <comments/>
-        </drugModel>
-    </model>
+                                    </validation>
+                                    <comments/>
+                                </parameter>
+                            </parameters>
+                            <correlations />
+                        </parameterSet>
+                    </parameterSetAnalyteGroup>
+                </absorptionParameters>
+            </formulationAndRoute>
+        </formulationAndRoutes>
+        <timeConsiderations>
+            <halfLife>
+                <unit>h</unit>
+                <duration>
+                    <standardValue>2.93</standardValue>
+                </duration>
+                <multiplier>33</multiplier>
+                <comments>
+                    <comment lang='en'>The half-life mentioned by the manufacturer is 5-6h.  2.93 h based on PK parameters.</comment>
+                </comments>
+            </halfLife>
+            <outdatedMeasure>
+                <unit>d</unit>
+                <duration>
+                    <standardValue>100</standardValue>
+                </duration>
+                <comments>
+                    <comment lang='en'>After 3 months, the past TDM values can be neglected</comment>
+                </comments>
+            </outdatedMeasure>
+        </timeConsiderations>
+        <comments/>
+    </drugModel>
+</model>
