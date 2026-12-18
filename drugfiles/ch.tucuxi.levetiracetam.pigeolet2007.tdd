@@ -1,0 +1,957 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Anne Ravix</revisionAuthorName>
+                <institution>Center for Research and Innovation in Clinical Pharmaceutical Sciences, Lausanne University Hospital (CHUV), Switzerland</institution>
+                <email>anne.ravix@chuv.ch</email>
+                <date>2022-10-07</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-27</date>
+                <comments>
+                    <comment lang='en'>Added DOI reference. Harmonized covariates settings.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>N03AX14</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>levetiracetam</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Levetiracetam</name>
+                <name lang='fr'>Lévétiracétam</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Levetiracetam is a nootropic and anticonvulsant drug from the pyrrolidine family. It is mainly used in combination with other anticonvulsants, particularly lamotrigine. The impressive results in certain partial epilepsies refractory to other treatments, as well as in bipolar disorder, have accelerated the prescription of this molecule.</desc>
+                <desc lang='fr'>Le lévétiracétam est un médicament nootrope et anticonvulsivant de la famille des pyrrolidines. Il est principalement utilisé en association avec d&apos;autres anticonvulsivants, notamment la lamotrigine. Les résultats impressionnants sur certaines épilepsies partielles réfractaires à d&apos;autres traitements, ainsi que sur le trouble bipolaire, ont accéléré la diffusion de la prescription de cette molécule.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>To be determined.</text>
+                <text lang='fr'>À déterminer.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population Pharmacokinetics of Levetiracetam in Japanese and Western Adults</name>
+            </studyName>
+            <studyAuthors>Etienne Pigeolet, Philippe Jacqmin, Maria-Laura Sargentini-Maier and Armel Stockis</studyAuthors>
+            <description>
+                <desc lang='en'>Objective: To assess the population pharmacokinetics of levetiracetam, a secondgeneration
+                                                                                                                                                                                    antiepileptic drug, in adult Japanese and Western populations.
+                    
+                                                                                                                                                                                    Conclusions: Population pharmacokinetic analysis points to the absence of ethnic
+                                                                                                                                                                                    differences in the pharmacokinetics of levetiracetam between Japanese and Western
+                                                                                                                                                                                    populations, other than those arising from bodyweight differences. Small,
+                                                                                                                                                                                    clinically non-relevant differences between individual demographic characteristics
+                                                                                                                                                suggest that dose adjustment is usually not necessary.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Pigeolet2007,
+                                                              title = {Population pharmacokinetics of levetiracetam in Japanese and Western adults},
+                                                              journal = {Clinical Pharmacokinetics},
+                                                              volume = {46},
+                                                              number = {6},
+                                                              pages = {503–512},
+                                                              year = {2007},
+                                                              doi = {10.2165/00003088-200746060-00004},
+                                                              url = {https://doi.org/10.2165/00003088-200746060-00004},
+                                                              author = {Etienne Pigeolet and Philippe Jacqmin and Maria-Laura Sargentini-Maier and Armel Stockis},
+                                                              keywords = {Levetiracetam, Population Pharmacokinetics, Japanese Adults, Western Adults, Ethnic Differences, Body Weight, Creatinine Clearance, Enzyme Inducers, Valproic Acid},
+                                                              abstract = {Objective: To assess the population pharmacokinetics of levetiracetam, a second-generation antiepileptic drug, in adult Japanese and Western populations. Methods: Data were pooled from ten matched clinical trials conducted in Japan and in Europe and the USA, in which levetiracetam was administered orally to healthy subjects and subjects with epilepsy. Overall, 5408 plasma concentrations were available from 524 subjects in six clinical pharmacology studies and two confirmatory and two long-term safety studies of add-on treatment for partial epilepsy. A one-compartment open model with first-order absorption and elimination was fitted to the plasma concentrations using nonlinear mixed-effects modelling with first-order estimation. Results: Ethnicity had no statistically significant effect on the pharmacokinetics of levetiracetam in the presence of the other covariates. Bodyweight, sex, creatinine clearance and concomitant intake of enzyme inducers or valproic acid had a statistically significant effect on apparent plasma clearance of levetiracetam. Bodyweight, disease and valproic acid had a statistically significant effect on the volume of distribution. Levetiracetam exposure (the area under the plasma concentration-time curve over the 12-hour dosing interval at steady state) was 12% higher in females than in males. Decreasing bodyweight from 70kg to 40kg was predicted to increase exposure by 16%, while halving creatinine clearance was predicted to increase exposure by 10%. Enzyme inducers reduced exposure by 8%, while valproic acid resulted in a 23% increase in exposure. The latter effect was assumed to arise from the known association between valproic acid and increased body fat, since levetiracetam is negligibly metabolised by cytochrome P450 enzymes. Conclusions: Population pharmacokinetic analysis points to the absence of ethnic differences in the pharmacokinetics of levetiracetam between Japanese and Western populations, other than those arising from bodyweight differences. Small, clinically non-relevant differences between individual demographic characteristics suggest that dose adjustment is usually not necessary.}
+                                                            }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.2165/00003088-200746060-00004]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>levetiracetam</drugId>
+        <drugModelId>ch.tucuxi.levetiracetam.pigeolet2007</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Japanese patients, both healthy and suffering from epilepsy, treated with levetiracetam, aged 16-72 year, weight 40-142 kg, creatinine clearance 49-257 mL/min.</desc>
+                <desc lang='fr'>Patients japonais, à la fois sains et atteints d’épilepsie, traités par lévétiracétam, âgés de 16 à 72 ans, pesant de 40 à 142 kg, avec une clairance de la créatinine comprise entre 49 et 257 mL/min.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 16 to 72 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 16 à 72 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 16) && (age <= 72));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 40 and 142 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 40 et 142 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 40) && (bodyweight <= 142));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population with creatinine clearance between 49 and 257 mL/min.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population ayant une clairance de la créatinine comprise entre 49 et 257 mL/min.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>clcr</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>clcr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((clcr >= 49) && (clcr <= 257));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>sex</covariateId>
+                <covariateName>
+                    <name lang='en'>sex</name>
+                    <name lang='fr'>sexe</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is a male (=0), a female (=1), or unknown (=0.5). The default value is 0.5.</desc>
+                    <desc lang='fr'>Cela indique si le patien est un homme (=0), une femme (=1), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
+                </description>
+                <unit>
+                </unit>
+                <covariateType>sex</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Sex must be 0, 0.5, or 1.</text>
+                        <text lang='fr'>Le sexe doit être 0, 0.5 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>sex</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((sex == 0) || (sex == 0.5) || (sex == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>70</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>clcr</covariateId>
+                <covariateName>
+                    <name lang='en'>creatinine clearance</name>
+                    <name lang='fr'>clairance de la créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s creatinine clearance in mL/min.</desc>
+                    <desc lang='fr'>Clairance de la créatinine du patient en mL/min.</desc>
+                </description>
+                <unit>ml/min</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>110</standardValue>
+                    <aprioriComputation>
+                        <hardFormula>eGFR_CockcroftGaultGeneral</hardFormula>
+                        <comments/>
+                    </aprioriComputation>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Creatinine clearance must be positive.</text>
+                        <text lang='fr'>La clairance de la créatinine doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>clcr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (clcr >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>comed_aed</covariateId>
+                <covariateName>
+                    <name lang='en'>enzyme inducing AEDs co-administration</name>
+                    <name lang='fr'>co-administration d&apos;inducteurs enzymatiques d&apos;AEDs</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient receives an enzyme inducing AEDs co-administration (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit des inducteurs enzymatiques d&apos;AEDs (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Enzyme inducing AEDs co-administration must be 0 or 1.</text>
+                        <text lang='fr'>La co-administration d&apos;inducteurs enzymatiques d&apos;AEDs doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_aed</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((comed_aed == 0.0) || (comed_aed == 1.0));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>comed_vpa</covariateId>
+                <covariateName>
+                    <name lang='en'>valproic acid co-administration</name>
+                    <name lang='fr'>co-administration d&apos;acide valproïque</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient receives a valproic acid co-administration (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit de l&apos;acide valproïque (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Valproic acid co-administration must be 0 or 1.</text>
+                        <text lang='fr'>La co-administration d&apos;acide valproïque doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_vpa</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((comed_vpa == 0.0) || (comed_vpa == 1.0));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>dis_epileptic</covariateId>
+                <covariateName>
+                    <name lang='en'>epileptic condition</name>
+                    <name lang='fr'>condition d&apos;épilepsie</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>it indicates if the patient suffers from epilepsy (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient est sujet à des crises d&apos;épilepsie (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Epileptic condition must be 0 or 1.</text>
+                        <text lang='fr'>La condition d&apos;épilepsie doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>dis_epileptic</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((dis_epileptic == 0.0) || (dis_epileptic == 1.0));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>fasting</covariateId>
+                <covariateName>
+                    <name lang='en'>fasted state</name>
+                    <name lang='fr'>à jeun</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient has eaten between an hour before the drug intake up to two hours after (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>À jeun indique si le patient s&apos;est nourri dans une période d&apos;une heure avant la prise de médicament jusqu&apos;à deux heures après (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Fasted state must be 0 or 1.</text>
+                        <text lang='fr'>À jeun doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>fasting</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((fasting == 0) || (fasting == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>38</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>creatinine</covariateId>
+                <covariateName>
+                    <name lang='en'>serum creatinine concentration</name>
+                    <name lang='fr'>concentration de sérum créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s serum creatinine concentration in umol/L.</desc>
+                    <desc lang='fr'>Concentration de sérum créatinine du patient en umol/L.</desc>
+                </description>
+                <unit>umol/l</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>70</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Serum creatinine concentration must be positive.</text>
+                        <text lang='fr'>La concentration de sérum créatinine doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>creatinine</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (creatinine > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>Levetiracetam</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Levetiracetam</name>
+                </activeMoietyName>
+                <unit>g/l</unit>
+                <analyteIdList>
+                    <analyteId>Levetiracetam</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>Levetiracetam</groupId>
+                <pkModelId>linear.1comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>Levetiracetam</analyteId>
+                        <unit>mg/l</unit>
+                        <molarMass>
+                            <value>170.209</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>One-compartment open model with first-order absorption and elimination</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>proportional</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.275</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments>
+                                <comment lang='en'>Proportional error model depends of health status (0.166 if healthy subjects and 0.275 if epileptic subjects)</comment>
+                            </comments>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>4.02</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>sex</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>comed_aed</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>comed_vpa</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>clcr</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            if(sex) sexValue = 1;
+                                            else sexValue = 0.896;
+                                            
+                                            AED = 1;
+                                            if(comed_aed){
+                                              AED = 1.09;
+                                            }else if(comed_vpa){
+                                              AED = 0.812;
+                                            }
+                                            
+                                            TVCL = 4.02*Math.pow((bodyweight/70.0),0.268)*Math.pow(clcr/110, 0.122)*sexValue*AED;
+                                            
+                                            return TVCL ;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments>
+                                        <comment lang='en'>In the case where a patient takes both valporic acids and enzyme-inducing AEDs, the AED value will match the one if the patient takes enzyme-inducing AEDs.</comment>
+                                    </comments>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.195</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>PK parameter CL must be a positive value</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>52.7</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>dis_epileptic</id>
+                                                <type>int</type>
+                                            </input>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>comed_vpa</id>
+                                                <type>bool</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            P = 1;
+                                            if(dis_epileptic) P = 0.861;
+                                            
+                                            VA = 1;
+                                            if(comed_vpa) VA = 0.766;
+                                            
+                                            TVV =  52.7*Math.pow((bodyweight/70.0), 0.952)*P*VA;
+                                                                                                                                                          return TVV ;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.118</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>PK parameter V must be a positive value</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>oralSolution</formulation>
+                <administrationName>oral</administrationName>
+                <administrationRoute>oral</administrationRoute>
+                <absorptionModel>extra</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>Levetiracetam</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>1000</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>250</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>5000</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>250</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>12</standardValue>
+                        </default>
+                        <fixedValues />
+                    </availableIntervals>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                    <parameterSetAnalyteGroup>
+                        <analyteGroupId>Levetiracetam</analyteGroupId>
+                        <absorptionModel>extra</absorptionModel>
+                        <parameterSet>
+                            <parameters>
+                                <parameter>
+                                    <parameterId>F</parameterId>
+                                    <unit>%</unit>
+                                    <parameterValue>
+                                        <standardValue>1</standardValue>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>none</bsvType>
+                                        <stdDevs />
+                                    </bsv>
+                                    <validation>
+                                        <errorMessage>
+                                            <text lang='en'>F value should be in the range [0,1]</text>
+                                        </errorMessage>
+                                        <operation>
+                                            <softFormula>
+                                                <inputs>
+                                                    <input>
+                                                        <id>F</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
+                                                <code>
+                                                    <![CDATA[
+                                                    return ((F <= 1.0) && (F > 0.0));
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments>
+                                            <comment lang='en'>Bioavailability F = 1 in the case of oral intake (this is a simplification, in reality this may vary).
+                                                                                                                                                                                                                                                                                    Bioavailability may be determined by comparing oral intake with intravenous intake.</comment>
+                                        </comments>
+                                    </parameter>
+                                    <parameter>
+                                        <parameterId>Ka</parameterId>
+                                        <unit>h-1</unit>
+                                        <parameterValue>
+                                            <standardValue>2.44</standardValue>
+                                            <aprioriComputation>
+                                                <softFormula>
+                                                    <inputs>
+                                                        <input>
+                                                            <id>fasting</id>
+                                                            <type>double</type>
+                                                        </input>
+                                                    </inputs>
+                                                    <code>
+                                                        <![CDATA[
+                                                        if(fasting){
+                                                          return 2.44;
+                                                        }else{
+                                                          return 4.80;
+                                                        }
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </aprioriComputation>
+                                        </parameterValue>
+                                        <bsv>
+                                            <bsvType>exponential</bsvType>
+                                            <stdDevs>
+                                                <stdDev>1.08</stdDev>
+                                            </stdDevs>
+                                        </bsv>
+                                        <validation>
+                                            <errorMessage>
+                                                <text lang='fr'>Ka should be positive</text>
+                                            </errorMessage>
+                                            <operation>
+                                                <softFormula>
+                                                    <inputs>
+                                                        <input>
+                                                            <id>Ka</id>
+                                                            <type>double</type>
+                                                        </input>
+                                                    </inputs>
+                                                    <code>
+                                                        <![CDATA[
+                                                        return Ka > 0.0;
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments>
+                                            <comment lang='en'>ka = 2.44 fed
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ka = 4.80 fasting</comment>
+                                        </comments>
+                                    </parameter>
+                                </parameters>
+                                <correlations />
+                            </parameterSet>
+                        </parameterSetAnalyteGroup>
+                    </absorptionParameters>
+                </formulationAndRoute>
+            </formulationAndRoutes>
+            <timeConsiderations>
+                <halfLife>
+                    <unit>h</unit>
+                    <duration>
+                        <standardValue>7</standardValue>
+                    </duration>
+                    <multiplier>12</multiplier>
+                    <comments>
+                        <comment lang='en'>Half life is generally between 6 and 8 hours</comment>
+                    </comments>
+                </halfLife>
+                <outdatedMeasure>
+                    <unit>d</unit>
+                    <duration>
+                        <standardValue>90</standardValue>
+                    </duration>
+                    <comments>
+                        <comment lang='en'>The measure information is outdated after 3 months</comment>
+                    </comments>
+                </outdatedMeasure>
+            </timeConsiderations>
+            <comments/>
+        </drugModel>
+    </model>
