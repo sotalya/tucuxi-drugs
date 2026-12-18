@@ -967,8 +967,16 @@
                                             theta_CYP3A5 = 0.631;
                                             theta_CYP3A4 = -0.2;
                                             theta_bsa = 0.88;
-                                            
-                                            TVCL = theta_CL * (1 + gene_CYP3A5 * theta_CYP3A5)*(1 + gene_CYP3A4 * theta_CYP3A4)* Math.pow(age/56, theta_AGE) * Math.pow(albumin/42, theta_albumin)*Math.pow(bodysurfacearea/1.93, theta_bsa)* Math.pow(creatinine/135, theta_scr)*Math.pow(hematocrit/0.34, theta_hct);
+
+                                            TVCL = theta_CL * 
+                                                   (1 + gene_CYP3A5 * theta_CYP3A5) *
+                                                   (1 + gene_CYP3A4 * theta_CYP3A4) *
+                                                    Math.pow((age/56), theta_age) *
+                                                    Math.pow(albumin/42, theta_albumin) *
+                                                    Math.pow(bodysurfacearea/1.93, theta_bsa) *
+                                                    Math.pow(creatinine/135, theta_scr) *
+                                                    Math.pow(hematocrit/0.34, theta_hct)
+                                                    ;
                                             
                                                                                         return TVCL;
                                             ]]>
