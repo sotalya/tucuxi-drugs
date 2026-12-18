@@ -59,7 +59,11 @@
             <description>
                 <desc lang='en'>The objectives of this study are to validate a population pharmacokinetic model of piperacillin from the literature using NONMEM software, and then to numerically and clinically validate Tucuxi, a clinical decision support tool, in order to be able to use this software in the future in healthcare services.</desc>
             </description>
-            <references/>
+			<references>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1007/s13318-015-0276-3]]>
+                </reference>
+            </references>
         </study>
         <comments/>
     </head>
