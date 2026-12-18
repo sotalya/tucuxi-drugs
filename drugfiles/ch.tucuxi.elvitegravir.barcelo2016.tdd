@@ -12,6 +12,16 @@
             </revision>
             <revision>
                 <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-26</date>
+                <comments>
+                    <comment lang='en'>Added DOI &amp; BibTex references. Harmonized covariate settings.</comment>
+                </comments>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
                 <revisionAuthorName>Yann Thoma</revisionAuthorName>
                 <institution>HEIG-VD</institution>
                 <email>yann.thoma@heig-vd.ch</email>
@@ -32,30 +42,40 @@
             </activeSubstances>
             <drugName>
                 <name lang='en'>Elvitegravir</name>
+                <name lang='fr'>Elvitégravir</name>
             </drugName>
             <drugDescription>
-                <desc lang='en'>Elvitegravir is a strand transfer integrase inhibitor.</desc>
+                <desc lang='en'>Elvitegravir is a strand transfer integrase inhibitor. It is used for the treatment of HIV-1 infection in adults who have previous treatment experience with antiretroviral therapy. It must be used in combination with a protease inhibitor that is coadministered with ritonavir as well as additional antiretroviral drug(s).</desc>
+                <desc lang='fr'>L’elvitégravir est un inhibiteur de l’intégrase par transfert de brin. Il est utilisé pour le traitement de l’infection par le VIH‑1 chez les adultes ayant déjà une expérience de traitement antirétroviral. Il doit être utilisé en association avec un inhibiteur de protéase coadministré avec le ritonavir ainsi qu’avec un ou plusieurs autres médicaments antirétroviraux.</desc>
             </drugDescription>
             <tdmStrategy>
                 <text lang='en'>Elvitegravir antiviral effect was supported by a Phase 2 study in which ritonavir-boosted elvitegravir Cmin values exceeded the protein-binding-adjusted 95% inhibitory concentration (IC95) of 45 ng/mL and were associated with viral suppression over 10 days (2 log reduction from baseline in HIV-1 RNA copies).</text>
+                <text lang='fr'>L’effet antiviral de l’elvitégravir a été confirmé par une étude de phase 2 dans laquelle les valeurs de Cmin de l’elvitégravir potentialisé par le ritonavir dépassaient la concentration inhibitrice à 95 % corrigée pour la liaison aux protéines (IC95) de 45 ng/mL et étaient associées à une suppression virale sur 10 jours (réduction de 2 log du nombre de copies d’ARN du VIH‑1 par rapport à la valeur initiale).</text>
             </tdmStrategy>
         </drug>
         <study>
             <studyName>
                 <name lang='en'>Population pharmacokinetic analysis of elvitegravir and cobicistat in HIV-1-infected individuals</name>
             </studyName>
-            <studyAuthors>Barceló C, Gaspar F, Aouri M, Panchaud A, Rotger M, Guidi M, Cavassini M, Buclin T, Decosterd LA, Csajka C; Swiss HIV Cohort Study. </studyAuthors>
+            <studyAuthors>Barceló C., Gaspar F., Aouri M., Panchaud A., Rotger M., Guidi M., Cavassini M., Buclin T., Decosterd L.A., Csajka C.; Swiss HIV Cohort Study.</studyAuthors>
             <description>
-                <desc lang='en'>The study population included 144 HIV-infected individuals who provided 186 and 167 elvitegravir and cobicistat plasma concentrations, respectively. </desc>
+                <desc lang='en'>The study population included 144 HIV-infected individuals who provided 186 and 167 elvitegravir and cobicistat plasma concentrations, respectively.</desc>
             </description>
             <references>
                 <reference type='bibtex'>
-                    <![CDATA[@article{Barcelo2016,
-                        author = {Barcelo, C and Gaspar, F and Aouri, M and Panchaud, A and Rotger, M and Guidi, M and Cavassini, M and Buclin, T and Decosterd, LA and Csajka, C and {Swiss HIV Cohort Study}},
-                        title = {Population pharmacokinetic analysis of elvitegravir and cobicistat in HIV-1-infected individuals},
-                        journal = {Journal of Antimicrobial Chemotherapy}, year = {2016}, volume = {71}, pages = {1933--1942},
-                        doi = {10.1093/jac/dkw050}
-                    }]]>
+                    <![CDATA[@article{Barceló2016,
+                                          title = {Population pharmacokinetic analysis of elvitegravir and cobicistat in HIV-1-infected individuals},
+                                          journal = {Journal of Antimicrobial Chemotherapy},
+                                          volume = {71},
+                                          number = {7},
+                                          pages = {1933–1942},
+                                          year = {2016},
+                                          doi = {10.1093/jac/dkw050},
+                                          url = {https://doi.org/10.1093/jac/dkw050},
+                                          author = {Catalina Barceló and Frédéric Gaspar and Manel Aouri and Alice Panchaud and Marc Rotger and Michel Guidi and Jean-François Delfraissy and Jean-Michel Molina and Jean-François Timsit and Olivier Bouchaud and Chantal Csajka},
+                                          keywords = {Elvitegravir, Cobicistat, HIV-1, Population Pharmacokinetics, Drug Interactions, Pharmacogenetics},
+                                          abstract = {Objectives: Co-formulated elvitegravir, cobicistat, tenofovir disoproxil fumarate and emtricitabine is among the preferred regimens for first-line ART. A population approach was used to characterize the pharmacokinetics of elvitegravir and cobicistat and identify individual factors and co-medications influencing their disposition, taking into consideration the interaction between the two compounds. Methods: The study population included 144 HIV-infected individuals who provided 186 and 167 elvitegravir and cobicistat plasma concentrations, respectively. First, distinct NONMEM® analyses were conducted for elvitegravir and cobicistat, including individual demographic, clinical and genetic factors as potential covariates. Elvitegravir and cobicistat interaction was then assessed through different inhibitory models. Simulations based on the final model served to compare expected drug concentrations under standard and alternative dosage regimens. Results: Clearance with between-subject variability was 7.6 L/h [coefficient of variation (CV) 16.6%] and volume of distribution 61 L for elvitegravir and 16.0 L/h (CV 41.9%) and 88.3 L, respectively, for cobicistat. Concomitant administration of non-ritonavir-boosted atazanavir decreased elvitegravir clearance by 35%, likely due to UDP-glucuronosyl transferase (UGT) 1A1 inhibition. Concomitant administration of non-ritonavir-boosted atazanavir and ritonavir-boosted darunavir decreased cobicistat clearance by 47% and 27%, respectively. The final interaction model included cobicistat exposure (AUC0–24) on elvitegravir clearance. Simulations confirmed that a reduced elvitegravir dose of 85 mg co-administered with cobicistat and atazanavir produces a concentration-time course comparable to the standard regimen without atazanavir. Conclusions: Elvitegravir and cobicistat pharmacokinetic variability appears to be mainly explained by drug–drug interactions that may be encountered in routine clinical practice. In these cases, therapeutic drug monitoring and surveillance for potential toxicities would be justified.}
+                                        }]]>
                 </reference>
                 <reference type='doi'>
                     <![CDATA[https://doi.org/10.1093/jac/dkw050]]>
@@ -69,9 +89,65 @@
         <drugModelId>ch.tucuxi.elvitegravir.barcelo2016</drugModelId>
         <domain>
             <description>
-                <desc lang='en'>Adult HIV patients receiving elvitegravir/cobicistat.</desc>
+                <desc lang='en'>Patients treated with elvitegravir/cobicistat for HIV, aged 16-73 years, weight 50-125 kg.</desc>
+                <desc lang='fr'>Patients traités par elvitégravir/cobicistat pour le VIH, âgés de 16 à 73 ans, pesant de 50 à 125 kg.</desc>
             </description>
-            <constraints />
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 16 to 73 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 16 à 73 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 16) && (age <= 73));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 50 and 125 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 50 et 125 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 50) && (bodyweight <= 125));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
         </domain>
         <covariates>
             <covariate>
@@ -111,10 +187,99 @@
                     </operation>
                     <comments/>
                 </validation>
-                <comments>
-                    <comment lang='en'>
-                    </comment>
-                </comments>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>50</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>70</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
             </covariate>
         </covariates>
         <activeMoieties>
@@ -343,8 +508,7 @@
                                     </bsv>
                                     <validation>
                                         <errorMessage>
-                                            <text lang='fr'>
-                                            </text>
+                                            <text lang='en'>Error in PK parameter (F).</text>
                                         </errorMessage>
                                         <operation>
                                             <softFormula>
@@ -378,8 +542,7 @@
                                         </bsv>
                                         <validation>
                                             <errorMessage>
-                                                <text lang='fr'>
-                                                </text>
+                                                <text lang='en'>Error in PK parameter (Ka).</text>
                                             </errorMessage>
                                             <operation>
                                                 <softFormula>
