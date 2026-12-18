@@ -1,0 +1,785 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Leemann Marc</revisionAuthorName>
+                <institution>HES-SO</institution>
+                <email>marc.leemann@heig-vd.ch</email>
+                <date>2020-06-04</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Anne Ravix</revisionAuthorName>
+                <institution>Center for Research and Innovation in Clinical Pharmaceutical Sciences, Lausanne University Hospital (CHUV), Switzerland</institution>
+                <email>anne.ravix@chuv.ch</email>
+                <date>2022-08-22</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-27</date>
+                <comments>
+                    <comment lang='en'>Added DOI reference. Harmonized covariates settings.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>C01AA05</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>digoxin</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='fr'>Digoxine</name>
+                <name lang='en'>Digoxin</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Digoxin is a cardiac glycoside that is widely prescribed for the treatment of congestive heart failure and atrial fibrillation.</desc>
+                <desc lang='fr'>La digoxine est un glycoside cardiaque qui est largement prescrit pour le traitement de l&apos;insuffisance cardiaque congestive et de la fibrillation fibrillation auriculaire.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>To be determined.</text>
+                <text lang='fr'>À déterminer.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population pharmacokinetics of digoxin in elderly patients</name>
+            </studyName>
+            <studyAuthors>Rong Chen, Su-lan Zhou, Ming-li Wang, Yan Jiang, Hui Xue, Chun-yan Qian, Zong-ling Xia</studyAuthors>
+            <description>
+                <desc lang='en'>This study was aimed at determining the population pharmacokinetics of digoxin and indentifying factors that explain pharmacokinetic variability in elderly patients.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{chen_zou_wang_jiang_xue_qian_xia_2012, title={Population pharmacokinetics of digoxin in elderly patients}, volume={38}, DOI={10.1007/s13318-012-0107-8}, number={2}, journal={European Journal of Drug Metabolism and Pharmacokinetics}, author={Chen, Rong and Zou, Su-Lan and Wang, Ming-Li and Jiang, Yan and Xue, Hui and Qian, Chun-Yan and Xia, Zong-Ling}, year={2012}, pages={115–121}}]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1007/s13318-012-0107-8]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>digoxin</drugId>
+        <drugModelId>ch.tucuxi.digoxin.chen2013</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adult patients treated with digoxin for congestive heart failure or atrial fibrillation, aged 65-82 years, weight 30-100 kg.
+                    
+                                                                                                                                                                                                                                                Demographic : males and females aged 65 to 82, weighing 31 to 99 kilograms.
+                    
+                                                                                                                                                                                                Co-medication: diuretics, calcium channel blockers, angiotensin converting enzyme inhibitor</desc>
+                <desc lang='fr'>Patients adultes traités par digoxine pour une insuffisance cardiaque congestive ou une fibrillation atriale, âgés de 65 à 82 ans, pesant de 30 à 100 kg.                   
+                                                                                                                                                                                                                                                Démographie : hommes et femmes âgés de 65 à 82 ans, pesant de 31 à 99 kilogrammes.
+                    
+                                                                                                                                                                                                Co-médication : diurétiques, inhibiteurs calciques, inhibiteur de l&apos;enzyme de conversion de l&apos;angiotensine.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 65 to 82 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 65 à 82 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 65) && (age <=82));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 30 and 100 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 30 et 100 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 30) && (bodyweight <= 100));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>scr</covariateId>
+                <covariateName>
+                    <name lang='en'>serum creatinine concentration</name>
+                    <name lang='fr'>concentration de sérum créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s serum creatinine concentration in umol/L.</desc>
+                    <desc lang='fr'>Concentration de sérum créatinine du patient en umol/L.</desc>
+                </description>
+                <unit>umol/l</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>105</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Serum creatinine concentration must be between 41 and 288 umol/L.</text>
+                        <text lang='fr'>La concentration de sérum créatinine doit être comprise entre 41 et 288 umol/L.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>scr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((scr >= 41) && (scr <= 288));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>Higher SCR concentrations increase clearing rate</comment>
+                </comments>
+            </covariate>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>62</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>Higher body weight increases clearing rate and volume</comment>
+                </comments>
+            </covariate>
+            <covariate>
+                <covariateId>comed_ccb</covariateId>
+                <covariateName>
+                    <name lang='en'>calcium channel blockers co-administration</name>
+                    <name lang='fr'>co-administration d&apos;inhibiteurs calciques</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient receives calcium channel blockers (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit des inhibiteurs calciques (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Calcium channel blockers co-administration must be 0 or 1.</text>
+                        <text lang='fr'>La co-administration d&apos;inhibiteurs calciques doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_ccb</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (comed_ccb == 1 || comed_ccb == 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>Treatment with CCBs decreases clearing rate</comment>
+                </comments>
+            </covariate>
+            <covariate>
+                <covariateId>comed_spi</covariateId>
+                <covariateName>
+                    <name lang='en'>spironolactone co-administration</name>
+                    <name lang='fr'>co-administration d&apos;un spironolactone</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient receives a spironolactone co-administration (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit une co-administration de spironolactone (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Spironolactone co-administration must be 0 or 1.</text>
+                        <text lang='fr'>La co-administration d&apos;un spironolactone doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_spi</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((comed_spi == 0) || (comed_spi == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>Spironolactone co-therapy decreases clearing rate</comment>
+                </comments>
+            </covariate>
+            <covariate>
+                <covariateId>comed_chf</covariateId>
+                <covariateName>
+                    <name lang='en'>congestive heart failure co-administration</name>
+                    <name lang='fr'>co-administration pour insuffisance cardiaque congestive</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is treated for congestive heart failure (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient est traité pour insuffisance cardiaque congestive (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Congestive heart failure co-administration must be 0 or 1.</text>
+                        <text lang='fr'>La co-administration pour insuffisance cardiaque congestive doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_chf</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((comed_chf == 0) || (comed_chf == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>Patients treated for congestive heart failure have lower clearing rates and volumes</comment>
+                </comments>
+            </covariate>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>75.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>digoxin</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Digoxin</name>
+                </activeMoietyName>
+                <unit>ug/l</unit>
+                <analyteIdList>
+                    <analyteId>digoxin</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>ug/l</unit>
+                            <min>
+                                <standardValue>0.5</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>2</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>1</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>3</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>0.5</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments/>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>digoxin</groupId>
+                <pkModelId>linear.1comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>digoxin</analyteId>
+                        <unit>ug/l</unit>
+                        <molarMass>
+                            <value>780.938</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>Digoxin concentration</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>exponential</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.316</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>8.9</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>comed_ccb</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>comed_spi</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>scr</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>comed_chf</id>
+                                                <type>bool</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            if(comed_ccb) prise_CCB = 1; else prise_CCB = 0;
+                                            if(comed_spi) prise_SPI = 1; else prise_SPI = 0;
+                                            if(comed_chf) prise_CHF = 1; else prise_CHF = 0;
+                                            
+                                            TVCL = 8.9*Math.pow(0.651,scr/111)*(1+0.001*(bodyweight-62))*Math.pow(0.769,prise_CCB)*Math.pow(0.813, prise_SPI)*Math.pow(0.881, prise_CHF);
+                                            
+                                            return TVCL ;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.432</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>CL must be positive</text>
+                                    <text lang='fr'>CL doit être positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0 ;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>420</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>comed_chf</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            if(comed_chf) prise_CHF = 1;
+                                            else prise_CHF = 0;
+                                            
+                                            TVV = 420*Math.pow(1.20,bodyweight/62)*Math.pow(0.857,prise_CHF);
+                                            
+                                            return TVV;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.658</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>V must be positive</text>
+                                    <text lang='fr'>V doit être positif</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V > 0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>oralSolution</formulation>
+                <administrationName>Pill</administrationName>
+                <administrationRoute>oral</administrationRoute>
+                <absorptionModel>extra</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>digoxin</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>0.25</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>0.0625</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>0.5</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>0.125</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues>
+                            <value>0.125</value>
+                            <value>0.25</value>
+                        </fixedValues>
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>24</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>12</value>
+                            <value>24</value>
+                            <value>6</value>
+                            <value>8</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                    <parameterSetAnalyteGroup>
+                        <analyteGroupId>digoxin</analyteGroupId>
+                        <absorptionModel>extra</absorptionModel>
+                        <parameterSet>
+                            <parameters>
+                                <parameter>
+                                    <parameterId>F</parameterId>
+                                    <unit>%</unit>
+                                    <parameterValue>
+                                        <standardValue>1</standardValue>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>none</bsvType>
+                                        <stdDevs />
+                                    </bsv>
+                                    <validation>
+                                        <errorMessage>
+                                            <text lang='en'>Parameter is not in range 0-1</text>
+                                        </errorMessage>
+                                        <operation>
+                                            <softFormula>
+                                                <inputs>
+                                                    <input>
+                                                        <id>F</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
+                                                <code>
+                                                    <![CDATA[
+                                                    return ((F >= 0) && (F <= 1));
+                                                    ]]>
+                                                </code>
+                                            </softFormula>
+                                            <comments/>
+                                        </operation>
+                                        <comments/>
+                                    </validation>
+                                    <comments>
+                                        <comment lang='fr'>Must be 1 since original study was normalized</comment>
+                                    </comments>
+                                </parameter>
+                                <parameter>
+                                    <parameterId>Ka</parameterId>
+                                    <unit>h-1</unit>
+                                    <parameterValue>
+                                        <standardValue>3.85</standardValue>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>none</bsvType>
+                                        <stdDevs />
+                                    </bsv>
+                                    <validation>
+                                        <errorMessage>
+                                            <text lang='en'>Absorption rate must be greater than 0</text>
+                                        </errorMessage>
+                                        <operation>
+                                            <softFormula>
+                                                <inputs>
+                                                    <input>
+                                                        <id>Ka</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
+                                                <code>
+                                                    <![CDATA[
+                                                    return Ka > 0 ;
+                                                    ]]>
+                                                </code>
+                                            </softFormula>
+                                            <comments/>
+                                        </operation>
+                                        <comments/>
+                                    </validation>
+                                    <comments>
+                                        <comment lang='en'>Fixed in study</comment>
+                                    </comments>
+                                </parameter>
+                            </parameters>
+                            <correlations />
+                        </parameterSet>
+                    </parameterSetAnalyteGroup>
+                </absorptionParameters>
+            </formulationAndRoute>
+        </formulationAndRoutes>
+        <timeConsiderations>
+            <halfLife>
+                <unit>h</unit>
+                <duration>
+                    <standardValue>48</standardValue>
+                </duration>
+                <multiplier>8</multiplier>
+                <comments/>
+            </halfLife>
+            <outdatedMeasure>
+                <unit>d</unit>
+                <duration>
+                    <standardValue>1.5</standardValue>
+                </duration>
+                <comments/>
+            </outdatedMeasure>
+        </timeConsiderations>
+        <comments/>
+    </drugModel>
+</model>
