@@ -380,7 +380,7 @@
                                 </inputs>
                                 <code>
                                     <![CDATA[
-                                    return ((ga > 20) && (ga < 45));
+                                    return ((gestationalage > 20) && (gestationalage < 45));
                                     ]]>
                                 </code>
                             </softFormula>
