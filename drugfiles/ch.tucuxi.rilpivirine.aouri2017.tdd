@@ -10,26 +10,37 @@
                 <date>2025-07-23</date>
                 <comments/>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-26</date>
+                <comments>
+                    <comment lang='en'>Added DOI &amp; BibTex references.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
         <drug>
             <atcs>
-                <atc>‎J05AG05</atc>
+                <atc>J05AG05</atc>
             </atcs>
             <activeSubstances>
                 <activeSubstance>rilpivirine</activeSubstance>
             </activeSubstances>
             <drugName>
                 <name lang='en'>Rilpivirine</name>
+                <name lang='fr'>Rilpivirine</name>
             </drugName>
             <drugDescription>
                 <desc lang='en'>Rilpivirine is a non-nucleosidic reverse transcriptase inhibitor, mostly used in combination with other antiretroviral agents in the therapy of human immunodeficiency virus (HIV) infection.</desc>
+                <desc lang='fr'>La rilpivirine est un inhibiteur non nucléosidique de la transcriptase inverse, principalement utilisé en association avec d’autres antirétroviraux dans le traitement de l’infection par le virus de l’immunodéficience humaine (VIH).</desc>
             </drugDescription>
             <tdmStrategy>
-                <text lang='en'>The protein-adjusted concentration required for 90% inhibition of viral replication (PAIC90) with rilpivirine is 12 ng/mL (Margolis et al., 2015). However, the clinical target thresholds are higher based on available drug exposure–response studies. A threshold of 50 ng/mL has been recommended as the minimum concentration to
-                                                            increase the likelihood of a therapeutic response (Aouri et al., 2016; Dickinson et al., 2015). Some authors concluded that even higher plasma levels of rilpivirine of up to 100 ng/mL should be targeted (Néant et al., 2019). Finally, multivariable analyses showed that rilpivirine resistance mutations at baseline, HIV-1 subtype A6/A1, body mass index (BMI) greater than 30 kg/m2, or low rilpivirine
-                                                and/or cabotegravir trough concentration (Ctrough) 4 weeks after the initial loading dose (i.e., 32 ng/mL and 1,120 ng/mL, respectively, corresponding to the first quartile of concentrations observed in Phase III trials) were associated with an increased risk of virologic failure.</text>
+                <text lang='en'>The protein-adjusted concentration required for 90% inhibition of viral replication (PAIC90) with rilpivirine is 12 ng/mL (Margolis et al., 2015). However, the clinical target thresholds are higher based on available drug exposure–response studies. A threshold of 50 ng/mL has been recommended as the minimum concentration to increase the likelihood of a therapeutic response (Aouri et al., 2016; Dickinson et al., 2015). Some authors concluded that even higher plasma levels of rilpivirine of up to 100 ng/mL should be targeted (Néant et al., 2019). Finally, multivariable analyses showed that rilpivirine resistance mutations at baseline, HIV-1 subtype A6/A1, body mass index (BMI) greater than 30 kg/m2, or low rilpivirine and/or cabotegravir trough concentration (Ctrough) 4 weeks after the initial loading dose (i.e., 32 ng/mL and 1,120 ng/mL, respectively, corresponding to the first quartile of concentrations observed in Phase III trials) were associated with an increased risk of virologic failure.</text>
+                <text lang='fr'>La concentration corrigée pour les protéines nécessaire pour inhiber 90 % de la réplication virale (PAIC90) avec la rilpivirine est de 12 ng/mL (Margolis et al., 2015). Cependant, les seuils cibles cliniques sont plus élevés sur la base des études disponibles sur l’exposition-réponse du médicament. Un seuil de 50 ng/mL a été recommandé comme concentration minimale pour augmenter la probabilité d’une réponse thérapeutique (Aouri et al., 2016 ; Dickinson et al., 2015). Certains auteurs ont conclu que des concentrations plasmatiques encore plus élevées de rilpivirine, allant jusqu’à 100 ng/mL, devraient être ciblées (Néant et al., 2019). Enfin, des analyses multivariables ont montré que la présence de mutations de résistance à la rilpivirine à la ligne de base, le sous-type VIH‑1 A6/A1, un indice de masse corporelle (IMC) supérieur à 30 kg/m², ou des concentrations résiduelles faibles de rilpivirine et/ou de cabotégravir 4 semaines après la dose initiale de charge (c’est-à-dire 32 ng/mL et 1 120 ng/mL, respectivement, correspondant au premier quartile des concentrations observées lors des essais de phase III) étaient associées à un risque accru d’échec virologique.</text>
             </tdmStrategy>
         </drug>
         <study>
@@ -38,10 +49,24 @@
             </studyName>
             <studyAuthors>Aouri, M., Barcelo, C., Guidi, M., Rotger, M., Cavassini, M., Hizrel, C., Buclin, T., Decosterd, L.A., Csajka, C., The Swiss HIV Cohort Study</studyAuthors>
             <description>
-                <desc lang='en'>A total of 325 plasma RPV concentration data were collected from 249 adult HIV-infected
-                                                patients as part of routine TDM performed in our several Swiss centers between April 2013 and January 2015.</desc>
+                <desc lang='en'>A total of 325 plasma RPV concentration data were collected from 249 adult HIV-infected patients as part of routine TDM performed in our several Swiss centers between April 2013 and January 2015.</desc>
             </description>
-			<references>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Aouri2016,
+                                          title = {Population pharmacokinetics and pharmacogenetics analysis of rilpivirine in HIV-1-infected individuals},
+                                          journal = {Antimicrobial Agents and Chemotherapy},
+                                          volume = {60},
+                                          number = {11},
+                                          pages = {6811–6819},
+                                          year = {2016},
+                                          doi = {10.1128/aac.00899-16},
+                                          url = {https://doi.org/10.1128/aac.00899-16},
+                                          author = {Manel Aouri and Catalina Barceló and Monia Guidi and Margalida Rotger and Matthias Cavassini and Cédric Hizrel and Thierry Buclin and Laurent A. Decosterd and Chantal Csajka},
+                                          keywords = {Rilpivirine, HIV-1, Population Pharmacokinetics, Pharmacogenetics, CYP3A4, CYP3A5, CYP2C19, UGT1A1, UGT1A4},
+                                          abstract = {Rilpivirine (RPV), the latest nonnucleoside reverse transcriptase inhibitor active against HIV-1, is prescribed in a standard dosage of 25 mg once a day in combination with emtricitabine (FTC) and tenofovir disoproxil fumarate (TDF). The aim of this observational study was to characterize the RPV pharmacokinetic profile, to quantify interpatient variability, and to identify potential factors that could influence drug exposure. RPV concentration data were collected from HIV-infected patients as part of routine therapeutic drug monitoring performed in our center (Laboratory of Clinical Pharmacology). A population pharmacokinetic analysis was performed with NONMEM by comparing various structural models. The influence of demographic and clinical covariates, as well as frequent genetic polymorphisms in 5 genes (CYP3A4*22, CYP3A5*3, CYP2C19*2, CYP2C19*17, UGT1A1*28, and UGT1A4*2), on RPV elimination was explored. A total of 325 plasma concentration measurements were obtained from 249 HIV-positive patients. Plasma concentrations ranged from 12 to 255 ng/ml. A one-compartment model with zero-order absorption best characterized RPV pharmacokinetics. The average RPV clearance (CL) was 11.7 liters/h, the average volume of distribution was 401 liters, and the mean absorption time was 4 h. The interindividual variability (IIV) for CL was estimated to be 33%. None of the available demographic or genetic covariates showed any influence on RPV pharmacokinetics, but 29% of the patients were predicted to present minimal concentrations below the recently identified target cutoff value of 50 ng/ml. The variability in RPV pharmacokinetics appears to be lower than that for most other antiretroviral drugs. However, under the standard regimen of 25 mg daily, a significant number of patients might be underdosed.}
+                                        }]]>
+                </reference>
                 <reference type='doi'>
                     <![CDATA[https://doi.org/10.1128/AAC.00899-16]]>
                 </reference>
@@ -52,14 +77,162 @@
     <drugModel>
         <drugId>rilpivirine</drugId>
         <drugModelId>ch.tucuxi.rilpivirine.aouri2017</drugModelId>
-		<domain>
+        <domain>
             <description>
-                <desc lang='en'>Adult HIV-1-infected patients at steady state on oral rilpivirine 25 mg once daily (with emtricitabine/tenofovir DF), aged 22-80 years, weighing 42-112 kg.</desc>
-                <desc lang='fr'>Patients adultes infectés par le VIH-1, à l&apos;état d&apos;équilibre sous rilpivirine orale 25 mg une fois par jour (avec emtricitabine/ténofovir DF), âgés de 22 à 80 ans, pesant de 42 à 112 kg.</desc>
+                <desc lang='en'>Adult patients treated with rilpivirine for HIV, aged 22-80 years, weight 42-112 kg.</desc>
+                <desc lang='fr'>Patients adultes traités par rilpivirine pour le VIH, âgés de 22 à 80 ans, pesant de 42 à 112 kg.</desc>
             </description>
-            <constraints />
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 22 to 80 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 22 à 80 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 22) && (age <= 80));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 42 and 112 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 42 et 112 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 42) && (bodyweight <= 112));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
         </domain>
-        <covariates />
+        <covariates>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>46</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>74</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
         <activeMoieties>
             <activeMoiety>
                 <activeMoietyId>rilpivirine</activeMoietyId>
@@ -144,7 +317,7 @@
                             </bsv>
                             <validation>
                                 <errorMessage>
-                                    <text lang='fr'>CL must be positive</text>
+                                    <text lang='en'>CL must be positive</text>
                                 </errorMessage>
                                 <operation>
                                     <softFormula>
