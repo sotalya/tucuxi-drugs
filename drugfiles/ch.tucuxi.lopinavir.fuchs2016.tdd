@@ -107,8 +107,8 @@
         <drugModelId>ch.tucuxi.lopinavir.fuchs2016</drugModelId>
         <domain>
             <description>
-                <desc lang='en'>To be completed.</desc>
-                <desc lang='fr'>À compléter.</desc>
+                <desc lang='en'>Adult people with HIV treated with ritonavir-boosted lopinavir and followed in a medication adherence programme with electronic monitoring.</desc>
+                <desc lang='fr'>Adultes vivant avec le VIH traités par lopinavir boosté par ritonavir et suivis dans un programme d&apos;adhésion thérapeutique avec monitoring électronique.</desc>
             </description>
             <constraints />
         </domain>
