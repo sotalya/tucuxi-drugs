@@ -1,0 +1,679 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Anne Ravix</revisionAuthorName>
+                <institution>Center for Research and Innovation in Clinical Pharmaceutical Sciences, Lausanne University Hospital (CHUV), Switzerland</institution>
+                <email>anne.ravix@chuv.ch</email>
+                <date>2022-10-06</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-27</date>
+                <comments>
+                    <comment lang='en'>Added DOI reference. Harmonized covariate settings.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J02AC01</atc>
+                <atc>D01AC15</atc>
+                <atc>J01RA07</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>fluconazole</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Fluconazole</name>
+                <name lang='fr'>Fluconazole</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Fluconazole is a prescription antifungal medication that belongs to the azole class. It is primarily used to treat various fungal infections. It  works by targeting a key enzyme (lanosterol 14-alpha-demethylase) responsible for building a crucial cell wall component (ergosterol) in fungi. By blocking this enzyme, Fluconazole prevents the fungus from forming a normal cell wall, leading to the buildup of abnormal sterols. These abnormal sterols weaken the fungal cell wall, hindering its growth. Fluconazole&apos;s mechanism of action means it has a much greater effect on this enzyme in fungi compared to the same enzyme in human cells. This selectivity helps minimize side effects.</desc>
+                <desc lang='fr'>Le fluconazole est un médicament antifongique sur ordonnance appartenant à la classe des azolés. Il est principalement utilisé pour traiter diverses infections fongiques. Il agit en ciblant une enzyme clé (la lanostérol 14-alpha-déméthylase) responsable de la synthèse d’un composant essentiel de la paroi cellulaire des champignons (l’ergostérol). En bloquant cette enzyme, le fluconazole empêche le champignon de former une paroi cellulaire normale, entraînant l’accumulation de stérols anormaux. Ces stérols anormaux affaiblissent la paroi cellulaire fongique, freinant sa croissance. Le mécanisme d’action du fluconazole signifie qu’il a un effet beaucoup plus important sur cette enzyme chez les champignons que sur la même enzyme dans les cellules humaines. Cette sélectivité contribue à minimiser les effets secondaires.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>Drug is used orally and Intravenously, measured through liquid chromoatography &amp; mass spectrometry on blood samples.</text>
+                <text lang='fr'>Le médicament est utilisé par voie orale et intraveineuse, et mesuré par chromatographie liquide couplée à la spectrométrie de masse sur des échantillons sanguins.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population Pharmacokinetics of Fluconazole in Young Infants</name>
+            </studyName>
+            <studyAuthors>K. C. Wade, D. Wu, D. A. Kaufman, R. M. Ward, D. K. Benjamin, Jr., J. E. Sullivan, N. Ramey,  B. Jayaraman, K. Hoppu, P. C. Adamson, M. R. Gastonguay, and J. S. Barrett on behalf of the NICHD Pediatric Pharmacology Research Unit Network</studyAuthors>
+            <description>
+                <desc lang='en'>Fluconazole is being increasingly used to prevent and treat invasive candidiasis in neonates, yet dosing is largely empirical due to the lack of adequate pharmacokinetic (PK) data.
+                 We performed a multicenter population PK study of fluconazole in 23- to 40-week-gestation infants less than 120 days of age. We developed a population PK model using nonlinear mixed effect modeling (NONMEM) with the NONMEM algorithm.
+                  Covariate effects were predefined and evaluated based on estimation precision and clinical significance. We studied fluconazole PK in 55 infants who at enrollment had a median (range) weight of 1.02 (0.440 to 7.125) kg,
+                   a gestational age at birth (BGA) of 26 (23 to 40) weeks, and a postnatal age (PNA) of 2.3 (0.14 to 12.6) weeks. The final data set contained 357 samples; 217/357 (61%) were collected prospectively at prespecified  time intervals, 
+                   and 140/357 (39%) were scavenged from discarded clinical specimens. Fluconazole population PK was best described by a one-compartment model with covariates normalized to median values. 
+                   The population mean clearance (CL) can be derived for this population by the equation CL (liter/h) equals 0.015 · (weight/1)0.75 · (BGA/26)1.739 · (PNA/2)0.237 · serum creatinine (SCRT)4.896 (when SCRT is 1.0 mg/dl), and using a volume of distribution (V) (liter) of 1.024 · (weight/1).
+                    The relative standard error around the fixed effects point estimates ranged from 3 to 24%. CL doubles between birth and 28 days of age from 0.008 to 0.016 and from 0.010 to 0.022 liter/kg/h for typical 24- and 32-week-gestation infants, respectively.
+                     This population PK model of fluconazole discriminated the impact of BGA, PNA, and creatinine on drug CL. Our data suggest that dosing in young infants will require adjustment for BGA and PNA to achieve targeted systemic drug exposures.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@ARTICLE{Wade2008-ft,
+                                                            title    = "Population pharmacokinetics of fluconazole in young infants",
+                                                            author   = "Wade, K C and Wu, D and Kaufman, D A and Ward, R M and Benjamin, Jr, D K and Sullivan, J E and Ramey, N and Jayaraman, B and Hoppu, K and Adamson, P C and Gastonguay, M R and Barrett, J S and {National Institute of Child Health and Development Pediatric Pharmacology Research Unit Network}",
+                                                            journal  = "Antimicrob Agents Chemother",
+                                                            volume   =  52,
+                                                            number   =  11,
+                                                            pages    = "4043--4049",
+                                                            month    =  sep,
+                                                            year     =  2008,
+                                                            language = "en"
+                                                            }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1128/aac.00569-08]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>fluconazole</drugId>
+        <drugModelId>ch.tucuxi.fluconazole.wade2008</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Infants treated with fluconazole for prevention or treatment of candidiasis, weight 0.4-7.5 kg. </desc>
+                <desc lang='fr'>Nourrissons traités par fluconazole pour la prévention ou le traitement des candidoses, pesant de 0.4 à 7.5 kg.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 0.4 and 7.5 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 0.4 et 7.5 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 0.4) && (bodyweight <= 7.5));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>postnatalage</covariateId>
+                <covariateName>
+                    <name lang='en'>postnatal age</name>
+                    <name lang='fr'>âge post-natal</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s postnatal age in days.</desc>
+                    <desc lang='fr'>Âge post-natal du patient en jours.</desc>
+                </description>
+                <unit>d</unit>
+                <covariateType>ageInDays</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>16</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Post natal age must be smaller than 120 days.</text>
+                        <text lang='fr'>L&apos;âge post-natal doit être inférieur à 120 jours.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>postnatalage</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((postnatalage >= 0) && (postnatalage <= 120));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>gestationalage</covariateId>
+                <covariateName>
+                    <name lang='en'>gestational age</name>
+                    <name lang='fr'>âge gestationnel</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s gestational age in weeks.</desc>
+                    <desc lang='fr'>Âge gestationnel du patient en semaines.</desc>
+                </description>
+                <unit>w</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>w</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>36</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Gestational age must be between 23 and 40 weeks.</text>
+                        <text lang='fr'>L&apos;âge gestationnel doit être compris entre 23 et 40 semaines.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>gestationalage</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((gestationalage >= 23) && (gestationalage <= 40));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>1020</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight >= 0) ;
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>creatinine</covariateId>
+                <covariateName>
+                    <name lang='en'>serum creatinine concentration</name>
+                    <name lang='fr'>concentration de sérum créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s serum creatinine concentration in mg/dL.</desc>
+                    <desc lang='fr'>Concentration de sérum créatinine du patient en mg/dL.</desc>
+                </description>
+                <unit>mg/dl</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>1</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Serum creatinine concentration must be positive.</text>
+                        <text lang='fr'>La concentration de sérum créatinine doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>creatinine</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (creatinine >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>creatinine_dichotomized</covariateId>
+                <covariateName>
+                    <name lang='en'>dichotomized serum creatinine concentration</name>
+                    <name lang='fr'>concentration de sérum créatinine dichotomisée</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the serum creatinine concentration strictly exceeds 1mg/dL (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si la concentration de sérum créatinine dépasse strictement 1mg/dL (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                    <aprioriComputation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>creatinine</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                if (creatinine <= 1) creatinine_dichotomized = 0;
+                                else creatinine_dichotomized = 1;
+                                
+                                return creatinine_dichotomized;
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </aprioriComputation>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Dichotomized serum creatinine concentration must be in 0 or 1.</text>
+                        <text lang='fr'>La concentration de sérum créatinine dichotomisée doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>creatinine_dichotomized</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((creatinine_dichotomized == 0) || (creatinine_dichotomized == 1)) ;
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>fluconazole</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Fluconazole</name>
+                </activeMoietyName>
+                <unit>mg/l</unit>
+                <analyteIdList>
+                    <analyteId>fluconazole</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>auc24</targetType>
+                        <targetValues>
+                            <unit>h*mg/l</unit>
+                            <min>
+                                <standardValue>400</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>1000</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>800</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>1000</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>200</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments/>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>fluconazole</groupId>
+                <pkModelId>linear.1comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>fluconazole</analyteId>
+                        <unit>mg/l</unit>
+                        <molarMass>
+                            <value>306.271</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>Fluconazole is a small molecule : C13H12F2N6O</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>mixed</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.04</standardValue>
+                                </sigma>
+                                <sigma>
+                                    <standardValue>0.027</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>0.015</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>postnatalage</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>gestationalage</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>creatinine</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>creatinine_dichotomized</id>
+                                                <type>bool</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            TVCL = 0.015 * Math.pow((bodyweight/1000), 0.75) * Math.pow((gestationalage/26), 1.739) * Math.pow((postnatalage/14), 0.237) * Math.pow(creatinine, -4.896*creatinine_dichotomized);
+                                            
+                                            return TVCL;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.33</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>Invalid CL</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>1.024</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            TVV = 1.024 * Math.pow((bodyweight/1000), 1) ;
+                                            return TVV ;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.24</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>Invalid V</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations>
+                        <correlation>
+                            <param1>CL</param1>
+                            <param2>V</param2>
+                            <value>0.12</value>
+                            <comments/>
+                        </correlation>
+                    </correlations>
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>parenteralSolution</formulation>
+                <administrationName>Intravenous drip</administrationName>
+                <administrationRoute>intravenousDrip</administrationRoute>
+                <absorptionModel>infusion</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>fluconazole</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>6</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>1</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>100</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>0.5</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>24</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>12</value>
+                            <value>24</value>
+                            <value>48</value>
+                            <value>72</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <availableInfusions>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>1</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>1</value>
+                        </fixedValues>
+                    </availableInfusions>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                </absorptionParameters>
+            </formulationAndRoute>
+        </formulationAndRoutes>
+        <timeConsiderations>
+            <halfLife>
+                <unit>h</unit>
+                <duration>
+                    <standardValue>50</standardValue>
+                    <aprioriComputation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>gestationalage</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                if (gestationalage < 30) {
+                                  return 30;
+                                }
+                                else {
+                                  return 50;
+                                }
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </aprioriComputation>
+                </duration>
+                <multiplier>10</multiplier>
+                <comments>
+                    <comment lang='en'>half-life averages 30 hours for 23-29week gestational infants, 50 hours for 30-40 week gestational infants</comment>
+                </comments>
+            </halfLife>
+            <outdatedMeasure>
+                <unit>d</unit>
+                <duration>
+                    <standardValue>15</standardValue>
+                </duration>
+                <comments>
+                    <comment lang='en'>invalid</comment>
+                </comments>
+            </outdatedMeasure>
+        </timeConsiderations>
+        <comments/>
+    </drugModel>
+</model>
