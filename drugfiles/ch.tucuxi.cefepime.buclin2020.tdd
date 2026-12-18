@@ -48,7 +48,7 @@
             </drugName>
             <drugDescription>
                 <desc lang='en'>Cefepime is a fourth generation cephalosporins active against gram-positive cocci and a broad array of gram-negative bacteria, including P. aeruginosa and Enterobacteriaceae with inducible chromosomal beta-lactamases. Its bactericidal activity is time-dependent and considered optimal if free plasma concentrations are kept above 4 times the MIC of the targeted infectious agent (MIC&lt;=1 mg/L for most sensitive bacterias) over 100% of the dosing interval. However, severe neurological toxicity may occur if trough concentrations exceed 20 mg/L under intermittent injections or 40 mg/L under constant infusion.</desc>
-                <desc lang='fr'>&quot;Le céfépime est une céphalosporine de quatrième génération, active contre les cocci Gram positifs et un large éventail de bactéries Gram négatives, y compris P. aeruginosa et les Enterobacteriaceae possédant des bêta-lactamases chromosomiques inductibles. Son activité bactéricide dépend du temps et est considérée optimale si les concentrations plasmatiques libres restent supérieures à 4 fois la CIM de l’agent infectieux ciblé (CIM ≤ 1 mg/L pour la plupart des bactéries sensibles) pendant 100 % de l’intervalle de dosage. Cependant, une toxicité neurologique sévère peut survenir si les concentrations résiduelles dépassent 20 mg/L lors d’injections intermittentes ou 40 mg/L lors d’une perfusion continue.</desc>
+                <desc lang='fr'>La céfépime est une céphalosporine de quatrième génération, active contre les cocci Gram positifs et un large éventail de bactéries Gram négatives, y compris P. aeruginosa et les Enterobacteriaceae possédant des bêta-lactamases chromosomiques inductibles. Son activité bactéricide dépend du temps et est considérée optimale si les concentrations plasmatiques libres restent supérieures à 4 fois la CIM de l’agent infectieux ciblé (CIM ≤ 1 mg/L pour la plupart des bactéries sensibles) pendant 100 % de l’intervalle de dosage. Cependant, une toxicité neurologique sévère peut survenir si les concentrations résiduelles dépassent 22 mg/L lors d’injections intermittentes ou 35-45 mg/L lors d’une perfusion continue.</desc>
             </drugDescription>
             <tdmStrategy>
                 <text lang='en'>A trough plasma or serum concentration should be measured at steady-state, i.e. practically after at least 3 doses, in most patients receiving cefepime for a critical condition such as sepsis, febrile neutropenia, severe pneumonia or lung infection in cystic fibrosis. Optimal treatment efficacy is considered warranted if concentrations are maintained above 4 times the MIC of the targeted bacteria, i.e. if the trough conentration is above this threshold. In the absence of information on the actual MIC of the strain involved in a patient&apos;s infection, an empirical MIC of 1 mg/L is usually considered, corresponding to a target of 4 mg/L for the trough concentration.
@@ -190,8 +190,8 @@
                     <name lang='fr'>sexe</name>
                 </covariateName>
                 <description>
-                    <desc lang='en'>It indicates if the patient is a male (=0), a female (=1), or unknown (=0.5). The default value is 0.5.</desc>
-                    <desc lang='fr'>Cela indique si le patien est un homme (=0), une femme (=1), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
+                    <desc lang='en'>It indicates if the patient is a male (=1), a female (=0), or unknown (=0.5). The default value is 0.5.</desc>
+                    <desc lang='fr'>Cela indique si le patien est un homme (=1), une femme (=0), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
                 </description>
                 <unit>
                 </unit>
@@ -308,7 +308,7 @@
                             </inputs>
                             <code>
                                 <![CDATA[
-                                return (scr >= 0);								
+                                return (creatinine >= 0);								
                                 ]]>
                             </code>
                         </softFormula>
@@ -475,8 +475,8 @@
                                         </inputs>
                                         <code>
                                             <![CDATA[
-                                            											TVV1 = 0.2 * bodyweight;
-                                            											return TVV1;
+                                            TVV1 = 0.2 * bodyweight;
+                                            return TVV1;
                                             ]]>
                                         </code>
                                     </softFormula>
