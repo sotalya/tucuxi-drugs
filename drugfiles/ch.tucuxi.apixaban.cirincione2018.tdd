@@ -428,7 +428,7 @@
                             </inputs>
                             <code>
                                 <![CDATA[
-                                return ((nvaf >= 0.0) && (nvaf <= 1.0));
+                                return ((dis_nvaf >= 0.0) && (dis_nvaf <= 1.0));
                                 ]]>
                             </code>
                         </softFormula>
