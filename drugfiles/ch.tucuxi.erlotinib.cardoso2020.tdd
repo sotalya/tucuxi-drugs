@@ -1,0 +1,646 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Anne Ravix</revisionAuthorName>
+                <institution>Center for Research and Innovation in Clinical Pharmaceutical Sciences, Lausanne University Hospital (CHUV), Switzerland</institution>
+                <email>anne.ravix@chuv.ch</email>
+                <date>2022-10-11</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-27</date>
+                <comments>
+                    <comment lang='en'>Added DOI reference. Harmonized covariates settings.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>L01EB02</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>erlotinib</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Erlotinib</name>
+                <name lang='fr'>Erlotinib</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Erlotinib is an oral first-generation epidermal growth factor receptor (EGFR) tyrosine kinase inhibitor approved for nonesmall cell lung cancers (NSCLC) with EGFR-activating mutations.</desc>
+                <desc lang='fr'>L’erlotinib est un inhibiteur oral de la tyrosine kinase du récepteur du facteur de croissance épidermique (EGFR) de première génération, approuvé pour les cancers du poumon non à petites cellules (CPNPC) présentant des mutations activatrices de l’EGFR.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>To be determined.</text>
+                <text lang='fr'>À déterminer.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population Pharmacokinetics of Erlotinib in Patients With Nonesmall Cell Lung Cancer: Its Application for Individualized Dosing Regimens in Older Patients</name>
+            </studyName>
+            <studyAuthors>Evelina Cardoso, Monia Guidi, Nihel Khoudour, Pascaline Boudou-Rouquette, Elizabeth Fabre, Camille Tlemsani, Jennifer Arrondeau, François Goldwasser, Michel Vidal, Marie Paule Schneider, Anna Dorothea Wagner, Nicolas Widmer, Benoit Blanchet, and Chantal Csajka.</studyAuthors>
+            <description>
+                <desc lang='en'>Erlotinib is an oral first-generation epidermal growth factor receptor (EGFR) tyrosine kinase inhibitor approved for nonesmall cell lung cancers (NSCLC) with EGFR-activating mutations. Older patients experience more toxicities compared with younger patients at the standard recommended dose of 150 mg once daily. The aims of this study were to describe the pharmacokinetic profile of erlotinib in unselected patients with NSCLC, to quantify and explain its variability, to challenge the standard recommended dose in older patients, and to propose clinical recommendations for the therapeutic management of patients taking erlotinib.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@ARTICLE{Cardoso2020-gh,
+                                        title    = "Population Pharmacokinetics of Erlotinib in Patients With Non-small Cell Lung Cancer: Its Application for Individualized Dosing Regimens in Older Patients",
+                                        author   = "Cardoso, Evelina and Guidi, Monia and Khoudour, Nihel and
+                                        Boudou-Rouquette, Pascaline and Fabre, Elizabeth and Tlemsani, Camille and Arrondeau, Jennifer and Goldwasser, Fran{\c c}ois and Vidal, Michel and Schneider, Marie Paule and Wagner, Anna Dorothea and Widmer, Nicolas and Blanchet, Benoit and Csajka, Chantal",
+                                        abstract = "PURPOSE: Erlotinib is an oral first-generation epidermal growth factor receptor (EGFR) tyrosine kinase inhibitor approved for non-small cell lung cancers (NSCLC) with EGFR-activating mutations. Older patients experience more toxicities compared with younger patients at the standard recommended dose of 150 mg once daily. The aims of this study were to describe the pharmacokinetic profile of erlotinib in unselected patients with NSCLC, to quantify and explain its variability, to challenge the standard recommended dose in older patients, and to propose clinical recommendations for the therapeutic management of patients taking erlotinib. METHODS: A population pharmacokinetic model was developed using erlotinib plasma concentrations collected from patients with NSCLC participating in a routine therapeutic drug monitoring program (with the nonlinear mixed effect modeling program NONMEM). Relevant demographic characteristics, clinical factors, and co-medications were tested as potential covariates. An independent dataset was used for model validation. Simulations based on the final model allowed comparison of expected erlotinib concentrations under standard and alternative dosing regimens for smokers and for several age groups. FINDINGS: A total of 481 erlotinib plasma concentrations from 91 patients with NSCLC were used for model building and 239 plasma drug concentrations from 107 patients for model validation. A one-compartment model with first-order absorption and elimination provided the best fit. Average erlotinib CL/F with interindividual variability (\%CV) was 3.8 L/h (41.5\%), and V/F was 166 L (53.8\%). The absorption rate constant was 1.48 h(-1). The external validation showed a negligible bias of -4\% (95\% CI, -7 to -1) in the individual predictions, with a precision of 23\%. Current smoking and use of proton pump inhibitors were associated with higher CL/F, whereas age was associated with lower CL/F. Simulations suggest that a lower dose in older patients would decrease the risk of overexposure. IMPLICATIONS: This large cohort study confirms the substantial interindividual variability in erlotinib plasma exposure and the impact of smoking and proton pump inhibitor intake. This large variability in erlotinib pharmacokinetics indicates that the standard recommended dose of 150 mg once daily is likely not appropriate to reach the expected concentrations in each patient. Concentration monitoring should be performed to individually adjust the erlotinib dosing regimen. The observed decrease in erlotinib CL/F with age suggests that a lower starting daily dose of 100 mg with concentration-guided dose adjustment would prevent overexposure and potential toxicity in older frail patients with co-morbidities.",
+                                        journal  = "Clin Ther",
+                                        volume   =  42,
+                                        number   =  7,
+                                        pages    = "1302--1316",
+                                        month    =  jul,
+                                        year     =  2020,
+                                        address  = "United States",
+                                        keywords = "erlotinib; older patients; population pharmacokinetics;
+                                        therapeutic drug monitoring",
+                                        language = "en"
+                                        }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1016/j.clinthera.2020.05.008]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>erlotinib</drugId>
+        <drugModelId>ch.tucuxi.erlotinib.cardoso2020</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adult patients treated with erlotinib for cell lung cancers, aged 26-93 years, weight 36-115 kg.</desc>
+                <desc lang='fr'>Patients adultes traités par erlotinib pour un cancer du poumon, âgés de 26 à 93 ans, pesant de 36 à 115 kg.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 36 and 115 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 36 et 115 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 36) && (bodyweight <= 115));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 25 to 93 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 25 à 93 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 25) && (age <= 93));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>64</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>68</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>smoker</covariateId>
+                <covariateName>
+                    <name lang='en'>smoker</name>
+                    <name lang='fr'>fumeur</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is currently smoking (=1), or not (=0). The default and unknown value is 0.5.</desc>
+                    <desc lang='fr'>Cela indique si le patient est fumeur (=1), ou non (=0). La valeur par défaut et inconnu est 0.5.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Smoker must be 0, 0.5, or 1.</text>
+                        <text lang='fr'>Fumeur doit être 0, 0.5 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>smoker</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((smoker == 0.0) || (smoker == 0.5) || (smoker == 1.0));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>comed_ppi</covariateId>
+                <covariateName>
+                    <name lang='en'>proton pump inhibitors co-administration</name>
+                    <name lang='fr'>co-administration d&apos;inhibiteurs de la pompe à protons</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient receives a proton pump inhibitors co-administration (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit une co-administration d&apos;inhibiteurs de la pompe à protons (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Proton pump inhibitors co-administration must be 0 or 1.</text>
+                        <text lang='fr'>La co-administration d&apos;inhibiteurs de la pompe à protons doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_ppi</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((comed_ppi == 0) || (comed_ppi == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>erlotinib</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Erlotinib</name>
+                </activeMoietyName>
+                <unit>ug/l</unit>
+                <analyteIdList>
+                    <analyteId>erlotinib</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>ug/l</unit>
+                            <min>
+                                <standardValue>500</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>1820</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>1200</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>1820</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>500</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments>
+                            <comment lang='en'>These ranges are appropriate for physicians,
+                                                                                                                                who aim to target a low concentration to prevent
+                                                                                                                                severe adverse events or a high concentration to
+                                                                                                                ensure treatment efficacy.</comment>
+                        </comments>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>erlotinib</groupId>
+                <pkModelId>linear.1comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>erlotinib</analyteId>
+                        <unit>ug/l</unit>
+                        <molarMass>
+                            <value>393.4357</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>Erlotinib is an oral first-generation
+                                                                                                                                                                                                                                                    epidermal growth factor receptor (EGFR) tyrosine
+                                                                                                                                                                                                                                                    kinase inhibitor approved for nonesmall cell lung
+                                                                                                                                                                                                                        cancers (NSCLC) with EGFR-activating mutations.</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>proportional</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.31</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>3.8</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>age</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>smoker</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>comed_ppi</id>
+                                                <type>bool</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            TVCL = 3.8 * (1 - 0.71 * ((age -68)/68)) * (1+ 0.49*smoker) + (1 + 0.37*comed_ppi);
+                                            return TVCL;
+                                            
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.415</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>CL must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>166</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.538</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>V must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>oralSolution</formulation>
+                <administrationName>oral</administrationName>
+                <administrationRoute>oral</administrationRoute>
+                <absorptionModel>extra</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>erlotinib</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>150</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>25</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>400</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>25</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>24</standardValue>
+                        </default>
+                        <fixedValues />
+                    </availableIntervals>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                    <parameterSetAnalyteGroup>
+                        <analyteGroupId>erlotinib</analyteGroupId>
+                        <absorptionModel>extra</absorptionModel>
+                        <parameterSet>
+                            <parameters>
+                                <parameter>
+                                    <parameterId>F</parameterId>
+                                    <unit>%</unit>
+                                    <parameterValue>
+                                        <standardValue>1</standardValue>
+                                    </parameterValue>
+                                    <bsv>
+                                        <bsvType>none</bsvType>
+                                        <stdDevs />
+                                    </bsv>
+                                    <validation>
+                                        <errorMessage>
+                                            <text lang='fr'>F should be between 0 and 1</text>
+                                        </errorMessage>
+                                        <operation>
+                                            <softFormula>
+                                                <inputs>
+                                                    <input>
+                                                        <id>F</id>
+                                                        <type>double</type>
+                                                    </input>
+                                                </inputs>
+                                                <code>
+                                                    <![CDATA[
+                                                    return ((F <= 1.0) && (F > 0.0));
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                    <parameter>
+                                        <parameterId>Ka</parameterId>
+                                        <unit>h-1</unit>
+                                        <parameterValue>
+                                            <standardValue>1.48</standardValue>
+                                        </parameterValue>
+                                        <bsv>
+                                            <bsvType>none</bsvType>
+                                            <stdDevs />
+                                        </bsv>
+                                        <validation>
+                                            <errorMessage>
+                                                <text lang='fr'>Ka should be positive</text>
+                                            </errorMessage>
+                                            <operation>
+                                                <softFormula>
+                                                    <inputs>
+                                                        <input>
+                                                            <id>Ka</id>
+                                                            <type>double</type>
+                                                        </input>
+                                                    </inputs>
+                                                    <code>
+                                                        <![CDATA[
+                                                            return (return Ka > 0.0);
+                                                        ]]>
+                                                    </code>
+                                                </softFormula>
+                                                <comments/>
+                                            </operation>
+                                            <comments/>
+                                        </validation>
+                                        <comments/>
+                                    </parameter>
+                                </parameters>
+                                <correlations />
+                            </parameterSet>
+                        </parameterSetAnalyteGroup>
+                    </absorptionParameters>
+                </formulationAndRoute>
+            </formulationAndRoutes>
+            <timeConsiderations>
+                <halfLife>
+                    <unit>h</unit>
+                    <duration>
+                        <standardValue>36</standardValue>
+                    </duration>
+                    <multiplier>15</multiplier>
+                    <comments>
+                        <comment lang='en'>15 half life to steady state</comment>
+                    </comments>
+                </halfLife>
+                <outdatedMeasure>
+                    <unit>d</unit>
+                    <duration>
+                        <standardValue>1</standardValue>
+                    </duration>
+                    <comments/>
+                </outdatedMeasure>
+            </timeConsiderations>
+            <comments/>
+        </drugModel>
+    </model>
