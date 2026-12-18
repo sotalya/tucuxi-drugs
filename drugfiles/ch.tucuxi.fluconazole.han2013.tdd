@@ -1,0 +1,871 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Anne Ravix</revisionAuthorName>
+                <institution>Center for Research and Innovation in Clinical Pharmaceutical Sciences, Lausanne University Hospital (CHUV), Switzerland</institution>
+                <email>anne.ravix@chuv.ch</email>
+                <date>2022-08-29</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-27</date>
+                <comments>
+                    <comment lang='en'>Added DOI reference. Harmonized covariate settings.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J02AC01</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>fluconazole</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Fluconazole</name>
+                <name lang='fr'>Fluconazole</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Fluconazole is a prescription antifungal medication that belongs to the azole class. It is primarily used to treat various fungal infections. It  works by targeting a key enzyme (lanosterol 14-alpha-demethylase) responsible for building a crucial cell wall component (ergosterol) in fungi. By blocking this enzyme, Fluconazole prevents the fungus from forming a normal cell wall, leading to the buildup of abnormal sterols. These abnormal sterols weaken the fungal cell wall, hindering its growth. Fluconazole&apos;s mechanism of action means it has a much greater effect on this enzyme in fungi compared to the same enzyme in human cells. This selectivity helps minimize side effects.</desc>
+                <desc lang='fr'>Le fluconazole est un médicament antifongique sur ordonnance appartenant à la classe des azolés. Il est principalement utilisé pour traiter diverses infections fongiques. Il agit en ciblant une enzyme clé (la lanostérol 14-alpha-déméthylase) responsable de la synthèse d’un composant essentiel de la paroi cellulaire des champignons (l’ergostérol). En bloquant cette enzyme, le fluconazole empêche le champignon de former une paroi cellulaire normale, entraînant l’accumulation de stérols anormaux. Ces stérols anormaux affaiblissent la paroi cellulaire fongique, freinant sa croissance. Le mécanisme d’action du fluconazole signifie qu’il a un effet beaucoup plus important sur cette enzyme chez les champignons que sur la même enzyme dans les cellules humaines. Cette sélectivité contribue à minimiser les effets secondaires.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>To predict the effectiveness of fluconazole therapy, dose/MIC or area under the free drug concentration time curve (fAUC)/MIC can be monitored.</text>
+                <text lang='fr'>Pour prédire l’efficacité d’une thérapie par fluconazole, le rapport dose/CMI ou l’aire sous la courbe des concentrations libres en fonction du temps (fAUC)/CMI peut être surveillée.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population Pharmacokinetic Analysis of Fluconazole To Predict Therapeutic Outcome in Burn Patients with Candida Infection</name>
+            </studyName>
+            <studyAuthors>Seunghoon Han, Jimyon Kim, Haejun Yim, Jun Hur, Wonkeun Song, Jongtae Lee, Sangil Jeon, Taegon Hong, Heungjeong Woo, Dong-Seok Yima</studyAuthors>
+            <description>
+                <desc lang='en'>The pharmacokineticproperty of fluconazole might be significantly altered in major burn patients by medical interventions and physiologic changes. In this study, the aims were to investigate fluconazole PK in burn patients using a population approach and to recommend the optimal fluconazole regimen based upon the predicted therapeutic outcome. At steady state, blood samples for PK analysis were obtained from 60 burn patients receiving between 100 and 400 mg fluconazole daily. A mixed-effect modeling was performed and the therapeutic outcome of antifungal therapy was predicted for 10,000 virtual patients using NONMEM. MIC values were sampled from the MIC distribution at the study site. When the same dose was given, the plasma concentration of fluconazole was predicted to be lower in burn patients compared to the nonburn population because of the large PK parameter.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Han2013,
+                      title = {Population pharmacokinetic analysis of fluconazole to predict therapeutic outcome in burn patients with Candida infection},
+                      journal = {Antimicrobial Agents and Chemotherapy},
+                      volume = {57},
+                      number = {2},
+                      pages = {1006–1011},
+                      year = {2013},
+                      doi = {10.1128/aac.01372-12},
+                      url = {https://doi.org/10.1128/aac.01372-12},
+                      author = {Seunghoon Han and Jimyon Kim and Haejun Yim and Jun Hur and Wonkeun Song and Jongtae Lee and Sangil Jeon and Taegon Hong and Heungjeong Woo and Dong-Seok Yim},
+                      keywords = {Fluconazole, Burn Patients, Candida Infection, Population Pharmacokinetics, Therapeutic Outcome},
+                      abstract = {The pharmacokinetic (PK) property of fluconazole might be significantly altered in major burn patients by medical interventions and physiologic changes. In this study, our aims were to investigate fluconazole PK in burn patients using a population approach and to recommend the optimal fluconazole regimen based upon the predicted therapeutic outcome. At steady state, blood samples for PK analysis were obtained from 60 burn patients receiving between 100 and ~400 mg fluconazole daily. A mixed-effect modeling was performed and the therapeutic outcome of antifungal therapy was predicted for 10,000 virtual patients using NONMEM (version 7.2). MIC values were sampled from the MIC distribution at the study site. An area under the free drug concentration-time curve (fAUC)/MIC measurement of >25 h was used as the criterion for therapeutic success. When the same dose was given, the plasma concentration of fluconazole was predicted to be lower in burn patients compared to the nonburn population because of the large PK parameter (clearance, volume of distribution) estimates and continuous renal replacement therapy (CRRT). This tendency was particularly predominant when the patients were within 30 postburn days. Based upon our findings, 400 mg/day fluconazole is recommended to obtain therapeutic successes in major burn patients.}
+                    }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1128/aac.01372-12]]>
+                </reference>
+            </references>
+        </study>
+        <comments>
+            <comment lang='en'>Medication sheet completed using an aritcle given in the DDM 2021 class.</comment>
+        </comments>
+    </head>
+    <drugModel>
+        <drugId>fluconazole</drugId>
+        <drugModelId>ch.tucuxi.fluconazole.han2013</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adult patients treated with fluconazole for fungal infections, aged 20-82 years, weight 40-90 kg, creatinine clearance 20-285 mL/min.</desc>
+                <desc lang='fr'>Patients adultes traités par fluconazole pour des infections fongiques, âgés de 20 à 82 ans, pesant de 40 à 90 kg, avec une clairance de la créatinine de 20 à 285 mL/min.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 20 to 82 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 20 à 82 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 20) && (age <= 82));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population with creatinine clearance between 20 and 285 mL/min.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population ayant une clairance de la créatinine comprise entre 20 et 285 mL/min.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>clcr</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>clcr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((clcr >= 20) && (clcr <= 285));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 40 and 90 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 40 et 90 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 40) && (bodyweight <= 90));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>50.3</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>65.6</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>clcr</covariateId>
+                <covariateName>
+                    <name lang='en'>creatinine clearance</name>
+                    <name lang='fr'>clairance de la créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s creatinine clearance in mL/min.</desc>
+                    <desc lang='fr'>Clairance de la créatinine du patient en mL/min.</desc>
+                </description>
+                <unit>ml/min</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>123.5</standardValue>
+                    <aprioriComputation>
+                        <hardFormula>eGFR_CockcroftGaultGeneral</hardFormula>
+                        <comments/>
+                    </aprioriComputation>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Creatinine clearance must be positive.</text>
+                        <text lang='fr'>La clairance de la créatinine doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>clcr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (clcr >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments>
+                    <comment lang='en'>Creatinine clearance is calculated with Cockcroft Gault formula</comment>
+                </comments>
+            </covariate>
+            <covariate>
+                <covariateId>timefromburninjury</covariateId>
+                <covariateName>
+                    <name lang='en'>time from burn injury</name>
+                    <name lang='fr'>temps depuis la brûlure</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the burn injury is older than 30 days (=0), or not (=1). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si la brûlure est plus vieille que 30 jours (=0), ou non (=1).</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Time from burn injurymust be 0 or 1.</text>
+                        <text lang='fr'>Le temps depuis la brûlure doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>timefromburninjury</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((timefromburninjury ==0) || (timefromburninjury == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>comed_ccrt</covariateId>
+                <covariateName>
+                    <name lang='en'>continuous renal replacement therapy co-administration</name>
+                    <name lang='fr'>co-administration pour la thérapie continue de remplacement rénal</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient receives a co-administration for continuous renal replacement therapy (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient reçoit une co-administration pour la thérapie continue de remplacement rénal (=1), ou non (=0). la valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Continuous renal replacement therapy co-administrationmust be 0 or 1.</text>
+                        <text lang='fr'>Co-administration pour la thérapie continue de remplacement rénal doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>comed_ccrt</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((comed_ccrt == 0) || (comed_ccrt == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>dis_sepsis</covariateId>
+                <covariateName>
+                    <name lang='en'>sepsis condition</name>
+                    <name lang='fr'>condition de sepsis</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient suffers from sepsis condition (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient souffre du sepsis (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Sepsis condition must be 0 or 1.</text>
+                        <text lang='fr'>La condition de sepsis doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>dis_sepsis</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((dis_sepsis ==0 ) || (dis_sepsis ==1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>dis_edema</covariateId>
+                <covariateName>
+                    <name lang='en'>edema</name>
+                    <name lang='fr'>oedème</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient has an edema (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient a un oedème (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Edema must be 0 or 1.</text>
+                        <text lang='fr'>Oedème doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>dis_edema</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((dis_edema == 0) || (dis_edema == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>sex</covariateId>
+                <covariateName>
+                    <name lang='en'>sex</name>
+                    <name lang='fr'>sexe</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is a male (=1), a female (=0), or unknown (=0.5). The default value is 0.5.</desc>
+                    <desc lang='fr'>Cela indique si le patient est un homme (=1), une femme (=0), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
+                </description>
+                <unit>
+                </unit>
+                <covariateType>sex</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Sex must be 0, 0.5, or 1.</text>
+                        <text lang='en'>Le sexe doit être 0, 0.5 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>sex</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((sex == 0) || (sex == 0.5) || (sex == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>creatinine</covariateId>
+                <covariateName>
+                    <name lang='en'>serum creatinine concentration</name>
+                    <name lang='fr'>concentration de sérum créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s serum creatinine concentration in umol/L.</desc>
+                    <desc lang='fr'>Concentration de sérum créatinine du patient en umol/L.</desc>
+                </description>
+                <unit>umol/l</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>70</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Serum creatinine concentration must be positive.</text>
+                        <text lang='fr'>La concentration de sérum créatinine doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>creatinine</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (creatinine > 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>fluconazole</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Fluconazole</name>
+                </activeMoietyName>
+                <unit>mg/l</unit>
+                <analyteIdList>
+                    <analyteId>fluconazole</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>auc24</targetType>
+                        <targetValues>
+                            <unit>h*mg/l</unit>
+                            <min>
+                                <standardValue>25</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>100</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>50</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>150</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>25</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments/>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>fluconazole</groupId>
+                <pkModelId>linear.1comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>fluconazole</analyteId>
+                        <unit>mg/l</unit>
+                        <molarMass>
+                            <value>306.3</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>Fluconazole is a synthetic triazole with antifungal activity. Fluconazole preferentially inhibits fungal cytochrome P-450 sterol C-14 alpha-demethylation, resulting in the accumulation of fungal 14 alpha-methyl sterols, the loss of normal fungal sterols, and fungistatic activity. Mammalian cell demethylation is much less sensitive to fluconazole inhibition.</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>proportional</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.33</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>1.75</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>clcr</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>dis_sepsis</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>timefromburninjury</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>comed_ccrt</id>
+                                                <type>bool</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            if(comed_ccrt) with_CRRT = 1;
+                                            else with_CRRT = 0 ;
+                                            
+                                            if(dis_sepsis) with_sepsis = 1;
+                                            else with_sepsis = 0;
+                                            
+                                            if(timefromburninjury) TBI_inf30 = 1;
+                                            else TBI_inf30 = 0;
+                                            
+                                            TVCL = (1-with_CRRT)*(0.693+clcr/120*0.557+0.504*TBI_inf30+with_sepsis*(-0.369))+with_CRRT*1.85;
+                                            
+                                            return TVCL;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.357</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>CL must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments>
+                                <comment lang='en'>Between subject variability on CL depends of CRRT (if CRRT =1, BSV = 0.161, else if CRRT = 0, BSV = 0.357 )</comment>
+                            </comments>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>59.9</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>dis_edema</id>
+                                                <type>bool</type>
+                                            </input>
+                                            <input>
+                                                <id>timefromburninjury</id>
+                                                <type>bool</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            if(timefromburninjury) TBI_inf30 = 1;
+                                            else TBI_inf30 = 0 ;
+                                            
+                                            if(dis_edema) with_edema = 1;
+                                            else with_edema=0 ;
+                                            
+                                            TVV = (bodyweight/65)*50.3 + with_edema*13.6 + TBI_inf30 *9.61;
+                                            
+                                            return TVV;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.174</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>V must be positive</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V > 0.0;
+                                            
+                                            
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>parenteralSolution</formulation>
+                <administrationName>infusion</administrationName>
+                <administrationRoute>intravenousDrip</administrationRoute>
+                <absorptionModel>infusion</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>fluconazole</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>200</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>50</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>800</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>50</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>24</standardValue>
+                        </default>
+                        <fixedValues />
+                    </availableIntervals>
+                    <availableInfusions>
+                        <unit>min</unit>
+                        <default>
+                            <standardValue>30</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>10</value>
+                            <value>20</value>
+                            <value>30</value>
+                            <value>40</value>
+                        </fixedValues>
+                    </availableInfusions>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                </absorptionParameters>
+            </formulationAndRoute>
+        </formulationAndRoutes>
+        <timeConsiderations>
+            <halfLife>
+                <unit>h</unit>
+                <duration>
+                    <standardValue>24</standardValue>
+                </duration>
+                <multiplier>9</multiplier>
+                <comments/>
+            </halfLife>
+            <outdatedMeasure>
+                <unit>d</unit>
+                <duration>
+                    <standardValue>1</standardValue>
+                </duration>
+                <comments />
+            </outdatedMeasure>
+        </timeConsiderations>
+        <comments/>
+    </drugModel>
+</model>
