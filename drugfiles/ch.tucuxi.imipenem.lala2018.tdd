@@ -1,0 +1,821 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Celine Cathelaz</revisionAuthorName>
+                <institution>CHUV</institution>
+                <email>celine.cathelaz@chuv.ch</email>
+                <date>2022-10-14</date>
+                <comments/>
+            </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Guillaume Jeanneret</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>guillaume.jeanneret@heig-vd.ch</email>
+                <date>2025-08-27</date>
+                <comments>
+                    <comment lang='en'>Added DOI reference. Harmonized covariates settings.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J01DH51</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>imipenem</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Imipenem</name>
+                <name lang='fr'>Imipénem</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Imipenem is a carbapenem antibiotic used to treat a variety of bacterial infections, including those of the heart, lungs, bladder, kidneys, skin, and more. It is often administered in combination with cilastatin to enhance its effectiveness and reduce kidney toxicity. Imipenem has a broad spectrum of activity against both gram-positive and gram-negative bacteria, including many resistant strains. It is classified as a semisynthetic thienamycin.</desc>
+                <desc lang='fr'>L'imipénem est un antibiotique de la famille des carbapénèmes utilisé pour traiter diverses infections bactériennes, notamment celles du coeur, des poumons, de la vessie, des reins, de la peau, et d'autres encore. Il est souvent administré en association avec la cilastatine afin d'augmenter son efficacité et de réduire la toxicité rénale. L'imipénem possède un large spectre d'activité contre les bactéries à Gram positif et Gram négatif, y compris de nombreuses souches résistantes. Il est classé parmi les thiénamycines semi-synthétiques.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>Minimal rate: 1 mg/L. To be completed.</text>
+                <text lang='fr'>Dosage minimum: 1 mg/L. À compléter.</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Simplification of Imipenem Dosing by Removal of Weight-Based Adjustments</name>
+            </studyName>
+            <studyAuthors>M. Lala, M. Brown, B. Kantesaria, B. Walker, A. Paschke, M. L. Rizk</studyAuthors>
+            <description>
+                <desc lang='en'>In patients with renal insufficiency, dose adjustments based on creatinine clearance and body weight have been a component of imipenem dosage instructions. The objective of the current analysis was to provide revised dosing recommendations by evaluating the impact of creatinine clearance and body weight on the pharmacokinetics of imipenem. A population pharmacokinetics model was developed with data from 465 patients and 3300 pharmacokinetic samples. Simulations provided data to support revision of the dosing recommendations to remove body weight-adjusted dosing, and the analysis formed the basis for updates that are reflected on the current imipenem label for both the United States and Europe. The optimized regimen provided an advantage in terms of improved target attainment at breakpoint minimum inhibitory concentration values of 1 and 2 μg/mL, as low-body-weight patients maintained &gt;90% probability of target attainment compared to &lt;90% probability of target attainment achieved with the previously approved regimen. It was concluded that additional dose adjustments for body weight were not necessary and the new scheme would simplify dosing while maintaining patient safety and efficacy.</desc>
+            </description>
+            <references>
+                <reference type='bibtex'>
+                    <![CDATA[@article{Lala2019,
+                                                              title = {Simplification of Imipenem Dosing by Removal of Weight-Based Adjustments},
+                                                              author = {Lala, Mallika and Brown, Michelle and Kantesaria, Bhavna and Walker, Brittany and Paschke, Amanda and Rizk, Matthew L},
+                                                              journal = {Journal of Clinical Pharmacology},
+                                                              volume = {59},
+                                                              number = {5},
+                                                              pages = {646--653},
+                                                              year = {2019},
+                                                              doi = {10.1002/jcph.1356},
+                                                              url = {https://doi.org/10.1002/jcph.1356},
+                                                              abstract = {In patients with renal insufficiency, dose adjustments based on creatinine clearance and body weight have been a component of imipenem dosage instructions. The objective of the current analysis was to provide revised dosing recommendations by evaluating the impact of creatinine clearance and body weight on the pharmacokinetics of imipenem. A population pharmacokinetics model was developed with data from 465 patients and 3300 pharmacokinetic samples. Simulations provided data to support revision of the dosing recommendations to remove body weight-adjusted dosing, and the analysis formed the basis for updates that are reflected on the current imipenem label for both the United States and Europe. The optimized regimen provided an advantage in terms of improved target attainment at breakpoint minimum inhibitory concentration values of 1 and 2 μg/mL, as low-body-weight patients maintained >90% probability of target attainment compared to <90% probability of target attainment achieved with the previously approved regimen. It was concluded that additional dose adjustments for body weight were not necessary and the new scheme would simplify dosing while maintaining patient safety and efficacy.},
+                                                              keywords = {Imipenem, Dosing, Weight-Based Adjustments, Renal Insufficiency, Pharmacokinetics, Population Pharmacokinetics, Clinical Pharmacology}
+                                                            }]]>
+                </reference>
+                <reference type='doi'>
+                    <![CDATA[https://doi.org/10.1002/jcph.1356]]>
+                </reference>
+            </references>
+        </study>
+        <comments/>
+    </head>
+    <drugModel>
+        <drugId>imipenem</drugId>
+        <drugModelId>ch.tucuxi.imipenem.lala2018</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adult patients treated with imipenem for bacterial infections, aged 18-88 years, 43-180 kg, creatinine clearance 8-406 mL/min.</desc>
+                <desc lang='fr'>Patients adultes traités par imipénem pour des infections bactériennes, âgés de 18 à 88 ans, pesant de 43 à 180 kg, avec une clairance de la créatinine comprise entre 8 et 406 mL/min.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 18 to 88 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population agée de 18 à 88 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((age >= 18) && (age <= 88));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population with creatinine clearance between 8 and 406 mL/min.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population ayant une clairance de la créatinine comprise entre 8 et 406 mL/min.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>clcr</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>clcr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((clcr >= 8) && (clcr <= 406)) ;
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 43 and 180 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 43 et 180 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((bodyweight >= 43) && (bodyweight <= 180)) ;
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </checkOperation>
+                    <comments/>
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='en'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>78</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (bodyweight >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>clcr</covariateId>
+                <covariateName>
+                    <name lang='en'>creatinine clearance</name>
+                    <name lang='fr'>clairance de la créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s creatinine clearance in mL/min.</desc>
+                    <desc lang='fr'>Clairance de la créatinine du patient en mL/min.</desc>
+                </description>
+                <unit>ml/min</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>122</standardValue>
+                    <aprioriComputation>
+                        <hardFormula>eGFR_CockcroftGaultGeneral</hardFormula>
+                        <comments/>
+                    </aprioriComputation>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Creatinine clearance must be positive.</text>
+                        <text lang='fr'>La clairance de la créatinine doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>clcr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((clcr >= 8) && (clcr <= 406)) ;
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>sex</covariateId>
+                <covariateName>
+                    <name lang='en'>sex</name>
+                    <name lang='fr'>sexe</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is a male (=1), a female (=0), or unknown (=0.5). The default value is 0.5.</desc>
+                    <desc lang='fr'>Cela indique si le patient est un homme (=1), une femme (=0), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
+                </description>
+                <unit>
+                </unit>
+                <covariateType>sex</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Sex must be 0, 0.5, or 1.</text>
+                        <text lang='fr'>Le sexe doit être 0, 0.5 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>sex</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((sex == 0) || (sex == 0.5) || (sex == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>39</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (age >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>creatinine</covariateId>
+                <covariateName>
+                    <name lang='en'>serum creatinine concentration</name>
+                    <name lang='fr'>concentration de sérum créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s serum creatinine concentration in umol/L.</desc>
+                    <desc lang='fr'>Concentration de sérum créatinine du patient en umol/L.</desc>
+                </description>
+                <unit>umol/l</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>79</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Serum creatinine concentration must be positive.</text>
+                        <text lang='fr'>La concentration de sérum créatinine doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>creatinine</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (creatinine >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>healthy</covariateId>
+                <covariateName>
+                    <name lang='en'>healthy</name>
+                    <name lang='fr'>bonne santé</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is healthy (=1), or not (=0). The default value is 0.</desc>
+                    <desc lang='fr'>Cela indique si le patient est en bonne santé (=1), ou non (=0). La valeur par défaut est 0.</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Healthy must be 0 or 1.</text>
+                        <text lang='fr'>En bonne santé doit être 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>healthy</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((healthy == 1) || (healthy == 0));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>Imipenem</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Imipenem</name>
+                </activeMoietyName>
+                <unit>mg/l</unit>
+                <analyteIdList>
+                    <analyteId>Imipenem</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments/>
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>mg/l</unit>
+                            <min>
+                                <standardValue>2</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>8</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>2</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>15</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>0</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments/>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>Imipenem</groupId>
+                <pkModelId>linear.2comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>Imipenem</analyteId>
+                        <unit>mg/l</unit>
+                        <molarMass>
+                            <value>299.35</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>Imipenem is the active moiety measure</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>proportional</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.165</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments/>
+                        </errorModel>
+                        <comments/>
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>14.3</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>clcr</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>healthy</id>
+                                                <type>bool</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return 14.3 * Math.pow(clcr/120,0.45) * Math.pow(bodyweight/70,0.64) * (0.75*healthy+1) ;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.493</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>error in clearance</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return CL >= 0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V1</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>16.1</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>healthy</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return 16.1 * Math.pow(bodyweight/70,1.06)* (1+0.54*healthy);
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.695</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>error in V1</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V1</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V1 >= 0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>V2</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>5.7</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return 5.7 * Math.pow(bodyweight/70,1.06);
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.121</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>error in V2</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V2</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return V2 >= 0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                        <parameter>
+                            <parameterId>Q</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>9.6</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>error in Q</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>Q</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code>
+                                            <![CDATA[
+                                            return Q > 0.0;
+                                            ]]>
+                                        </code>
+                                    </softFormula>
+                                    <comments/>
+                                </operation>
+                                <comments/>
+                            </validation>
+                            <comments/>
+                        </parameter>
+                    </parameters>
+                    <correlations>
+                        <correlation>
+                            <param1>CL</param1>
+                            <param2>V1</param2>
+                            <value>0.521</value>
+                            <comments/>
+                        </correlation>
+                    </correlations>
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>parenteralSolution</formulation>
+                <administrationName>intravenous</administrationName>
+                <administrationRoute>intravenousDrip</administrationRoute>
+                <absorptionModel>infusion</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>Imipenem</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>500</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>250</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>2000</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>250</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues>
+                            <value>250</value>
+                            <value>500</value>
+                            <value>750</value>
+                            <value>1000</value>
+                            <value>2000</value>
+                        </fixedValues>
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>6</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>4</value>
+                            <value>6</value>
+                            <value>8</value>
+                            <value>10</value>
+                            <value>12</value>
+                            <value>24</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <availableInfusions>
+                        <unit>min</unit>
+                        <default>
+                            <standardValue>30</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>30</value>
+                            <value>60</value>
+                            <value>90</value>
+                            <value>120</value>
+                            <value>180</value>
+                        </fixedValues>
+                    </availableInfusions>
+                    <comments/>
+                </dosages>
+                <absorptionParameters>
+                </absorptionParameters>
+            </formulationAndRoute>
+        </formulationAndRoutes>
+        <timeConsiderations>
+            <halfLife>
+                <unit>h</unit>
+                <duration>
+                    <standardValue>1</standardValue>
+                </duration>
+                <multiplier>16</multiplier>
+                <comments>
+                    <comment lang='en'>This is the half-life of imipenem</comment>
+                </comments>
+            </halfLife>
+            <outdatedMeasure>
+                <unit>d</unit>
+                <duration>
+                    <standardValue>30</standardValue>
+                </duration>
+                <comments>
+                    <comment lang='en'>not relevant</comment>
+                </comments>
+            </outdatedMeasure>
+        </timeConsiderations>
+        <comments/>
+    </drugModel>
+</model>
