@@ -60,6 +60,16 @@
                     <comment lang='en'>Corrected the available infusion durations.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>CHUV</institution>
+                <email>paul.thoueille@chuv.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Targets and available doses</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -341,16 +351,16 @@
                                 <standardValue>2</standardValue>
                             </min>
                             <max>
-                                <standardValue>8</standardValue>
+                                <standardValue>16</standardValue>
                             </max>
                             <best>
                                 <standardValue>4</standardValue>
                             </best>
                             <toxicityAlarm>
-                                <standardValue>30</standardValue>
+                                <standardValue>44</standardValue>
                             </toxicityAlarm>
                             <inefficacyAlarm>
-                                <standardValue>2</standardValue>
+                                <standardValue>0.5</standardValue>
                             </inefficacyAlarm>
                         </targetValues>
                         <comments/>
@@ -632,9 +642,10 @@
                         </default>
                         <fixedValues>
                             <value>0.5</value>
-                            <value>1</value>
                             <value>2</value>
+                            <value>3</value>
                             <value>4</value>
+                            <value>8</value>
                         </fixedValues>
                     </availableInfusions>
                     <comments/>
