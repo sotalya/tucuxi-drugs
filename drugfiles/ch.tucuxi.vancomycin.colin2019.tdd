@@ -52,6 +52,16 @@
                     <comment lang='en'>Updated the model that now runs with correct computation of CL from V1 and Q from V2.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Removed unused sex, creatinine-clearance, and creatinine-concentration covariates.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -228,49 +238,6 @@
                 <comments/>
             </covariate>
             <covariate>
-                <covariateId>sex</covariateId>
-                <covariateName>
-                    <name lang='en'>sex</name>
-                    <name lang='fr'>sexe</name>
-                </covariateName>
-                <description>
-                    <desc lang='en'>It indicates if the patient is a male (=1), a female (=0), or unknown (=0.5). The default value is 0.5.</desc>
-                    <desc lang='fr'>Cela indique si le patient est un homme (=1), une femme (=0), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
-                </description>
-                <unit>
-                </unit>
-                <covariateType>sex</covariateType>
-                <dataType>double</dataType>
-                <interpolationType>direct</interpolationType>
-                <covariateValue>
-                    <standardValue>0.5</standardValue>
-                </covariateValue>
-                <validation>
-                    <errorMessage>
-                        <text lang='en'>Sex must be 0, 0.5, or 1.</text>
-                        <text lang='fr'>Le sexe doit être 0, 0.5 ou 1.</text>
-                    </errorMessage>
-                    <operation>
-                        <softFormula>
-                            <inputs>
-                                <input>
-                                    <id>sex</id>
-                                    <type>double</type>
-                                </input>
-                            </inputs>
-                            <code>
-                                <![CDATA[
-                                return ((sex == 0) || (sex == 0.5) || (sex == 1));
-                                ]]>
-                            </code>
-                        </softFormula>
-                        <comments/>
-                    </operation>
-                    <comments/>
-                </validation>
-                <comments/>
-            </covariate>
-            <covariate>
                 <covariateId>age</covariateId>
                 <covariateName>
                     <name lang='en'>age</name>
@@ -365,122 +332,6 @@
                 </comments>
             </covariate>
             <covariate>
-                <covariateId>clcr</covariateId>
-                <covariateName>
-                    <name lang='en'>creatinine clearance</name>
-                    <name lang='fr'>clairance de la créatinine</name>
-                </covariateName>
-                <description>
-                    <desc lang='en'>Patient&apos;s creatinine clearance in mL/min.</desc>
-                    <desc lang='fr'>Clairance de la créatinine du patient en mL/min.</desc>
-                </description>
-                <unit>ml/min</unit>
-                <covariateType>standard</covariateType>
-                <dataType>double</dataType>
-                <interpolationType>linear</interpolationType>
-                <refreshPeriod>
-                    <unit>d</unit>
-                    <value>1</value>
-                </refreshPeriod>
-                <covariateValue>
-                    <standardValue>70</standardValue>
-                    <aprioriComputation>
-                        <hardFormula>eGFR_CockcroftGaultGeneral</hardFormula>
-                        <comments/>
-                    </aprioriComputation>
-                </covariateValue>
-                <validation>
-                    <errorMessage>
-                        <text lang='en'>Creatinine clearance must be positive.</text>
-                        <text lang='fr'>La clairance de la créatinine doit être positive.</text>
-                    </errorMessage>
-                    <operation>
-                        <softFormula>
-                            <inputs>
-                                <input>
-                                    <id>clcr</id>
-                                    <type>double</type>
-                                </input>
-                            </inputs>
-                            <code>
-                                <![CDATA[
-                                return (clcr >= 0) ;
-                                ]]>
-                            </code>
-                        </softFormula>
-                        <comments/>
-                    </operation>
-                    <comments/>
-                </validation>
-                <comments>
-                    <comment lang='en'>About the mean value in the study population group A</comment>
-                </comments>
-            </covariate>
-            <covariate>
-                <covariateId>creatinine_concentration</covariateId>
-                <covariateName>
-                    <name lang='en'>creatinine concentration</name>
-                    <name lang='fr'>concentration de créatinine</name>
-                </covariateName>
-                <description>
-                    <desc lang='en'>Patient&apos;s creatinine concentration in mg/L.</desc>
-                    <desc lang='fr'>Concentration de créatinine du patient en mg/L.</desc>
-                </description>
-                <unit>mg/l</unit>
-                <covariateType>standard</covariateType>
-                <dataType>double</dataType>
-                <interpolationType>linear</interpolationType>
-                <refreshPeriod>
-                    <unit>d</unit>
-                    <value>1</value>
-                </refreshPeriod>
-                <covariateValue>
-                    <standardValue>0.83</standardValue>
-                    <aprioriComputation>
-                        <softFormula>
-                            <inputs>
-                                <input>
-                                    <id>creatinine</id>
-                                    <type>double</type>
-                                </input>
-                            </inputs>
-                            <code>
-                                <![CDATA[
-                                return creatinine/88.4;
-                                ]]>
-                            </code>
-                        </softFormula>
-                        <comments/>
-                    </aprioriComputation>
-                </covariateValue>
-                <validation>
-                    <errorMessage>
-                        <text lang='en'>Creatinine concentration must be positive.</text>
-                        <text lang='fr'>La concentration de créatinine doit être positive.</text>
-                    </errorMessage>
-                    <operation>
-                        <softFormula>
-                            <inputs>
-                                <input>
-                                    <id>creatinine_concentration</id>
-                                    <type>double</type>
-                                </input>
-                            </inputs>
-                            <code>
-                                <![CDATA[
-                                return (creatinine_concentration > 0);
-                                ]]>
-                            </code>
-                        </softFormula>
-                        <comments/>
-                    </operation>
-                    <comments/>
-                </validation>
-                <comments>
-                    <comment lang='en'>About the mean value in the study population group A. Not sure about the units here.</comment>
-                </comments>
-            </covariate>
-            <covariate>
                 <covariateId>gestationalage</covariateId>
                 <covariateName>
                     <name lang='en'>gestational age</name>
@@ -490,7 +341,7 @@
                     <desc lang='en'>Patient&apos;s gestational age in weeks.</desc>
                     <desc lang='fr'>Âge gestationnel du patient en semaines.</desc>
                 </description>
-                <unit>weeks</unit>
+                <unit>w</unit>
                 <covariateType>standard</covariateType>
                 <dataType>double</dataType>
                 <interpolationType>linear</interpolationType>
