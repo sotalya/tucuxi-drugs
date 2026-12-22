@@ -229,6 +229,54 @@
                     <comments/>
                 </covariate>
                 <covariate>
+                    <covariateId>creatinine</covariateId>
+                    <covariateName>
+                        <name lang='en'>serum creatinine concentration</name>
+                        <name lang='fr'>concentration de sérum créatinine</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>Patient&apos;s serum creatinine concentration in umol/L.</desc>
+                        <desc lang='fr'>Concentration de sérum créatinine du patient en umol/L.</desc>
+                    </description>
+                    <unit>umol/l</unit>
+                    <covariateType>standard</covariateType>
+                    <dataType>double</dataType>
+                    <interpolationType>linear</interpolationType>
+                    <refreshPeriod>
+                        <unit>d</unit>
+                        <value>1</value>
+                    </refreshPeriod>
+                    <covariateValue>
+                        <standardValue>73.4</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>Serum creatinine concentration must be positive.</text>
+                            <text lang='fr'>La concentration de sérum créatinine doit être positive.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>creatinine</id>
+                                        <type>double</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return (creatinine >= 0);
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments>
+                        <comment lang='en'>The value for the standard population Cr is taken from the abstract, and applies to an adult male</comment>
+                    </comments>
+                </covariate>
+                <covariate>
                     <covariateId>age</covariateId>
                     <covariateName>
                         <name lang='en'>age</name>
