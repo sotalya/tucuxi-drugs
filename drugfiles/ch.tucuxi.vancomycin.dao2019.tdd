@@ -52,6 +52,16 @@
                     <comment lang='en'>Added DOI reference. Harmonized covariate settings.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>Service of Clinical Pharmacology, CHUV, Lausanne (Switzerland)</institution>
+                <email>Paul.Thoueille@chuv.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Modification of targets.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -380,16 +390,16 @@
                                 <standardValue>400</standardValue>
                             </min>
                             <max>
-                                <standardValue>700</standardValue>
+                                <standardValue>600</standardValue>
                             </max>
                             <best>
-                                <standardValue>540</standardValue>
+                                <standardValue>500</standardValue>
                             </best>
                             <toxicityAlarm>
-                                <standardValue>1000</standardValue>
+                                <standardValue>700</standardValue>
                             </toxicityAlarm>
                             <inefficacyAlarm>
-                                <standardValue>100</standardValue>
+                                <standardValue>360</standardValue>
                             </inefficacyAlarm>
                             <mic>
                                 <unit>mg/l</unit>
