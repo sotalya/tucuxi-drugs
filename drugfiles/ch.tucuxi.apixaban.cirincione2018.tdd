@@ -22,6 +22,16 @@
                     <comment lang='en'>Added DOI reference. Harmonized covariate settings.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Cleaned the formatting of the night-dosing formula.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -362,7 +372,7 @@
                 </covariateName>
                 <description>
                     <desc lang='en'>Asian indicates if the patient is asian (=1), or caucasian or african (=0). The default value is 0.</desc>
-                    <desc lang='en'>Asiatique indique si le patient est asiatique (=1), ou caucasien ou africain (=0) ou inconnu (=0.5). La valeur par défaut est 0.</desc>
+                    <desc lang='fr'>Asiatique indique si le patient est asiatique (=1), ou caucasien ou africain (=0) ou inconnu (=0.5). La valeur par défaut est 0.</desc>
                 </description>
                 <unit>-</unit>
                 <covariateType>standard</covariateType>
@@ -1038,8 +1048,7 @@
                                                     <code>
                                                         <![CDATA[
                                                         TVKA = 0.473*(1 - nightdosing*0.433);
-                                                        														return (TVKA);
-                                                        														
+                                                        return (TVKA);														
                                                         ]]>
                                                     </code>
                                                 </softFormula>
