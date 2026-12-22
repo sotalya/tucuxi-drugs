@@ -20,6 +20,16 @@
                     <comment lang='en'>Added DOI reference. Harmonized covariates settings.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Corrected boolean covariate types and normalized the epilepsy validation formula.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -367,7 +377,7 @@
                 </description>
                 <unit>-</unit>
                 <covariateType>standard</covariateType>
-                <dataType>double</dataType>
+                <dataType>bool</dataType>
                 <interpolationType>direct</interpolationType>
                 <covariateValue>
                     <standardValue>0</standardValue>
@@ -409,7 +419,7 @@
                 </description>
                 <unit>-</unit>
                 <covariateType>standard</covariateType>
-                <dataType>double</dataType>
+                <dataType>bool</dataType>
                 <interpolationType>direct</interpolationType>
                 <covariateValue>
                     <standardValue>0</standardValue>
@@ -429,7 +439,7 @@
                             </inputs>
                             <code>
                                 <![CDATA[
-                                return ((dis_epileptic == 0.0) || (dis_epileptic == 1.0));
+                                return ((dis_epileptic == 0) || (dis_epileptic == 1));
                                 ]]>
                             </code>
                         </softFormula>
