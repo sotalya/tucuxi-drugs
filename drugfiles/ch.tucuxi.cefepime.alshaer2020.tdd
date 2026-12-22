@@ -32,6 +32,16 @@
                     <comment lang='en'>Added DOI &amp; BibTex references. Harmonized covariates settings.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Harmonized covariate settings and added height and the adjusted IBW eGFR formula.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -203,49 +213,6 @@
                 <comments/>
             </covariate>
             <covariate>
-                <covariateId>sex</covariateId>
-                <covariateName>
-                    <name lang='en'>sex</name>
-                    <name lang='fr'>sexe</name>
-                </covariateName>
-                <description>
-                    <desc lang='en'>It indicates if the patient is a male (=1), a female (=0), or unknown (=0.5). The default value is 0.5.</desc>
-                    <desc lang='fr'>Cela indique si le patient est un homme (=1), une femme (=0), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
-                </description>
-                <unit>
-                </unit>
-                <covariateType>sex</covariateType>
-                <dataType>double</dataType>
-                <interpolationType>direct</interpolationType>
-                <covariateValue>
-                    <standardValue>0.5</standardValue>
-                </covariateValue>
-                <validation>
-                    <errorMessage>
-                        <text lang='en'>Sex must be 0, 0.5, or 1.</text>
-                        <text lang='fr'>Le sexe doit être 0, 0.5 ou 1.</text>
-                    </errorMessage>
-                    <operation>
-                        <softFormula>
-                            <inputs>
-                                <input>
-                                    <id>sex</id>
-                                    <type>double</type>
-                                </input>
-                            </inputs>
-                            <code>
-                                <![CDATA[
-                                return ((sex == 0) || (sex == 0.5) || (sex == 1));
-                                ]]>
-                            </code>
-                        </softFormula>
-                        <comments/>
-                    </operation>
-                    <comments/>
-                </validation>
-                <comments/>
-            </covariate>
-            <covariate>
                 <covariateId>age</covariateId>
                 <covariateName>
                     <name lang='en'>age</name>
@@ -337,6 +304,94 @@
                 </validation>
                 <comments/>
             </covariate>
+                        <covariate>
+                <covariateId>height</covariateId>
+                <covariateName>
+                    <name lang='en'>height</name>
+                    <name lang='fr'>taille</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s height in cm.</desc>
+                    <desc lang='fr'>Taille du patient en cm.</desc>
+                </description>
+                <unit>cm</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>y</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>152</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Height must be positive.</text>
+                        <text lang='fr'>La taille doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>height</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return (height >= 0);
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
+            <covariate>
+                <covariateId>sex</covariateId>
+                <covariateName>
+                    <name lang='en'>sex</name>
+                    <name lang='fr'>sexe</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is a male (=1), a female (=0), or unknown (=0.5). The default value is 0.5.</desc>
+                    <desc lang='fr'>Cela indique si le patient est un homme (=1), une femme (=0), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
+                </description>
+                <unit></unit>
+                <covariateType>sex</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Sex must be 0, 0.5, or 1.</text>
+                        <text lang='fr'>Le sexe doit être 0, 0.5 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>sex</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code>
+                                <![CDATA[
+                                return ((sex == 0) || (sex == 0.5) || (sex == 1));
+                                ]]>
+                            </code>
+                        </softFormula>
+                        <comments/>
+                    </operation>
+                    <comments/>
+                </validation>
+                <comments/>
+            </covariate>
             <covariate>
                 <covariateId>clcr</covariateId>
                 <covariateName>
@@ -357,6 +412,11 @@
                 </refreshPeriod>
                 <covariateValue>
                     <standardValue>125</standardValue>
+                    <aprioriComputation>
+                        <hardFormula>eGFR_CockcroftGaultAdjIBW</hardFormula>
+                        <comments/>
+                    </aprioriComputation>
+
                 </covariateValue>
                 <validation>
                     <errorMessage>
