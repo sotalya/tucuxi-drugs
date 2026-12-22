@@ -50,6 +50,16 @@
                     <comment lang='en'>Added DOI &amp; BibTex references. Harmonized covariate settings.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Corrected the available infusion durations.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -624,8 +634,7 @@
                             <value>0.5</value>
                             <value>1</value>
                             <value>2</value>
-                            <value>3</value>
-                            <value>0</value>
+                            <value>4</value>
                         </fixedValues>
                     </availableInfusions>
                     <comments/>
