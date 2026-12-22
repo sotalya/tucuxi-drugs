@@ -20,6 +20,16 @@
                     <comment lang='en'>Added DOI reference. Harmonized covariate settings.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Removed the unused creatinine-concentration covariate.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -217,118 +227,6 @@
                         <comments/>
                     </validation>
                     <comments/>
-                </covariate>
-                <covariate>
-                    <covariateId>creatinine</covariateId>
-                    <covariateName>
-                        <name lang='en'>serum creatinine concentration</name>
-                        <name lang='fr'>concentration de sérum créatinine</name>
-                    </covariateName>
-                    <description>
-                        <desc lang='en'>Patient&apos;s serum creatinine concentration in umol/L.</desc>
-                        <desc lang='fr'>Concentration de sérum créatinine du patient en umol/L.</desc>
-                    </description>
-                    <unit>umol/l</unit>
-                    <covariateType>standard</covariateType>
-                    <dataType>double</dataType>
-                    <interpolationType>linear</interpolationType>
-                    <refreshPeriod>
-                        <unit>d</unit>
-                        <value>1</value>
-                    </refreshPeriod>
-                    <covariateValue>
-                        <standardValue>73.4</standardValue>
-                    </covariateValue>
-                    <validation>
-                        <errorMessage>
-                            <text lang='en'>Serum creatinine concentration must be positive.</text>
-                            <text lang='fr'>La concentration de sérum créatinine doit être positive.</text>
-                        </errorMessage>
-                        <operation>
-                            <softFormula>
-                                <inputs>
-                                    <input>
-                                        <id>creatinine</id>
-                                        <type>double</type>
-                                    </input>
-                                </inputs>
-                                <code>
-                                    <![CDATA[
-                                    return (creatinine >= 0);
-                                    ]]>
-                                </code>
-                            </softFormula>
-                            <comments/>
-                        </operation>
-                        <comments/>
-                    </validation>
-                    <comments>
-                        <comment lang='en'>The value for the standard population Cr is taken from the abstract, and applies to an adult male</comment>
-                    </comments>
-                </covariate>
-                <covariate>
-                    <covariateId>creatinine_concentration</covariateId>
-                    <covariateName>
-                        <name lang='en'>creatinine concentration</name>
-                        <name lang='fr'>concentration de créatinine</name>
-                    </covariateName>
-                    <description>
-                        <desc lang='en'>Patient&apos;s creatinine concentration in mg/L.</desc>
-                        <desc lang='fr'>Concentration de créatinine du patient en mg/L.</desc>
-                    </description>
-                    <unit>mg/l</unit>
-                    <covariateType>standard</covariateType>
-                    <dataType>double</dataType>
-                    <interpolationType>linear</interpolationType>
-                    <refreshPeriod>
-                        <unit>d</unit>
-                        <value>1</value>
-                    </refreshPeriod>
-                    <covariateValue>
-                        <standardValue>0.83</standardValue>
-                        <aprioriComputation>
-                            <softFormula>
-                                <inputs>
-                                    <input>
-                                        <id>creatinine</id>
-                                        <type>double</type>
-                                    </input>
-                                </inputs>
-                                <code>
-                                    <![CDATA[
-                                    return creatinine / 88.4;
-                                    ]]>
-                                </code>
-                            </softFormula>
-                            <comments/>
-                        </aprioriComputation>
-                    </covariateValue>
-                    <validation>
-                        <errorMessage>
-                            <text lang='en'>Creatinine concentration must be positive.</text>
-                            <text lang='fr'>La concentration de créatinine doit être positive.</text>
-                        </errorMessage>
-                        <operation>
-                            <softFormula>
-                                <inputs>
-                                    <input>
-                                        <id>creatinine_concentration</id>
-                                        <type>double</type>
-                                    </input>
-                                </inputs>
-                                <code>
-                                    <![CDATA[
-                                    return (creatinine_concentration > 0);
-                                    ]]>
-                                </code>
-                            </softFormula>
-                            <comments/>
-                        </operation>
-                        <comments/>
-                    </validation>
-                    <comments>
-                        <comment lang='en'>About the mean value in the study population group A. Not sure about the units here.</comment>
-                    </comments>
                 </covariate>
                 <covariate>
                     <covariateId>age</covariateId>
