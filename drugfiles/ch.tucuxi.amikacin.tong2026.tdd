@@ -1,0 +1,1020 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>Service of Clinical Pharmacology, CHUV, Lausanne (Switzerland)</institution>
+                <email>Paul.Thoueille@chuv.ch</email>
+                <date>2026-09-14</date>
+                <comments>
+                    <comment lang='en'>Implementation of the unified multi-aminoglycoside model of Tong et al. 2026. The three drugs share one structural model; this file carries the amikacin-specific factors and residual error. Two points require verification before clinical use: (1) the age entering the maturation and decay functions is assumed to be the postmenstrual age in years, which is consistent with the reported maturation T50 of 1.03 years and with the collection of gestational age in the source analysis; (2) the age- and sex-adjusted typical serum creatinine is not published in the article, and is implemented here as a piecewise-linear interpolation of the Ceriotti 2008 reference medians.</comment>
+                </comments>
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J01GB06</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>amikacin</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Amikacin</name>
+                <name lang='fr'>Amikacine</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Amikacin is an aminoglycoside antibiotic used intravenously for severe Gram-negative infections, multidrug-resistant tuberculosis and non-tuberculous mycobacterial disease. It is hydrophilic, barely protein-bound and almost entirely eliminated by glomerular filtration.</desc>
+                <desc lang='fr'>L&apos;amikacine est un antibiotique aminoglycoside administré par voie intraveineuse dans les infections sévères à bacilles à Gram négatif, la tuberculose multirésistante et les mycobactérioses non tuberculeuses. Hydrophile, très peu liée aux protéines, elle est éliminée presque exclusivement par filtration glomérulaire.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>Extended-interval dosing is targeted on a peak concentration of 60-80 mg/L (Cmax/MIC 8-10) with a trough below 2.5 mg/L to limit nephro- and ototoxicity. AUC-based targets are increasingly proposed but were not evaluated in the source analysis (sparse sampling).</text>
+                <text lang='fr'>L&apos;administration en intervalle étendu vise un pic de 60-80 mg/L (Cmax/CMI 8-10) et une résiduelle inférieure à 2,5 mg/L afin de limiter la néphro- et l&apos;ototoxicité. Les cibles d&apos;AUC sont de plus en plus proposées mais n&apos;ont pas été évaluées dans l&apos;analyse source (prélèvements épars).</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>One Model to Dose Them All: A Population Pharmacokinetic Model for Multiple Aminoglycosides Across the Human Lifespan</name>
+            </studyName>
+            <studyAuthors>Dominic M. H. Tong, Jonathan D. Faldasz, Ron J. Keizer, Jasmine H. Hughes</studyAuthors>
+            <description>
+                <desc lang='en'>Unified two-compartment population pharmacokinetic model developed on de-identified routine care data from 5658 patients (5972 treatment courses, 13822 concentrations) treated with amikacin, gentamicin or tobramycin in 154 US hospitals between 2013 and 2025, spanning neonates, children and adults. Clearance is scaled on a fat-free-mass based allometric weight and driven by renal maturation, age-related decline, deviation from the age- and sex-adjusted typical serum creatinine, cystic fibrosis and the drug itself. The unified model outperformed drug- and age-specific published models on a held-out test set.</desc>
+                <desc lang='fr'>Modèle pharmacocinétique de population bicompartimental unifié développé sur des données de routine anonymisées de 5658 patients (5972 cures, 13822 concentrations) traités par amikacine, gentamicine ou tobramycine dans 154 hôpitaux américains entre 2013 et 2025, couvrant nouveau-nés, enfants et adultes. La clairance est mise à l&apos;échelle sur un poids allométrique dérivé de la masse maigre et dépend de la maturation rénale, du déclin lié à l&apos;âge, de l&apos;écart à la créatinine sérique typique ajustée sur l&apos;âge et le sexe, de la mucoviscidose et du médicament. Le modèle unifié a surpassé les modèles publiés spécifiques d&apos;un médicament ou d&apos;une classe d&apos;âge sur un jeu de test indépendant.</desc>
+            </description>
+            <references>
+                <reference type='doi'><![CDATA[
+https://doi.org/10.1002/jcph.70231
+]]></reference>
+            </references>
+        </study>
+        <comments />
+    </head>
+    <drugModel>
+        <drugId>amikacin</drugId>
+        <drugModelId>ch.tucuxi.amikacin.tong2026</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Neonates, children and adults treated with intermittent intravenous amikacin, aged 0-100 years, weighing 0.3-200 kg.</desc>
+                <desc lang='fr'>Nouveau-nés, enfants et adultes traités par amikacine intraveineuse intermittente, âgés de 0 à 100 ans, pesant de 0,3 à 200 kg.</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population aged from 0 to 100 years.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population âgée de 0 à 100 ans.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return ((age >= 0) && (age <= 100));
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </checkOperation>
+                    <comments />
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>The study includes a population weighing between 0.3 and 200 kg.</text>
+                        <text lang='fr'>L&apos;étude est basée sur une population pesant entre 0,3 et 200 kg.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return ((bodyweight >= 0.3) && (bodyweight <= 200));
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </checkOperation>
+                    <comments />
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weight</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>70</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return (bodyweight > 0);
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </operation>
+                    <comments />
+                </validation>
+                <comments />
+            </covariate>
+            <covariate>
+                <covariateId>height</covariateId>
+                <covariateName>
+                    <name lang='en'>height</name>
+                    <name lang='fr'>taille</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s height in cm. Used for the fat-free mass computation.</desc>
+                    <desc lang='fr'>Taille du patient en cm. Utilisée pour le calcul de la masse maigre.</desc>
+                </description>
+                <unit>cm</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>30</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>170</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Height must be positive.</text>
+                        <text lang='fr'>La taille doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>height</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return (height > 0);
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </operation>
+                    <comments />
+                </validation>
+                <comments />
+            </covariate>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s chronological age in years.</desc>
+                    <desc lang='fr'>Âge chronologique du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>35</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be between 0 and 100 years.</text>
+                        <text lang='fr'>L&apos;âge doit être compris entre 0 et 100 ans.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return ((age >= 0) && (age <= 100));
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </operation>
+                    <comments />
+                </validation>
+                <comments />
+            </covariate>
+            <covariate>
+                <covariateId>gestationalage</covariateId>
+                <covariateName>
+                    <name lang='en'>gestational age</name>
+                    <name lang='fr'>âge gestationnel</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s gestational age in weeks. Used with the chronological age to build the postmenstrual age. Defaults to 40 weeks, as assumed in the source analysis for patients over 2 years old.</desc>
+                    <desc lang='fr'>Âge gestationnel du patient en semaines. Utilisé avec l&apos;âge chronologique pour construire l&apos;âge post-menstruel. Valeur par défaut de 40 semaines, comme supposé dans l&apos;analyse source pour les patients de plus de 2 ans.</desc>
+                </description>
+                <unit>week</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>w</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>40</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Gestational age must be between 20 and 45 weeks.</text>
+                        <text lang='fr'>L&apos;âge gestationnel doit être compris entre 20 et 45 semaines.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>gestationalage</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return ((gestationalage >= 20) && (gestationalage <= 45));
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </operation>
+                    <comments />
+                </validation>
+                <comments />
+            </covariate>
+            <covariate>
+                <covariateId>sex</covariateId>
+                <covariateName>
+                    <name lang='en'>sex</name>
+                    <name lang='fr'>sexe</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is a male (=1), a female (=0), or unknown (=0.5). The default value is 0.5.</desc>
+                    <desc lang='fr'>Cela indique si le patient est un homme (=1), une femme (=0), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
+                </description>
+                <unit></unit>
+                <covariateType>sex</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Sex must be 0, 0.5, or 1.</text>
+                        <text lang='fr'>Le sexe doit être 0, 0.5 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>sex</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return ((sex == 0) || (sex == 0.5) || (sex == 1));
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </operation>
+                    <comments />
+                </validation>
+                <comments />
+            </covariate>
+            <covariate>
+                <covariateId>creatinine</covariateId>
+                <covariateName>
+                    <name lang='en'>serum creatinine concentration</name>
+                    <name lang='fr'>concentration de créatinine sérique</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s serum creatinine concentration in umol/L.</desc>
+                    <desc lang='fr'>Concentration de créatinine sérique du patient en umol/L.</desc>
+                </description>
+                <unit>umol/l</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>73.4</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Serum creatinine concentration must be positive.</text>
+                        <text lang='fr'>La concentration de créatinine sérique doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>creatinine</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return (creatinine > 0);
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </operation>
+                    <comments />
+                </validation>
+                <comments>
+                    <comment lang='en'>The default value of 73.4 umol/L (0.83 mg/dL) is the typical value of the reference patient (35 years, sex unknown), so that the renal function factor equals 1 by default.</comment>
+                </comments>
+            </covariate>
+            <covariate>
+                <covariateId>cysticfibrosis</covariateId>
+                <covariateName>
+                    <name lang='en'>cystic fibrosis</name>
+                    <name lang='fr'>mucoviscidose</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Indicates whether the patient has cystic fibrosis (=1) or not (=0).</desc>
+                    <desc lang='fr'>Indique si le patient est atteint de mucoviscidose (=1) ou non (=0).</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Cystic fibrosis must be 0 or 1.</text>
+                        <text lang='fr'>La mucoviscidose doit valoir 0 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>cysticfibrosis</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return ((cysticfibrosis == 0) || (cysticfibrosis == 1));
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </operation>
+                    <comments />
+                </validation>
+                <comments>
+                    <comment lang='en'>In the source analysis all cystic fibrosis patients were treated with tobramycin, so the 6% increase in clearance is only supported by tobramycin data.</comment>
+                </comments>
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>amikacin</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Amikacin</name>
+                    <name lang='fr'>Amikacine</name>
+                </activeMoietyName>
+                <unit>mg/l</unit>
+                <analyteIdList>
+                    <analyteId>amikacin</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments />
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>peak</targetType>
+                        <targetValues>
+                            <unit>mg/l</unit>
+                            <min>
+                                <standardValue>60</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>80</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>70</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>100</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>40</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <times>
+                            <unit>h</unit>
+                            <min>
+                                <standardValue>0.5</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>2</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>1</standardValue>
+                            </best>
+                        </times>
+                        <comments>
+                            <comment lang='en'>Efficacy target for extended-interval dosing (Cmax/MIC 8-10). The times are expressed after the beginning of the dosing interval, for a 30-minute infusion. Not evaluated in the source analysis: to be reviewed against local practice and the indication.</comment>
+                        </comments>
+                    </target>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>mg/l</unit>
+                            <min>
+                                <standardValue>0.5</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>2.5</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>1</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>5</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>0</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments>
+                            <comment lang='en'>Safety target. The 1 mg/L threshold is the one used in the source analysis to classify trough predictions as accurate.</comment>
+                        </comments>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>amikacin</groupId>
+                <pkModelId>linear.2comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>amikacin</analyteId>
+                        <unit>mg/l</unit>
+                        <molarMass>
+                            <value>585.6</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description />
+                        <errorModel>
+                            <errorModelType>mixed</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>0.827</standardValue>
+                                </sigma>
+                                <sigma>
+                                    <standardValue>0.197</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments>
+                                <comment lang='en'>Combined error model, estimated separately for each drug: additive 0.827 mg/L and proportional 0.197.</comment>
+                            </comments>
+                        </errorModel>
+                        <comments />
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>5.1</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>height</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>age</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>gestationalage</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>sex</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>creatinine</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>cysticfibrosis</id>
+                                                <type>bool</type>
+                                            </input>
+                                        </inputs>
+                                        <code><![CDATA[
+
+                                            // Tong DMH, Faldasz JD, Keizer RJ, Hughes JH. J Clin Pharmacol 2026;66(9):e70231
+                                            // CL = theta_CL * (WTallo/70)^0.75 * (Fmat/FmatR) * (Fage/FageR) * FCR * drug * CF
+                                            theta_CL = 5.1;
+                                            f_drug = 1;   // amikacin is the reference drug for CL
+
+                                            // --- Size: allometric weight WTallo (FFM >= 3 y, Al-Sallami M2) ---
+                                            WTallo = bodyweight;
+                                            if (age >= 1) {
+                                              BMI = bodyweight / ((height / 100) * (height / 100));
+                                              FFM_female = (1.11 + (1 - 1.11) / (1 + Math.pow(age / 7.1, -1.1))) * (9270 * bodyweight / (8780 + 244 * BMI));
+                                              FFM_male = (0.88 + (1 - 0.88) / (1 + Math.pow(age / 13.4, -12.7))) * (9270 * bodyweight / (6680 + 216 * BMI));
+                                              FFM = sex * FFM_male + (1 - sex) * FFM_female;
+                                              WTallo = FFM;
+                                              if (age < 3) {
+                                                WTallo = (1.5 - 0.5 * age) * bodyweight + (0.5 * age - 0.5) * FFM;
+                                              }
+                                            }
+
+                                            // --- Renal maturation / age-related decay, normalised to 35 years ---
+                                            // AGE of the sigmoidal functions = postmenstrual age, in years
+                                            PMA = age + gestationalage / 52.1775;
+                                            Fmat = Math.pow(PMA, 2.61) / (Math.pow(PMA, 2.61) + Math.pow(1.03, 2.61));
+                                            FmatR = Math.pow(35, 2.61) / (Math.pow(35, 2.61) + Math.pow(1.03, 2.61));
+                                            Fage = Math.pow(PMA, -2.34) / (Math.pow(PMA, -2.34) + Math.pow(66.1, -2.34));
+                                            FageR = Math.pow(35, -2.34) / (Math.pow(35, -2.34) + Math.pow(66.1, -2.34));
+
+                                            // --- Renal function: deviation from the age- and sex-adjusted typical
+                                            // serum creatinine (umol/L), piecewise-linear on Ceriotti 2008 medians.
+                                            // Tests are in descending age order: the last one that fires wins.
+                                            CRm = 84; CRf = 62;
+                                            if (age < 25) { CRm = 70 + (84 - 70) * (age - 17) / 8; CRf = 57 + (62 - 57) * (age - 17) / 8; }
+                                            if (age < 17) { CRm = 50 + (70 - 50) * (age - 13.5) / 3.5; CRf = 50 + (57 - 50) * (age - 13.5) / 3.5; }
+                                            if (age < 13.5) { CRm = 39 + (50 - 39) * (age - 8.5) / 5; CRf = CRm; }
+                                            if (age < 8.5) { CRm = 33.5 + (39 - 33.5) * (age - 3.5) / 5; CRf = CRm; }
+                                            if (age < 3.5) { CRm = 24 + (33.5 - 24) * (age - 1) / 2.5; CRf = CRm; }
+                                            if (age < 1) { CRm = 24; CRf = 24; }
+                                            if (age < 0.04) { CRm = 54 - 750 * age; CRf = CRm; }
+                                            CRstd = sex * CRm + (1 - sex) * CRf;
+                                            FCR = Math.exp(-0.631 * (creatinine - CRstd) / 88.4);
+
+                                            // --- Cystic fibrosis ---
+                                            f_cf = 1;
+                                            if (cysticfibrosis) {
+                                              f_cf = 1.06;
+                                            }
+
+                                            CL = theta_CL * f_drug * Math.pow(WTallo / 70, 0.75) * (Fmat / FmatR) * (Fage / FageR) * FCR * f_cf;
+                                            if (CL <= 0) {
+                                              CL = 0.001;
+                                            }
+                                            return CL;
+
+]]></code>
+                                    </softFormula>
+                                    <comments />
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.311</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Error in PK parameter (CL).</text>
+                                    <text lang='fr'>Erreur dans le paramètre PK (CL).</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code><![CDATA[
+return CL > 0.0;
+]]></code>
+                                    </softFormula>
+                                    <comments />
+                                </operation>
+                                <comments />
+                            </validation>
+                            <comments />
+                        </parameter>
+                        <parameter>
+                            <parameterId>V1</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>28.3</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>height</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>age</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>sex</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code><![CDATA[
+
+                                            theta_V1 = 28.3;
+
+                                            // --- Size: allometric weight WTallo (FFM >= 3 y, Al-Sallami M2) ---
+                                            WTallo = bodyweight;
+                                            if (age >= 1) {
+                                              BMI = bodyweight / ((height / 100) * (height / 100));
+                                              FFM_female = (1.11 + (1 - 1.11) / (1 + Math.pow(age / 7.1, -1.1))) * (9270 * bodyweight / (8780 + 244 * BMI));
+                                              FFM_male = (0.88 + (1 - 0.88) / (1 + Math.pow(age / 13.4, -12.7))) * (9270 * bodyweight / (6680 + 216 * BMI));
+                                              FFM = sex * FFM_male + (1 - sex) * FFM_female;
+                                              WTallo = FFM;
+                                              if (age < 3) {
+                                                WTallo = (1.5 - 0.5 * age) * bodyweight + (0.5 * age - 0.5) * FFM;
+                                              }
+                                            }
+
+                                            V1 = theta_V1 * (WTallo / 70);
+                                            if (V1 <= 0) {
+                                              V1 = 0.001;
+                                            }
+                                            return V1;
+
+]]></code>
+                                    </softFormula>
+                                    <comments />
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.212</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Error in PK parameter (V1).</text>
+                                    <text lang='fr'>Erreur dans le paramètre PK (V1).</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V1</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code><![CDATA[
+return V1 > 0.0;
+]]></code>
+                                    </softFormula>
+                                    <comments />
+                                </operation>
+                                <comments />
+                            </validation>
+                            <comments />
+                        </parameter>
+                        <parameter>
+                            <parameterId>Q</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>1.218</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>height</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>age</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>sex</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code><![CDATA[
+
+                                            theta_Q = 1.45;
+                                            f_drug = 0.84;   // amikacin factor on Q
+
+                                            // --- Size: allometric weight WTallo (FFM >= 3 y, Al-Sallami M2) ---
+                                            WTallo = bodyweight;
+                                            if (age >= 1) {
+                                              BMI = bodyweight / ((height / 100) * (height / 100));
+                                              FFM_female = (1.11 + (1 - 1.11) / (1 + Math.pow(age / 7.1, -1.1))) * (9270 * bodyweight / (8780 + 244 * BMI));
+                                              FFM_male = (0.88 + (1 - 0.88) / (1 + Math.pow(age / 13.4, -12.7))) * (9270 * bodyweight / (6680 + 216 * BMI));
+                                              FFM = sex * FFM_male + (1 - sex) * FFM_female;
+                                              WTallo = FFM;
+                                              if (age < 3) {
+                                                WTallo = (1.5 - 0.5 * age) * bodyweight + (0.5 * age - 0.5) * FFM;
+                                              }
+                                            }
+
+                                            Q = theta_Q * f_drug * Math.pow(WTallo / 70, 0.75);
+                                            if (Q <= 0) {
+                                              Q = 0.001;
+                                            }
+                                            return Q;
+
+]]></code>
+                                    </softFormula>
+                                    <comments />
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Error in PK parameter (Q).</text>
+                                    <text lang='fr'>Erreur dans le paramètre PK (Q).</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>Q</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code><![CDATA[
+return Q > 0.0;
+]]></code>
+                                    </softFormula>
+                                    <comments />
+                                </operation>
+                                <comments />
+                            </validation>
+                            <comments />
+                        </parameter>
+                        <parameter>
+                            <parameterId>V2</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>34.83</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>height</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>age</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>sex</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code><![CDATA[
+
+                                            theta_V2 = 24.7;
+                                            f_drug = 1.41;   // amikacin factor on V2
+
+                                            // --- Size: allometric weight WTallo (FFM >= 3 y, Al-Sallami M2) ---
+                                            WTallo = bodyweight;
+                                            if (age >= 1) {
+                                              BMI = bodyweight / ((height / 100) * (height / 100));
+                                              FFM_female = (1.11 + (1 - 1.11) / (1 + Math.pow(age / 7.1, -1.1))) * (9270 * bodyweight / (8780 + 244 * BMI));
+                                              FFM_male = (0.88 + (1 - 0.88) / (1 + Math.pow(age / 13.4, -12.7))) * (9270 * bodyweight / (6680 + 216 * BMI));
+                                              FFM = sex * FFM_male + (1 - sex) * FFM_female;
+                                              WTallo = FFM;
+                                              if (age < 3) {
+                                                WTallo = (1.5 - 0.5 * age) * bodyweight + (0.5 * age - 0.5) * FFM;
+                                              }
+                                            }
+
+                                            V2 = theta_V2 * f_drug * (WTallo / 70);
+                                            if (V2 <= 0) {
+                                              V2 = 0.001;
+                                            }
+                                            return V2;
+
+]]></code>
+                                    </softFormula>
+                                    <comments />
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>none</bsvType>
+                                <stdDevs />
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='en'>Error in PK parameter (V2).</text>
+                                    <text lang='fr'>Erreur dans le paramètre PK (V2).</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V2</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code><![CDATA[
+return V2 > 0.0;
+]]></code>
+                                    </softFormula>
+                                    <comments />
+                                </operation>
+                                <comments />
+                            </validation>
+                            <comments />
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>parenteralSolution</formulation>
+                <administrationName>Intermittent intravenous infusion</administrationName>
+                <administrationRoute>intravenousDrip</administrationRoute>
+                <absorptionModel>infusion</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>amikacin</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>1500</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>1</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>20</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>1</standardValue>
+                            </step>
+                        </rangeValues>
+                        <rangeValues>
+                            <from>
+                                <standardValue>22</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>100</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>2</standardValue>
+                            </step>
+                        </rangeValues>
+                        <rangeValues>
+                            <from>
+                                <standardValue>105</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>500</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>5</standardValue>
+                            </step>
+                        </rangeValues>
+                        <rangeValues>
+                            <from>
+                                <standardValue>510</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>2000</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>10</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>24</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>24</value>
+                            <value>36</value>
+                            <value>48</value>
+                            <value>72</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <availableInfusions>
+                        <unit>min</unit>
+                        <default>
+                            <standardValue>30</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>30</value>
+                            <value>60</value>
+                        </fixedValues>
+                    </availableInfusions>
+                    <comments />
+                </dosages>
+                <absorptionParameters></absorptionParameters>
+            </formulationAndRoute>
+        </formulationAndRoutes>
+        <timeConsiderations>
+            <halfLife>
+                <unit>h</unit>
+                <duration>
+                    <standardValue>3</standardValue>
+                </duration>
+                <multiplier>64</multiplier>
+                <comments>
+                    <comment lang='en'>Terminal half-life of about 2-3 hours in adults with normal renal function, much longer in renal impairment and in neonates.</comment>
+                </comments>
+            </halfLife>
+            <outdatedMeasure>
+                <unit>d</unit>
+                <duration>
+                    <standardValue>15</standardValue>
+                </duration>
+                <comments />
+            </outdatedMeasure>
+        </timeConsiderations>
+        <comments />
+    </drugModel>
+</model>
