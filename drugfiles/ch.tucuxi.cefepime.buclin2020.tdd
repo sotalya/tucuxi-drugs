@@ -32,6 +32,16 @@
                     <comment lang='en'>Harmonized covariate settings.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>CHUV</institution>
+                <email>paul.thoueille@chuv.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Sigma error, targets, and doses/infusion</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -52,8 +62,7 @@
             </drugDescription>
             <tdmStrategy>
                 <text lang='en'>A trough plasma or serum concentration should be measured at steady-state, i.e. practically after at least 3 doses, in most patients receiving cefepime for a critical condition such as sepsis, febrile neutropenia, severe pneumonia or lung infection in cystic fibrosis. Optimal treatment efficacy is considered warranted if concentrations are maintained above 4 times the MIC of the targeted bacteria, i.e. if the trough conentration is above this threshold. In the absence of information on the actual MIC of the strain involved in a patient&apos;s infection, an empirical MIC of 1 mg/L is usually considered, corresponding to a target of 4 mg/L for the trough concentration.
-                    
-                                                                                In case of uncertainty regarding renal function, TDM will contribute to adjust the dosage and prevent cefepime accumulation and neurotoxicity. On the other hand, TDM may enable to increase the dosing frequency in patients with glomerular hyperfiltration, thus preventing insufficient concentration exposure, emergence of bacterial resistance and treatment failure. Further TDM checkings are dictated by the clinical evolution of the patient (course of infection, renal function, toxic symptoms), but a more than biweekly frequency of TDM is probably useless.</text>
+In case of uncertainty regarding renal function, TDM will contribute to adjust the dosage and prevent cefepime accumulation and neurotoxicity. On the other hand, TDM may enable to increase the dosing frequency in patients with glomerular hyperfiltration, thus preventing insufficient concentration exposure, emergence of bacterial resistance and treatment failure. Further TDM checkings are dictated by the clinical evolution of the patient (course of infection, renal function, toxic symptoms), but a more than biweekly frequency of TDM is probably useless.</text>
                 <text lang='fr'>Une concentration plasmatique ou sérique résiduelle doit être mesurée à l’état d’équilibre, c’est-à-dire généralement après au moins 3 doses, chez la plupart des patients recevant du céfépime pour une affection critique telle que le sepsis, la neutropénie fébrile, une pneumonie sévère ou une infection pulmonaire dans la mucoviscidose. L’efficacité optimale du traitement est considérée comme assurée si les concentrations restent supérieures à 4 fois la CIM de la bactérie ciblée, c’est-à-dire si la concentration résiduelle dépasse ce seuil. En l’absence d’informations sur la CIM réelle de la souche impliquée dans l’infection du patient, une CIM empirique de 1 mg/L est généralement retenue, correspondant à un objectif de 4 mg/L pour la concentration résiduelle.</text>
             </tdmStrategy>
         </drug>
@@ -65,7 +74,11 @@
             <description>
                 <desc lang='en'>This systematic review and meta-analysis of cefepime population PK identified 11 studies conducted in 353 patients totalizing 3899 plasma/serum samples. Population PK parameters were summarized through careful selection and weighing of estimates reported in those studies. Detailed data available on request.</desc>
             </description>
-            <references/>
+            <references>
+                <reference type='doi'><![CDATA[
+https://doi.org/10.1093/jacamr/dlac043
+]]></reference>
+            </references>
         </study>
         <comments>
             <comment lang='en'>This model was elaborated initially to be used in a retrospective study on the modalities of cefepime TDM in febrile neutropenic patients. But it can be used for clinical purposes in various types of adult patients receiving cefepime. Hoverver, it does not apply to patients receiving any renal replacement therapy such as CRRT or intermittent HD. Neither does it cover paediatric patients.</comment>
@@ -341,16 +354,16 @@
                         <targetValues>
                             <unit>mg/l</unit>
                             <min>
-                                <standardValue>4</standardValue>
+                                <standardValue>2</standardValue>
                             </min>
                             <max>
-                                <standardValue>16</standardValue>
+                                <standardValue>15</standardValue>
                             </max>
                             <best>
                                 <standardValue>8</standardValue>
                             </best>
                             <toxicityAlarm>
-                                <standardValue>20</standardValue>
+                                <standardValue>22</standardValue>
                             </toxicityAlarm>
                             <inefficacyAlarm>
                                 <standardValue>1</standardValue>
@@ -382,7 +395,7 @@
                             <errorModelType>proportional</errorModelType>
                             <sigmas>
                                 <sigma>
-                                    <standardValue>0.2</standardValue>
+                                    <standardValue>0.25</standardValue>
                                 </sigma>
                             </sigmas>
                             <comments/>
@@ -612,7 +625,7 @@
                                 <standardValue>500</standardValue>
                             </from>
                             <to>
-                                <standardValue>8000</standardValue>
+                                <standardValue>2000</standardValue>
                             </to>
                             <step>
                                 <standardValue>500</standardValue>
@@ -626,7 +639,6 @@
                             <standardValue>8</standardValue>
                         </default>
                         <fixedValues>
-                            <value>4</value>
                             <value>6</value>
                             <value>8</value>
                             <value>12</value>
@@ -642,7 +654,10 @@
                         </default>
                         <fixedValues>
                             <value>30</value>
+                            <value>60</value>
                             <value>120</value>
+                            <value>180</value>
+                            <value>240</value>
                         </fixedValues>
                     </availableInfusions>
                     <comments/>
