@@ -28,6 +28,16 @@
                     <comment lang='en'>Harmonized covariate settings.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>Service of Clinical Pharmacology, CHUV, Lausanne (Switzerland)</institution>
+                <email>Paul.Thoueille@chuv.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Modification of targets and available treatments.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -320,19 +330,19 @@
                         <targetValues>
                             <unit>mg/l</unit>
                             <min>
-                                <standardValue>8</standardValue>
+                                <standardValue>10</standardValue>
                             </min>
                             <max>
-                                <standardValue>30</standardValue>
+                                <standardValue>160</standardValue>
                             </max>
                             <best>
-                                <standardValue>15</standardValue>
+                                <standardValue>20</standardValue>
                             </best>
                             <toxicityAlarm>
-                                <standardValue>30</standardValue>
+                                <standardValue>160</standardValue>
                             </toxicityAlarm>
                             <inefficacyAlarm>
-                                <standardValue>8</standardValue>
+                                <standardValue>4</standardValue>
                             </inefficacyAlarm>
                         </targetValues>
                         <comments/>
@@ -523,23 +533,20 @@
                         </default>
                         <fixedValues>
                             <value>6</value>
+                            <value>8</value>
                             <value>12</value>
                             <value>24</value>
-                            <value>8</value>
-                            <value>4</value>
                         </fixedValues>
                     </availableIntervals>
                     <availableInfusions>
                         <unit>h</unit>
                         <default>
-                            <standardValue>0.5</standardValue>
+                            <standardValue>2</standardValue>
                         </default>
                         <fixedValues>
-                            <value>0.5</value>
-                            <value>1</value>
                             <value>2</value>
-                            <value>3</value>
                             <value>4</value>
+                            <value>24</value>
                         </fixedValues>
                     </availableInfusions>
                     <comments/>
