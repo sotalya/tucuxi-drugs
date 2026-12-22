@@ -28,6 +28,16 @@
                     <comment lang='en'>Added DOI reference. Harmonized covariates settings.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Changed the cholestasis covariate input to boolean.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -220,7 +230,7 @@
                             <inputs>
                                 <input>
                                     <id>dis_cholestasis</id>
-                                    <type>double</type>
+                                    <type>bool</type>
                                 </input>
                             </inputs>
                             <code>
