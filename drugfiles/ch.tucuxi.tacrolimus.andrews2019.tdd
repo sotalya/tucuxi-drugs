@@ -30,6 +30,16 @@
                     <comment lang='en'>Removed unused covariates and corrected covariate input types.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Changed hematocrit unit from ratio to percentage.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -198,7 +208,7 @@
                 <comments/>
             </covariate>
             <covariate>
-                <covariateId>hematocrit</covariateId>
+                <covariateId>hematocrit</covariateId>   
                 <covariateName>
                     <name lang='en'>hematocrit</name>
                     <name lang='fr'>hématocrite</name>
@@ -207,7 +217,7 @@
                     <desc lang='en'>It indicates the cellular volume compared to blood volume in %.</desc>
                     <desc lang='fr'>Cela indique le volume cellulaire par rapport au volume sanguin en %.</desc>
                 </description>
-                <unit>-</unit>
+                <unit>%</unit>
                 <covariateType>standard</covariateType>
                 <dataType>double</dataType>
                 <interpolationType>linear</interpolationType>
@@ -216,12 +226,12 @@
                     <value>1</value>
                 </refreshPeriod>
                 <covariateValue>
-                    <standardValue>0.34</standardValue>
+                    <standardValue>34</standardValue>
                 </covariateValue>
                 <validation>
                     <errorMessage>
-                        <text lang='en'>Hematocrit must be between 0 and 1.</text>
-                        <text lang='fr'>L&apos;hématocrite doit être compris entre 0 et 1.</text>
+                        <text lang='en'>Hematocrit must be between 0 and 100.</text>
+                        <text lang='fr'>L&apos;hématocrite doit être compris entre 0 et 100.</text>
                     </errorMessage>
                     <operation>
                         <softFormula>
@@ -233,7 +243,7 @@
                             </inputs>
                             <code>
                                 <![CDATA[
-                                return ((hematocrit >= 0.0) && (hematocrit <= 1.0));
+                                return ((hematocrit >= 0.0) && (hematocrit <= 100.0));
                                 ]]>
                             </code>
                         </softFormula>
@@ -243,6 +253,7 @@
                 </validation>
                 <comments/>
             </covariate>
+
             <covariate>
                 <covariateId>gene_CYP3A5</covariateId>
                 <covariateName>
@@ -636,7 +647,7 @@
                                                     Math.pow(albumin/42, theta_albumin) *
                                                     Math.pow(bodysurfacearea/1.93, theta_bsa) *
                                                     Math.pow(creatinine/135, theta_scr) *
-                                                    Math.pow(hematocrit/0.34, theta_hct)
+                                                    Math.pow(hematocrit/34, theta_hct)
                                                     ;
                                             
                                                                                         return TVCL;
