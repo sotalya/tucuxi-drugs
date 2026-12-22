@@ -30,6 +30,16 @@
                     <comment lang='en'>Removed the unused creatinine-concentration covariate.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>Service of Clinical Pharmacology, CHUV, Lausanne (Switzerland)</institution>
+                <email>Paul.Thoueille@chuv.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Modification of targets and available treatments.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -478,19 +488,19 @@
                             <targetValues>
                                 <unit>h</unit>
                                 <min>
-                                    <standardValue>300</standardValue>
+                                    <standardValue>400</standardValue>
                                 </min>
                                 <max>
-                                    <standardValue>700</standardValue>
+                                    <standardValue>600</standardValue>
                                 </max>
                                 <best>
                                     <standardValue>500</standardValue>
                                 </best>
                                 <toxicityAlarm>
-                                    <standardValue>1000</standardValue>
+                                    <standardValue>700</standardValue>
                                 </toxicityAlarm>
                                 <inefficacyAlarm>
-                                    <standardValue>300</standardValue>
+                                    <standardValue>360</standardValue>
                                 </inefficacyAlarm>
                                 <mic>
                                     <unit>mg/l</unit>
@@ -696,7 +706,7 @@
                                     <standardValue>250</standardValue>
                                 </from>
                                 <to>
-                                    <standardValue>6000</standardValue>
+                                    <standardValue>1500</standardValue>
                                 </to>
                                 <step>
                                     <standardValue>250</standardValue>
@@ -710,17 +720,20 @@
                                 <standardValue>12</standardValue>
                             </default>
                             <fixedValues>
+                                <value>6</value>
+                                <value>8</value>
                                 <value>12</value>
+                                <value>24</value>
                             </fixedValues>
                         </availableIntervals>
                         <availableInfusions>
                             <unit>min</unit>
                             <default>
-                                <standardValue>120</standardValue>
+                                <standardValue>60</standardValue>
                             </default>
                             <fixedValues>
+                                <value>60</value>
                                 <value>120</value>
-                                <value>240</value>
                             </fixedValues>
                         </availableInfusions>
                         <comments/>
