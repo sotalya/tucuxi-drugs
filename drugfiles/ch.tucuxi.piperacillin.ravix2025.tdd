@@ -10,12 +10,22 @@
                 <date>2025-10-13</date>
                 <comments/>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>Service of Clinical Pharmacology, CHUV, Lausanne (Switzerland)</institution>
+                <email>Paul.Thoueille@chuv.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Modification of targets and available treatments.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
         <drug>
             <atcs>
-                <atc>J01CA12</atc>
+                <atc>J01CR05</atc>
             </atcs>
             <activeSubstances>
                 <activeSubstance>piperacillin</activeSubstance>
@@ -266,16 +276,16 @@
                         <targetValues>
                             <unit>mg/l</unit>
                             <min>
-                                <standardValue>8</standardValue>
+                                <standardValue>10</standardValue>
                             </min>
                             <max>
-                                <standardValue>30</standardValue>
+                                <standardValue>160</standardValue>
                             </max>
                             <best>
                                 <standardValue>20</standardValue>
                             </best>
                             <toxicityAlarm>
-                                <standardValue>360</standardValue>
+                                <standardValue>160</standardValue>
                             </toxicityAlarm>
                             <inefficacyAlarm>
                                 <standardValue>4</standardValue>
@@ -579,6 +589,7 @@
                             <value>6</value>
                             <value>8</value>
                             <value>12</value>
+                            <value>24</value>
                         </fixedValues>
                     </availableIntervals>
                     <availableInfusions>
@@ -587,10 +598,9 @@
                             <standardValue>120</standardValue>
                         </default>
                         <fixedValues>
-                            <value>60</value>
                             <value>120</value>
-                            <value>180</value>
                             <value>240</value>
+                            <value>1440</value>
                         </fixedValues>
                     </availableInfusions>
                     <comments/>
