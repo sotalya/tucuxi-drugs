@@ -32,6 +32,16 @@
                     <comment lang='en'>Added DOI reference. Harmonized covariate settings.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Yann Thoma</revisionAuthorName>
+                <institution>HEIG-VD</institution>
+                <email>yann.thoma@heig-vd.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Replaced external population inputs with the fixed CL and V population constants.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -421,10 +431,6 @@
                                     <softFormula>
                                         <inputs>
                                             <input>
-                                                <id>CL_population</id>
-                                                <type>double</type>
-                                            </input>
-                                            <input>
                                                 <id>bodyweight</id>
                                                 <type>double</type>
                                             </input>
@@ -443,7 +449,7 @@
                                         </inputs>
                                         <code>
                                             <![CDATA[
-                                            theta1 = CL_population;
+                                            theta1 = 14.3;
                                             theta4 = 5.42;
                                             theta5 = 1.49;
                                             theta6 = -5.81;
@@ -510,17 +516,13 @@
                                         <softFormula>
                                             <inputs>
                                                 <input>
-                                                    <id>V_population</id>
-                                                    <type>double</type>
-                                                </input>
-                                                <input>
                                                     <id>sex</id>
                                                     <type>double</type>
                                                 </input>
                                             </inputs>
                                             <code>
                                                 <![CDATA[
-                                                theta2 = V_population;
+                                                theta2 = 347;
                                                 theta8 = 46.2;
                                                 tvv = theta2 + theta8 * sex - theta8 * (1 - sex);
                                                 return tvv;
