@@ -182,7 +182,7 @@
                     <desc lang='en'>Patient&apos;s gestational age in weeks.</desc>
                     <desc lang='fr'>Âge gestationnel du patient en semaines.</desc>
                 </description>
-                <unit>week</unit>
+                <unit>w</unit>
                 <covariateType>standard</covariateType>
                 <dataType>double</dataType>
                 <interpolationType>linear</interpolationType>
