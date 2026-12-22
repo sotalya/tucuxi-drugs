@@ -1,0 +1,797 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model version='0.6' xsi:noNamespaceSchemaLocation='drugfile.xsd' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
+    <history>
+        <revisions>
+            <revision>
+                <revisionAction>creation</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>CHUV </institution>
+                <email>Paul.Thoueille@chuv.ch</email>
+                <date>2026-07-01</date>
+                <comments />
+            </revision>
+        </revisions>
+    </history>
+    <head>
+        <drug>
+            <atcs>
+                <atc>J01XX09</atc>
+            </atcs>
+            <activeSubstances>
+                <activeSubstance>daptomycin</activeSubstance>
+            </activeSubstances>
+            <drugName>
+                <name lang='en'>Daptomycin</name>
+                <name lang='fr'>Daptomycine</name>
+            </drugName>
+            <drugDescription>
+                <desc lang='en'>Daptomycin is a cyclic lipopeptide antibiotic active against a wide range of Gram-positive bacteria, including MRSA and VRE. It is administered once daily by intravenous infusion. Daptomycin is used off-label in bone and joint infections (BJI), often at doses higher than the standard 6 mg/kg/day. It is approximately 90% protein-bound and is renally eliminated. Daptomycin may be co-administered with rifampicin to improve efficacy in BJI.</desc>
+                <desc lang='fr'>La daptomycine est un antibiotique lipopeptidique cyclique actif contre un large spectre de bactéries à Gram positif, incluant le SARM et les entérocoques résistants à la vancomycine. Elle est administrée une fois par jour par perfusion intraveineuse. La daptomycine est utilisée hors AMM dans les infections ostéo-articulaires (IOA), souvent à des doses supérieures aux 6 mg/kg/jour standards. Elle est liée à environ 90% aux protéines plasmatiques et est éliminée par voie rénale. La daptomycine peut être co-administrée avec la rifampicine pour améliorer l&apos;efficacité dans les IOA.</desc>
+            </drugDescription>
+            <tdmStrategy>
+                <text lang='en'>Daptomycin PK/PD targets for BJI (based on Safdar et al., S. aureus neutropenic thigh model): efficacy targets are fAUC24/MIC &gt; 66.6 and fCmax/MIC &gt; 12.9 (protein binding 90%, free fraction 10%). Safety target: trough concentration (Cmin) should remain below 24.3 mg/L to minimise risk of creatine kinase elevation (myotoxicity). Sex and renal function should guide dosing: women 8 mg/kg/day, men 10 mg/kg/day. Repeated TDM is recommended during prolonged BJI therapy due to substantial intra-individual PK variability (IOV).</text>
+                <text lang='fr'>Cibles PK/PD de la daptomycine pour les IOA (d&apos;après Safdar et al., modèle S. aureus cuisse neutropénique) : cibles d&apos;efficacité fAUC24/CMI &gt; 66,6 et fCmax/CMI &gt; 12,9 (liaison protéique 90%, fraction libre 10%). Cible de sécurité : la concentration résiduelle (Cmin) doit rester inférieure à 24,3 mg/L pour minimiser le risque d&apos;élévation de la créatine kinase (myotoxicité). Le sexe et la fonction rénale doivent guider la posologie : femmes 8 mg/kg/j, hommes 10 mg/kg/j. Un suivi thérapeutique répété est recommandé en cas de traitement prolongé des IOA en raison d&apos;une importante variabilité intra-individuelle (IOV).</text>
+            </tdmStrategy>
+        </drug>
+        <study>
+            <studyName>
+                <name lang='en'>Population pharmacokinetics of daptomycin in patients with bone and joint infection: minimal effect of rifampicin co-administration and confirmation of a sex difference</name>
+            </studyName>
+            <studyAuthors>Romain Garreau, Romain Bricca, Marie-Claude Gagnieu, Sandrine Roux, Anne Conrad, Laurent Bourguignon, Tristan Ferry, Sylvain Goutelle, on behalf of the Lyon Bone and Joint Infection Study Group</studyAuthors>
+            <description>
+                <desc lang='en'>Retrospective population PK analysis of daptomycin in 183 patients treated for bone and joint infection (BJI) at a regional reference centre (Hospices Civils de Lyon), 2012–2016. A total of 1303 daptomycin concentrations were analysed over 459 TDM occasions. A two-compartment model with inter-individual variability (IIV) and inter-occasion variability (IOV) best described the data, using SAEM in Monolix. CL was influenced by CLCR (Cockcroft-Gault) and sex (females −26% lower CL). V1 was allometrically scaled to body weight, increased with age, and was slightly lower in females and in patients co-administered rifampicin. IOV on CL and V1 was substantial and of similar magnitude to IIV, underlining the need for repeated TDM during prolonged BJI therapy.</desc>
+            </description>
+            <references>
+                <reference type='doi'><![CDATA[
+https://doi.org/10.1093/jac/dkab006
+]]></reference>
+            </references>
+        </study>
+        <comments />
+    </head>
+    <drugModel>
+        <drugId>daptomycin</drugId>
+        <drugModelId>ch.tucuxi.daptomycin.garreau2021</drugModelId>
+        <domain>
+            <description>
+                <desc lang='en'>Adult patients with bone and joint infection treated with daptomycin: mean age 60.5 years (range not specified), mean weight 79.2 kg, median CLCR 101 mL/min [IQR 69–141]. 58% male. 14.2% received rifampicin co-administration. Includes patients with augmented renal clearance (CLCR up to 180 mL/min).</desc>
+                <desc lang='fr'>Patients adultes atteints d&apos;infection ostéo-articulaire traités par daptomycine : âge moyen 60,5 ans, poids moyen 79,2 kg, CLCR médiane 101 mL/min [IQR 69–141]. 58% d&apos;hommes. 14,2% ont reçu de la rifampicine en co-administration. Inclut des patients avec une clairance rénale augmentée (CLCR jusqu&apos;à 180 mL/min).</desc>
+            </description>
+            <constraints>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>This model was developed in adult patients. Age should be above 18 years.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>age</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return (age >=18);
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </checkOperation>
+                    <comments />
+                </constraint>
+                <constraint>
+                    <constraintType>hard</constraintType>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                    </errorMessage>
+                    <requiredCovariates>
+                        <covariateId>bodyweight</covariateId>
+                    </requiredCovariates>
+                    <checkOperation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return (bodyweight >=0);
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </checkOperation>
+                    <comments />
+                </constraint>
+            </constraints>
+        </domain>
+        <covariates>
+            <covariate>
+                <covariateId>bodyweight</covariateId>
+                <covariateName>
+                    <name lang='en'>body weigt</name>
+                    <name lang='fr'>poids</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s body weight in kg.</desc>
+                    <desc lang='fr'>Poids du patient en kg.</desc>
+                </description>
+                <unit>kg</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>79.2</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Body weight must be positive.</text>
+                        <text lang='fr'>Le poids doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>bodyweight</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return (bodyweight > 0);
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </operation>
+                    <comments />
+                </validation>
+                <comments />
+            </covariate>
+            <covariate>
+                <covariateId>age</covariateId>
+                <covariateName>
+                    <name lang='en'>age</name>
+                    <name lang='fr'>âge</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s age in years.</desc>
+                    <desc lang='fr'>Âge du patient en années.</desc>
+                </description>
+                <unit>y</unit>
+                <covariateType>ageInYears</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>60.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Age must be positive.</text>
+                        <text lang='fr'>L&apos;âge doit être positif.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>age</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return (age > 0);
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </operation>
+                    <comments />
+                </validation>
+                <comments />
+            </covariate>
+            <covariate>
+                <covariateId>sex</covariateId>
+                <covariateName>
+                    <name lang='en'>sex</name>
+                    <name lang='fr'>sexe</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>It indicates if the patient is a male (=1), a female (=0), or unknown (=0.5). The default value is 0.5.</desc>
+                    <desc lang='fr'>Cela indique si le patient est un homme (=1), une femme (=0), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
+                </description>
+                <unit></unit>
+                <covariateType>sex</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0.5</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Sex must be 0, 0.5, or 1.</text>
+                        <text lang='fr'>Le sexe doit être 0, 0.5 ou 1.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>sex</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return ((sex == 0) || (sex == 0.5) || (sex == 1));
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </operation>
+                    <comments />
+                </validation>
+                <comments />
+            </covariate>
+            <covariate>
+                <covariateId>creatinine</covariateId>
+                <covariateName>
+                    <name lang='en'>serum creatinine concentration</name>
+                    <name lang='fr'>concentration de sérum créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s serum creatinine concentration in umol/L.</desc>
+                    <desc lang='fr'>Concentration de sérum créatinine du patient en umol/L.</desc>
+                </description>
+                <unit>µmol/l</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>73.4</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Serum creatinine concentration must be positive.</text>
+                        <text lang='fr'>La concentration de sérum créatinine doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>creatinine</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return (creatinine > 0);
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </operation>
+                    <comments />
+                </validation>
+                <comments />
+            </covariate>
+            <covariate>
+                <covariateId>clcr</covariateId>
+                <covariateName>
+                    <name lang='en'>creatinine clearance</name>
+                    <name lang='fr'>clairance de la créatinine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s creatinine clearance in mL/min.</desc>
+                    <desc lang='fr'>Clairance de la créatinine du patient en mL/min.</desc>
+                </description>
+                <unit>ml/min</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>1</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>109</standardValue>
+                    <aprioriComputation>
+                        <hardFormula>eGFR_CockcroftGaultAdjIBW</hardFormula>
+                        <comments />
+                    </aprioriComputation>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Creatinine clearance must be positive.</text>
+                        <text lang='fr'>La clairance de la créatinine doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>clcr</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return (clcr > 0);
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </operation>
+                    <comments />
+                </validation>
+                <comments />
+            </covariate>
+            <covariate>
+                <covariateId>rifampicin</covariateId>
+                <covariateName>
+                    <name lang='en'>rifampicin co-administration</name>
+                    <name lang='fr'>co-administration de rifampicine</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Whether the patient is receiving concomitant rifampicin (=1) or not (=0).</desc>
+                </description>
+                <unit>-</unit>
+                <covariateType>standard</covariateType>
+                <dataType>bool</dataType>
+                <interpolationType>direct</interpolationType>
+                <covariateValue>
+                    <standardValue>0</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Rifampicin co-administration must be 0 (no) or 1 (yes).</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>rifampicin</id>
+                                    <type>bool</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return ((rifampicin == 0) || (rifampicin == 1));
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </operation>
+                    <comments />
+                </validation>
+                <comments />
+            </covariate>
+            <covariate>
+                <covariateId>height</covariateId>
+                <covariateName>
+                    <name lang='en'>height</name>
+                    <name lang='fr'>taille</name>
+                </covariateName>
+                <description>
+                    <desc lang='en'>Patient&apos;s height in cm.</desc>
+                    <desc lang='fr'>Taille du patient en cm.</desc>
+                </description>
+                <unit>cm</unit>
+                <covariateType>standard</covariateType>
+                <dataType>double</dataType>
+                <interpolationType>linear</interpolationType>
+                <refreshPeriod>
+                    <unit>d</unit>
+                    <value>30</value>
+                </refreshPeriod>
+                <covariateValue>
+                    <standardValue>170</standardValue>
+                </covariateValue>
+                <validation>
+                    <errorMessage>
+                        <text lang='en'>Height must be positive.</text>
+                        <text lang='fr'>La taille doit être positive.</text>
+                    </errorMessage>
+                    <operation>
+                        <softFormula>
+                            <inputs>
+                                <input>
+                                    <id>height</id>
+                                    <type>double</type>
+                                </input>
+                            </inputs>
+                            <code><![CDATA[
+return (height >= 0);
+]]></code>
+                        </softFormula>
+                        <comments />
+                    </operation>
+                    <comments />
+                </validation>
+                <comments />
+            </covariate>
+        </covariates>
+        <activeMoieties>
+            <activeMoiety>
+                <activeMoietyId>daptomycin</activeMoietyId>
+                <activeMoietyName>
+                    <name lang='en'>Daptomycin</name>
+                </activeMoietyName>
+                <unit>mg/l</unit>
+                <analyteIdList>
+                    <analyteId>daptomycin</analyteId>
+                </analyteIdList>
+                <analytesToMoietyFormula>
+                    <hardFormula>direct</hardFormula>
+                    <comments />
+                </analytesToMoietyFormula>
+                <targets>
+                    <target>
+                        <targetType>auc24DividedByMic</targetType>
+                        <targetValues>
+                            <unit>h</unit>
+                            <min>
+                                <standardValue>400</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>1200</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>666</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>1200</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>400</standardValue>
+                            </inefficacyAlarm>
+                            <mic>
+                                <unit>mg/l</unit>
+                                <micValue>
+                                    <standardValue>1</standardValue>
+                                </micValue>
+                            </mic>
+                        </targetValues>
+                        <comments>
+                            <comment lang='en'>fAUC24/MIC &gt; 66.6 for 1-log kill of S. aureus (Safdar et al. 2004). Free fraction of daptomycin = 10% (90% protein-bound). Converted to total plasma AUC24/MIC: target total AUC24/MIC &gt; 666 h (= 66.6 / 0.10). Default MIC = 1 mg/L (EUCAST breakpoint for S. aureus). The max and toxicityAlarm values are indicative and based on simulation results from Table 3 of Garreau 2021 (high Cmin risk at AUC above ~1200 mg*h/L).</comment>
+                        </comments>
+                    </target>
+                    <target>
+                        <targetType>residual</targetType>
+                        <targetValues>
+                            <unit>mg/l</unit>
+                            <min>
+                                <standardValue>5</standardValue>
+                            </min>
+                            <max>
+                                <standardValue>24.3</standardValue>
+                            </max>
+                            <best>
+                                <standardValue>15</standardValue>
+                            </best>
+                            <toxicityAlarm>
+                                <standardValue>24.3</standardValue>
+                            </toxicityAlarm>
+                            <inefficacyAlarm>
+                                <standardValue>2</standardValue>
+                            </inefficacyAlarm>
+                        </targetValues>
+                        <comments>
+                            <comment lang='en'>Safety target: trough concentration (Cmin) should remain below 24.3 mg/L (Bhavnani et al. 2010, associated with elevated CK risk). In the study, Cmin &gt; 24.3 mg/L was observed in 23.5% of occasions overall (32.6% in women, 17.8% in men). Simulations showed that dosages of 8 mg/kg (women) and 10 mg/kg (men) were associated with approximately 47% and 40% probability of Cmin &gt; 24.3 mg/L, respectively, highlighting the need for TDM.</comment>
+                        </comments>
+                    </target>
+                </targets>
+            </activeMoiety>
+        </activeMoieties>
+        <analyteGroups>
+            <analyteGroup>
+                <groupId>daptomycin</groupId>
+                <pkModelId>linear.2comp.macro</pkModelId>
+                <analytes>
+                    <analyte>
+                        <analyteId>daptomycin</analyteId>
+                        <unit>mg/l</unit>
+                        <molarMass>
+                            <value>1620.67</value>
+                            <unit>g/mol</unit>
+                        </molarMass>
+                        <description>
+                            <desc lang='en'>Total plasma daptomycin concentration (free + protein-bound). Protein binding ≈ 90%, free fraction ≈ 10%. For PK/PD calculations, free concentrations are used (multiply by 0.10).</desc>
+                        </description>
+                        <errorModel>
+                            <errorModelType>mixed</errorModelType>
+                            <sigmas>
+                                <sigma>
+                                    <standardValue>2.55</standardValue>
+                                </sigma>
+                                <sigma>
+                                    <standardValue>0.0496</standardValue>
+                                </sigma>
+                            </sigmas>
+                            <comments />
+                        </errorModel>
+                        <comments />
+                    </analyte>
+                </analytes>
+                <dispositionParameters>
+                    <parameters>
+                        <parameter>
+                            <parameterId>CL</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>0.561</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>clcr</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>sex</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code><![CDATA[
+CLDAP_base = 0.365;
+                                            theta1     = 0.43;
+                                            theta2     = 0.232;
+                                            ref_clcr   = 109.0;
+
+                                            TVCL = CLDAP_base * Math.exp(theta1 * (clcr / ref_clcr) + theta2 * sex);
+
+                                            return TVCL;
+]]></code>
+                                    </softFormula>
+                                    <comments />
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.196</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>CL must be positive.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>CL</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code><![CDATA[
+return CL > 0.0;
+]]></code>
+                                    </softFormula>
+                                    <comments />
+                                </operation>
+                                <comments />
+                            </validation>
+                            <comments />
+                        </parameter>
+                        <parameter>
+                            <parameterId>V1</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>8.53</standardValue>
+                                <aprioriComputation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>bodyweight</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>age</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>sex</id>
+                                                <type>double</type>
+                                            </input>
+                                            <input>
+                                                <id>rifampicin</id>
+                                                <type>bool</type>
+                                            </input>
+                                        </inputs>
+                                        <code><![CDATA[
+theta_V1 = 3.59;
+theta_3 = 0.263;
+theta_4 = 0.603 ;
+theta_5 = -0.121 ;
+theta_6 = 0.117 ;
+
+rif = 0 ;
+if (rifampicin)
+  rif = 1 ;
+
+TVV1 = theta_V1 * Math.exp(theta_3*(age/60.4)+theta_4*(bodyweight/79.2) + theta_5*rif + theta_6*sex) ;
+
+return TVV1;
+]]></code>
+                                    </softFormula>
+                                    <comments />
+                                </aprioriComputation>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.123</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>V1 must be positive.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V1</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code><![CDATA[
+return V1 > 0.0;
+]]></code>
+                                    </softFormula>
+                                    <comments />
+                                </operation>
+                                <comments />
+                            </validation>
+                            <comments />
+                        </parameter>
+                        <parameter>
+                            <parameterId>V2</parameterId>
+                            <unit>l</unit>
+                            <parameterValue>
+                                <standardValue>4.71</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>0.29</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>V2 must be positive.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>V2</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code><![CDATA[
+return V2 > 0.0;
+]]></code>
+                                    </softFormula>
+                                    <comments />
+                                </operation>
+                                <comments />
+                            </validation>
+                            <comments />
+                        </parameter>
+                        <parameter>
+                            <parameterId>Q</parameterId>
+                            <unit>l/h</unit>
+                            <parameterValue>
+                                <standardValue>0.752</standardValue>
+                            </parameterValue>
+                            <bsv>
+                                <bsvType>exponential</bsvType>
+                                <stdDevs>
+                                    <stdDev>1.13</stdDev>
+                                </stdDevs>
+                            </bsv>
+                            <validation>
+                                <errorMessage>
+                                    <text lang='fr'>Q must be positive.</text>
+                                </errorMessage>
+                                <operation>
+                                    <softFormula>
+                                        <inputs>
+                                            <input>
+                                                <id>Q</id>
+                                                <type>double</type>
+                                            </input>
+                                        </inputs>
+                                        <code><![CDATA[
+return Q > 0.0;
+]]></code>
+                                    </softFormula>
+                                    <comments />
+                                </operation>
+                                <comments />
+                            </validation>
+                            <comments />
+                        </parameter>
+                    </parameters>
+                    <correlations />
+                </dispositionParameters>
+            </analyteGroup>
+        </analyteGroups>
+        <formulationAndRoutes>
+            <formulationAndRoute>
+                <formulationAndRouteId>id0</formulationAndRouteId>
+                <formulation>parenteralSolution</formulation>
+                <administrationName>intravenous infusion</administrationName>
+                <administrationRoute>intravenousDrip</administrationRoute>
+                <absorptionModel>infusion</absorptionModel>
+                <dosages>
+                    <analyteConversions>
+                        <analyteConversion>
+                            <analyteId>daptomycin</analyteId>
+                            <factor>1</factor>
+                        </analyteConversion>
+                    </analyteConversions>
+                    <availableDoses>
+                        <unit>mg</unit>
+                        <default>
+                            <standardValue>500</standardValue>
+                        </default>
+                        <rangeValues>
+                            <from>
+                                <standardValue>300</standardValue>
+                            </from>
+                            <to>
+                                <standardValue>1500</standardValue>
+                            </to>
+                            <step>
+                                <standardValue>50</standardValue>
+                            </step>
+                        </rangeValues>
+                        <fixedValues />
+                    </availableDoses>
+                    <availableIntervals>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>24</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>24</value>
+                            <value>48</value>
+                        </fixedValues>
+                    </availableIntervals>
+                    <availableInfusions>
+                        <unit>h</unit>
+                        <default>
+                            <standardValue>0.5</standardValue>
+                        </default>
+                        <fixedValues>
+                            <value>0.5</value>
+                            <value>1</value>
+                        </fixedValues>
+                    </availableInfusions>
+                    <comments />
+                </dosages>
+                <absorptionParameters></absorptionParameters>
+            </formulationAndRoute>
+        </formulationAndRoutes>
+        <timeConsiderations>
+            <halfLife>
+                <unit>h</unit>
+                <duration>
+                    <standardValue>8</standardValue>
+                </duration>
+                <multiplier>20</multiplier>
+                <comments>
+                    <comment lang='en'>Daptomycin terminal half-life estimated at approximately 8–9 h in patients with BJI (consistent with the literature and the 24-hour dosing interval).</comment>
+                </comments>
+            </halfLife>
+            <outdatedMeasure>
+                <unit>d</unit>
+                <duration>
+                    <standardValue>3</standardValue>
+                </duration>
+                <comments />
+            </outdatedMeasure>
+        </timeConsiderations>
+        <comments />
+    </drugModel>
+</model>
