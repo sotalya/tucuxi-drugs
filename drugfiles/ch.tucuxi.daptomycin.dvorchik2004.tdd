@@ -32,6 +32,16 @@
                     <comment lang='en'>Added DOI reference. Harmonized covariate settings.</comment>
                 </comments>
             </revision>
+            <revision>
+                <revisionAction>modification</revisionAction>
+                <revisionAuthorName>Paul Thoueille</revisionAuthorName>
+                <institution>Service of Clinical Pharmacology, CHUV, Lausanne (Switzerland)</institution>
+                <email>Paul.Thoueille@chuv.ch</email>
+                <date>2026-12-22</date>
+                <comments>
+                    <comment lang='en'>Addition of dialysis and infection as covariates.</comment>
+                </comments>
+            </revision>
         </revisions>
     </history>
     <head>
@@ -383,6 +393,85 @@
                     </validation>
                     <comments/>
                 </covariate>
+                <covariate>
+                    <covariateId>dialysis</covariateId>
+                    <covariateName>
+                        <name lang='en'>dialysis subject</name>
+                        <name lang='fr'>Patient sous dialyse</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>dialysis subject = 1</desc>
+                    </description>
+                    <unit>-</unit>
+                    <covariateType>standard</covariateType>
+                    <dataType>bool</dataType>
+                    <interpolationType>direct</interpolationType>
+                    <covariateValue>
+                        <standardValue>0</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>dialyse must be 0 or 1.</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>dialysis</id>
+                                        <type>bool</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return (dialysis == 1 | dialysis ==0);
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
+                <covariate>
+                    <covariateId>infection</covariateId>
+                    <covariateName>
+                        <name lang='en'>infection</name>
+                    </covariateName>
+                    <description>
+                        <desc lang='en'>bacterial infection(=1)</desc>
+                    </description>
+                    <unit>-</unit>
+                    <covariateType>standard</covariateType>
+                    <dataType>bool</dataType>
+                    <interpolationType>direct</interpolationType>
+                    <covariateValue>
+                        <standardValue>1</standardValue>
+                    </covariateValue>
+                    <validation>
+                        <errorMessage>
+                            <text lang='en'>infection =1 or 0</text>
+                        </errorMessage>
+                        <operation>
+                            <softFormula>
+                                <inputs>
+                                    <input>
+                                        <id>infection</id>
+                                        <type>bool</type>
+                                    </input>
+                                </inputs>
+                                <code>
+                                    <![CDATA[
+                                    return (infection ==1 | infection ==0) ;
+                                    ]]>
+                                </code>
+                            </softFormula>
+                            <comments/>
+                        </operation>
+                        <comments/>
+                    </validation>
+                    <comments/>
+                </covariate>
             </covariates>
             <activeMoieties>
                 <activeMoiety>
@@ -481,6 +570,10 @@
                                                     <id>temperature</id>
                                                     <type>double</type>
                                                 </input>
+                                                <input>
+                                                    <id>dialysis</id>
+                                                    <type>bool</type>
+                                                </input>
                                             </inputs>
                                             <code>
                                                 <![CDATA[
@@ -490,7 +583,13 @@
                                                 
                                                 theta_4 = 0.8 + 0.2 * sex;
                                                 
-                                                TVCL = (theta_1 * (clcr - 91.2) + theta_2 + theta_3 * (temperature - 37.2)) * theta_4;
+                                                if (dialysis){
+                                                  CLR = 0.269 ;
+                                                }else{
+                                                CLR =  theta_1 * (clcr - 91.2) + theta_2 ;
+                                                }
+                                                
+                                                TVCL = (CLR + theta_3 * (temperature - 37.2) )* theta_4;
                                                 return TVCL;
                                                 ]]>
                                             </code>
@@ -566,13 +665,23 @@
                                                     <id>bodyweight</id>
                                                     <type>double</type>
                                                 </input>
+                                                <input>
+                                                    <id>infection</id>
+                                                    <type>bool</type>
+                                                </input>
                                             </inputs>
                                             <code>
                                                 <![CDATA[
-                                                theta_7 = 6.04;
-                                                theta_8 = 0.0884;
+                                                theta_7 = 3.13;
+                                                theta_8 = 0.0458;
                                                 
-                                                TVV2 = (theta_7 + theta_8 * (bodyweight - 75.1));
+                                                inf = 0 ;
+                                                if (infection)
+                                                  inf=1 ;
+                                                
+                                                z = 1.93 - 0.93*(1-inf) ;
+                                                
+                                                TVV2 = (theta_7 + theta_8 * (bodyweight - 75.1))*z;
                                                 return TVV2;
                                                 ]]>
                                             </code>
