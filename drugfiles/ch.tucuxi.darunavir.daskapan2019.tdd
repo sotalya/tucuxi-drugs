@@ -241,8 +241,8 @@
                         <name lang='fr'>sexe</name>
                     </covariateName>
                     <description>
-                        <desc lang='en'>It indicates if the patient is a male (=0), a female (=1), or unknown (=0.5). The default value is 0.5.</desc>
-                        <desc lang='fr'>Cela indique si le patien est un homme (=0), une femme (=1), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
+                        <desc lang='en'>It indicates if the patient is a male (=1), a female (=0), or unknown (=0.5). The default value is 0.5.</desc>
+                        <desc lang='fr'>Cela indique si le patien est un homme (=1), une femme (=0), ou inconnu (=0.5). La valeur par défaut est 0.5.</desc>
                     </description>
                     <unit>
                     </unit>
